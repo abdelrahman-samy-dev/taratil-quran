@@ -22,7 +22,12 @@ render(<App />, document.getElementById('app')!);
 
 initAchievements();
 
-// Prayer reminders run app-wide once the user has turned them on.
+// Push notifications: keep the server in step with the settings (e.g. a new city).
+if (localStorage.getItem('taratil:notify')?.includes('"on":true')) {
+  void import('./features/notify/push').then((m) => m.startPushSync());
+}
+
+// In-app prayer reminders (browsers without push) run app-wide once turned on.
 if (localStorage.getItem('taratil:prayer:settings')?.includes('"notify":true')) {
   void import('./features/prayer/reminders').then((m) => m.startPrayerReminders());
 }

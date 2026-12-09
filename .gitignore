@@ -7,6 +7,11 @@ test-results/
 playwright-report/
 .vercel
 
+# push server (Cloudflare Worker): local secrets and state
+push/.dev.vars
+push/.wrangler/
+.wrangler/
+
 # OS / editor
 .DS_Store
 Thumbs.db

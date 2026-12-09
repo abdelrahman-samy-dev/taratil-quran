@@ -5,6 +5,7 @@
 import { timeOfDay } from '../../lib/format';
 import { prefs } from '../../state/prefs';
 import { toast } from '../../ui/toast';
+import { pushCoversPrayers } from '../notify/state';
 import { SALAH_KEYS, addDaysYMD, computeDay, isValidDate, prayerLabel, ymdKey, zonedYMD } from './calc';
 import { calcSettings, prayerLocation, prayerSettings, setPrayerSetting } from './prayer-state';
 
@@ -44,6 +45,8 @@ async function show(title: string, body: string, tag: string) {
 
 function check(lastCheck: number, now: number) {
   if (!prayerSettings.value.notify) return;
+  // Push notifications already announce the prayer (even with the app open).
+  if (pushCoversPrayers()) return;
   const loc = prayerLocation.value;
   const settings = calcSettings.value;
   const today = zonedYMD(new Date(now), loc.tz);

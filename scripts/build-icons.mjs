@@ -66,9 +66,25 @@ small{display:block;margin-top:18px;font-size:24px;font-weight:400;color:#4a4760
 <div class="tile">${tile(330).replace(/^[\s\S]*?<svg/, '<svg').replace(/<\/body><\/html>$/, '')}</div>
 </body></html>`;
 
+// Android status-bar badge: the mark as a plain white silhouette on transparency.
+const badge = `<!doctype html><html><body style="margin:0;background:transparent">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 0 60 64" width="96" height="96">${mark
+  .replace(/fill="#[0-9a-f]{6}"/gi, 'fill="#fff"')
+  .replace(/stroke="#[0-9a-f]{6}"/gi, 'stroke="#fff"')
+  .replace(/stroke-width="4.6"/, 'stroke-width="5.4"')}</svg></body></html>`;
+
 const browser = await chromium.launch();
 const page = await browser.newPage();
+if (process.argv.includes('--badge')) {
+  await page.setViewportSize({ width: 96, height: 96 });
+  await page.setContent(badge);
+  await page.screenshot({ path: join(ICONS, 'badge-96.png'), omitBackground: true });
+  console.log('✓ badge-96.png');
+  await browser.close();
+  process.exit(0);
+}
 const shots = [
+  ['badge-96.png', 96, badge],
   ['icon-192.png', 192, tile(192)],
   ['icon-512.png', 512, tile(512)],
   ['apple-touch-icon.png', 180, tile(180, { rounded: false })],

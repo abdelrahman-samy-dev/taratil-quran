@@ -947,3 +947,14 @@
 .pr-adj-reset {
   margin-top: 10px;
 }
+
+/* Link from the settings sheet to Settings › الإشعارات. */
+.pr-notify-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pr-notify-link svg {
+  flex: none;
+  color: var(--text-3);
+}

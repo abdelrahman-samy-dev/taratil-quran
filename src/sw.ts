@@ -13,6 +13,7 @@ import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from
 import { RangeRequestsPlugin } from 'workbox-range-requests';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies';
+import { PUSH_API } from './features/notify/config';
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -46,7 +47,47 @@ self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') void self.skipWaiting();
 });
 
-// Tapping a prayer reminder opens the prayer screen.
+// Notifications from the push server (push/): prayer times, salawat, hadith, Friday, occasions.
+self.addEventListener('push', (event) => {
+  let msg: { title?: string; body?: string; url?: string; tag?: string; ts?: number } = {};
+  try {
+    msg = event.data?.json() ?? {};
+  } catch {
+    msg = { body: event.data?.text() };
+  }
+  const options = {
+    body: msg.body ?? '',
+    tag: msg.tag,
+    // A newer one with the same tag replaces the old, and still makes a sound.
+    renotify: Boolean(msg.tag),
+    lang: 'ar',
+    dir: 'rtl',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/badge-96.png',
+    timestamp: msg.ts,
+    data: { url: typeof msg.url === 'string' && msg.url.startsWith('/') ? msg.url : '/' },
+  } as NotificationOptions;
+  event.waitUntil(self.registration.showNotification(msg.title || 'تراتيل', options));
+});
+
+// The browser replaced the subscription (expiry, key rotation): hand the new one to the server.
+self.addEventListener('pushsubscriptionchange', (event: Event) => {
+  const e = event as ExtendableEvent & { oldSubscription?: PushSubscription | null; newSubscription?: PushSubscription | null };
+  e.waitUntil(
+    (async () => {
+      const old = e.oldSubscription;
+      if (!old) return;
+      const sub = e.newSubscription ?? (await self.registration.pushManager.subscribe(old.options));
+      await fetch(`${PUSH_API}/resubscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ old: old.endpoint, subscription: sub.toJSON() }),
+      });
+    })(),
+  );
+});
+
+// Tapping a notification opens its screen (prayer reminders open the prayer screen).
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const target = (event.notification.data as { url?: string } | null)?.url ?? '/prayer';
@@ -66,7 +107,7 @@ cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
 
 // SPA navigation → app shell (works offline).
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/data\//, /^\/sw\.js/] }));
+registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { denylist: [/^\/data\//, /^\/sw\.js/, /^\/api\//] }));
 
 const ok = new CacheableResponsePlugin({ statuses: [0, 200] });
 

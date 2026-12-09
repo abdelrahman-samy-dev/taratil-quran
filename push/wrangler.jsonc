@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "taratil-push",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Every minute: send what is due, then top up the queues.
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "taratil-push",
+      // Filled in after `wrangler d1 create taratil-push`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Public half of the VAPID pair; the private half is the VAPID_PRIVATE secret.
+    "VAPID_PUBLIC": "BBDZyAbx-otZ26bTrZWv-M2vfL7U479CXlhmH_r49KeIm5znLdAjjP5YszeAx65GbkYpXo6XtoDNc8_xge9rKZU",
+    "VAPID_SUBJECT": "https://taratil-quran.vercel.app",
+    "BATCH": "30",
+    "ALLOWED_ORIGINS": "https://taratil-quran.vercel.app,http://localhost:5180,http://localhost:5181"
+  },
+  "observability": { "enabled": true }
+}
