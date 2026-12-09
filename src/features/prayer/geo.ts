@@ -1,6 +1,6 @@
 /** Location lookups: device GPS, reverse label and city search (all key-less, CORS-enabled). */
 import { fetchJSON } from '../../lib/net';
-import { deviceTimeZone, isValidTimeZone, methodForCountry } from './calc';
+import { countryOfTimeZone, deviceTimeZone, isValidTimeZone } from './calc';
 
 export interface PrayerLocation {
   name: string;
@@ -134,11 +134,7 @@ export async function locateMe(): Promise<PrayerLocation> {
   } catch {
     // Offline or blocked: keep the generic label; the method falls back to the time zone.
   }
-  if (!loc.countryCode) {
-    const byTz = methodForCountry(null, tz);
-    if (byTz === 'Egyptian') loc.countryCode = 'EG';
-    else if (byTz === 'UmmAlQura') loc.countryCode = 'SA';
-  }
+  if (!loc.countryCode) loc.countryCode = countryOfTimeZone(tz);
   return loc;
 }
 

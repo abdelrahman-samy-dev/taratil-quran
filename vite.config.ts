@@ -24,7 +24,6 @@ export default defineConfig({
           'assets/readex-pro-arabic-wght-*.woff2',
           'assets/readex-pro-latin-wght-*.woff2',
           'assets/reem-kufi-arabic-wght-*.woff2',
-          'assets/aref-ruqaa-arabic-700-*.woff2',
           'assets/amiri-arabic-*.woff2',
         ],
         globIgnores: ['data/**'],

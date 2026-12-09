@@ -42,6 +42,7 @@ export function App() {
             <Route path="/tafsir/:surah" component={Tafsir} />
             <Route path="/azkar" component={Azkar} />
             <Route path="/azkar/:cat" component={Azkar} />
+            <Route path="/azkar/:cat/:id" component={Azkar} />
             <Route path="/prayer" component={Prayer} />
             <Route path="/qibla" component={Qibla} />
             <Route path="/tasbeeh" component={Tasbeeh} />

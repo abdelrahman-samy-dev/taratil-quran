@@ -1,6 +1,6 @@
 import '@fontsource-variable/readex-pro/wght.css';
 import '@fontsource-variable/reem-kufi/wght.css';
-import '@fontsource/aref-ruqaa/arabic-700.css';
+// Aref Ruqaa (the wordmark) is declared in index.html so the launch screen can use it.
 import '@fontsource/amiri/arabic-400.css';
 import '@fontsource/amiri/arabic-700.css';
 import './styles/tokens.css';
@@ -16,6 +16,9 @@ import { updateReady } from './layout/UpdateBanner';
 import './state/prefs';
 
 render(<App />, document.getElementById('app')!);
+
+// Let the launch screen (index.html) know the app is on screen.
+(window as Window & { taratilReady?: () => void }).taratilReady?.();
 
 initAchievements();
 

@@ -213,6 +213,18 @@
   line-height: 1.3;
 }
 
+.pr-hero-local span {
+  white-space: nowrap;
+}
+
+.pr-hero-local {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
 .pr-hero-time small {
   font-size: 0.85rem;
   font-weight: 700;

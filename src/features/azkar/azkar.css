@@ -510,3 +510,241 @@
   height: 1px;
   background: linear-gradient(to left, var(--border-strong), transparent);
 }
+
+/* ── حصن المسلم ───────────────────────────────────────────────────────── */
+.azkar-kicker {
+  margin-bottom: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.azkar-kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.azkar-kicker a:hover {
+  text-decoration: underline;
+}
+
+.hisn-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 22px 20px 18px;
+  border-radius: var(--r-xl);
+  background: var(--deep);
+  color: var(--on-deep);
+  box-shadow: var(--shadow-md);
+}
+
+.hisn-hero .lattice {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 80%);
+  mask-image: linear-gradient(to left, #000, transparent 80%);
+}
+
+.hisn-kicker {
+  color: var(--saffron);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hisn-title {
+  margin: 2px 0 6px;
+  font-size: calc(2.6rem * var(--font-scale));
+  line-height: 1.25;
+}
+
+.hisn-sub {
+  max-width: 48ch;
+  color: var(--on-deep-2);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.hisn-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0 16px;
+  min-height: 48px;
+  border-radius: var(--r-full);
+  background: #fffcf5;
+  color: #655f70;
+}
+
+.hisn-search:focus-within {
+  box-shadow: 0 0 0 3px rgba(217, 160, 50, 0.5);
+}
+
+.hisn-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #1d1b2c;
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.hisn-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 10px 4px 8px;
+  font-family: var(--font-display);
+  font-size: calc(1.15rem * var(--font-scale));
+  color: var(--primary-ink);
+}
+
+.hisn-group-title small {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.hisn-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.hisn-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.hisn-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 14px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--fast) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hisn-row:hover {
+    background: var(--surface-2);
+  }
+}
+
+.hisn-row:active {
+  background: var(--surface-2);
+}
+
+/* The chapter number sits in a small mihrab arch. */
+.hisn-num {
+  flex: none;
+  display: grid;
+  place-items: end center;
+  width: 30px;
+  height: 34px;
+  padding-bottom: 5px;
+  border-radius: 15px 15px 6px 6px / 18px 18px 6px 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hisn-row.is-done .hisn-num {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.hisn-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.hisn-count {
+  flex: none;
+  padding: 1px 9px;
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hisn-check {
+  flex: none;
+  color: var(--primary);
+}
+
+.hisn-go {
+  flex: none;
+  color: var(--text-3);
+}
+
+.hisn-empty,
+.hisn-source {
+  padding: 6px 8px 14px;
+  color: var(--text-3);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.hisn-source a {
+  color: var(--primary);
+}
+
+.hisn-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hisn-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.hisn-pager-link.is-next {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.hisn-pager-link small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.hisn-pager-link span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 600;
+  line-height: 1.5;
+}

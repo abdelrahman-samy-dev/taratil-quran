@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import {
   type CalcSettings,
   type Place,
+  COUNTRY_METHOD,
+  METHODS,
   ZERO_ADJUSTMENTS,
   addDaysYMD,
   angleDiff,
@@ -162,6 +164,32 @@ describe('helpers', () => {
     expect(methodForCountry('sa')).toBe('UmmAlQura');
     expect(methodForCountry('GB')).toBe('MuslimWorldLeague');
     expect(methodForCountry(undefined, 'Asia/Riyadh')).toBe('UmmAlQura');
+    expect(methodForCountry('AE')).toBe('Dubai');
+    expect(methodForCountry('ma')).toBe('Morocco');
+    expect(methodForCountry('PK')).toBe('Karachi');
+    expect(methodForCountry('TR')).toBe('Turkey');
+    expect(methodForCountry('DE')).toBe('MuslimWorldLeague');
+    expect(methodForCountry(null, 'Asia/Kuala_Lumpur')).toBe('Malaysia');
+  });
+
+  it('every country default is a method the picker offers', () => {
+    for (const m of Object.values(COUNTRY_METHOD)) expect(METHODS.some((x) => x.key === m)).toBe(true);
+  });
+
+  it('Morocco: 19° Fajr and Maghrib five minutes after sunset, as in the ministry tables', () => {
+    // Ministry of Habous timetable for Rabat, 31 Aug 2026 (GMT+1): Fajr 05:28, Maghrib 20:00.
+    const rabat = { lat: 34.0209, lon: -6.8416, tz: 'Africa/Casablanca' };
+    const day = computeDay(rabat, { ...EGYPTIAN, method: 'Morocco' }, { y: 2026, m: 8, d: 31 }, false);
+    expect(timeParts(day.times.fajr, rabat.tz, false).time).toMatch(/^٠?٥:٢٨$/);
+    expect(timeParts(day.times.maghrib, rabat.tz, false).time).toBe('٢٠:٠٠');
+  });
+
+  it('Jordan: Maghrib five minutes after sunset', () => {
+    const amman = { lat: 31.9454, lon: 35.9284, tz: 'Asia/Amman' };
+    const ymd = { y: 2026, m: 12, d: 9 };
+    const jo = computeDay(amman, { ...EGYPTIAN, method: 'Jordan' }, ymd, false).times.maghrib.getTime();
+    const mwl = computeDay(amman, { ...EGYPTIAN, method: 'MuslimWorldLeague' }, ymd, false).times.maghrib.getTime();
+    expect((jo - mwl) / 60_000).toBe(5);
   });
 
   it('formats times in the location zone with Arabic digits', () => {

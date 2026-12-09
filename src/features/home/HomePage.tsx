@@ -17,11 +17,13 @@ import { Timeline } from '../../audio/Timeline';
 import { NAV, NAV_GROUPS } from '../../layout/nav';
 import { Icon } from '../../ui/Icon';
 import { BannerImage, Ring } from '../../ui/kit';
-import { timeParts } from '../prayer/calc';
+import { deviceTimeZone, timeParts } from '../prayer/calc';
 import { migrateLegacyCity, nextPrayerNow, prayerLocation, calcSettings } from '../prayer/prayer-state';
 import { startPrayerReminders } from '../prayer/reminders';
 import { useNow } from '../prayer/useNow';
 import { ayahOfTheDay } from './ayat';
+import { OccasionCards, SeasonDecor } from './OccasionCards';
+import { occasionsFor, seasonOf, type Season } from './occasions';
 import { AzkarWidget, HadithWidget } from './widgets';
 import './home.css';
 
@@ -118,7 +120,16 @@ function Highlights() {
   );
 }
 
-function HomeHero() {
+/** Today, or (in development only) the day given as ?date=YYYY-MM-DD, to preview occasions. */
+function today(): Date {
+  if (import.meta.env.DEV) {
+    const d = new URLSearchParams(location.search).get('date');
+    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) return new Date(`${d}T12:00:00`);
+  }
+  return new Date();
+}
+
+function HomeHero({ season }: { season?: Season }) {
   const now = useNow(1000);
   const loc = prayerLocation.value;
   const settings = calcSettings.value;
@@ -135,13 +146,17 @@ function HomeHero() {
   const forced = import.meta.env.DEV ? (new URLSearchParams(location.search).get('sky') as SkyPhase | null) : null;
   const phase = forced ?? skyPhase(next.key, left / 60);
   const t = timeParts(next.time, loc.tz, prefs.value.hour12);
+  // The place keeps another clock than this device (e.g. Berlin seen from Cairo): say so.
+  const devT = timeParts(next.time, deviceTimeZone(), prefs.value.hour12);
+  const mine = devT.time !== t.time || devT.period !== t.period ? devT : null;
   const date = new Date(now);
 
   return (
     <section
-      class={`home-hero sky-${phase}${phase === 'morning' || phase === 'noon' || phase === 'golden' ? ' on-light' : ''}`}
+      class={`home-hero sky-${phase}${phase === 'morning' || phase === 'noon' || phase === 'golden' ? ' on-light' : ''}${season ? ' has-season' : ''}`}
       style={skyStyle(phase)}
     >
+      {season && <SeasonDecor season={season} />}
       <div class="hero-copy">
         <p class="hero-greet hand">{greetingFor(phase)}</p>
         <h1 class="hero-date">{hijriDate(date, prefs.value.hijriAdjust).replace(/ (هـ)$/, '\u00a0$1')}</h1>
@@ -163,6 +178,11 @@ function HomeHero() {
         <p class="hero-place">
           <Icon name="mapPin" size={13} /> {loc.name}
         </p>
+        {mine && (
+          <p class="hero-place-tz">
+            <span>بتوقيت {loc.name}</span> · <span>يوافق {mine.time} {mine.period} بتوقيت جهازك</span>
+          </p>
+        )}
       </div>
       <Skyline phase={phase} />
       {streak.value > 0 && (
@@ -194,10 +214,12 @@ export default function HomePage() {
   const session = lastSession.value;
   const sessionRec = session ? findRecitation(session.recitation) : undefined;
   const werdDone = read >= target;
+  const hijriAdjust = prefs.value.hijriAdjust;
+  const occasions = useMemo(() => occasionsFor(today(), hijriAdjust), [hijriAdjust]);
 
   return (
-    <div class="home">
-      <HomeHero />
+    <div class={`home${occasions.length ? ' has-occasions' : ''}`}>
+      <HomeHero season={seasonOf(occasions)} />
 
       <div class="home-side">
         <section class="read-card">
@@ -243,6 +265,8 @@ export default function HomePage() {
 
         <AzkarWidget />
       </div>
+
+      <OccasionCards list={occasions} />
 
       <Highlights />
 
