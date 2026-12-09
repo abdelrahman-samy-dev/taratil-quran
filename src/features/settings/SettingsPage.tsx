@@ -1,11 +1,14 @@
 import type { ComponentChildren } from 'preact';
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
+import { BANNERS } from '../../data/banners';
+import { RECITER_PHOTOS } from '../../data/photos';
 import { arNum } from '../../lib/arabic';
 import { hijriDate, timeOfDay } from '../../lib/format';
 import { DEFAULT_PREFS, prefs, setPref, type MushafTone, type Shape, type Theme } from '../../state/prefs';
 import { Icon, type IconName } from '../../ui/Icon';
 import { PageHeader, Switch } from '../../ui/kit';
+import { Mark } from '../../ui/Logo';
 import { APP_VERSION } from './backup';
 import { ChoiceGroup, Slider, useConfirm } from './controls';
 import { DataSection } from './DataSection';
@@ -442,10 +445,10 @@ function AboutSection() {
     <>
       <div class="set-about-head">
         <span class="set-about-logo" aria-hidden="true">
-          <Icon name="logo" size={34} />
+          <Mark size={40} />
         </span>
         <div>
-          <p class="set-about-name display">تراتيل</p>
+          <p class="set-about-name hand">تراتيل</p>
           <p class="setting-hint">الإصدار {arNum(APP_VERSION)} · مجاني ومفتوح المصدر، بلا إعلانات</p>
         </div>
       </div>
@@ -473,6 +476,35 @@ function AboutSection() {
           ))}
         </dl>
       </div>
+
+      <details class="set-block set-photos">
+        <summary class="set-sub">مصادر الصور</summary>
+        <p class="setting-hint">لوحات القرّاء رُسمت رقميًا بالذكاء الاصطناعي اعتمادًا على صور مرجعية: أغلبها صور حرة من ويكيميديا كومنز، وبعضها صور منشورة استُخدمت مرجعًا للرسم فقط ولا تُعرض هنا. صور المعالم من ويكيميديا كومنز، والقص من عملنا.</p>
+        <ul class="set-photo-list">
+          {RECITER_PHOTOS.map((p) => (
+            <li key={p.id}>
+              <a href={p.source} target="_blank" rel="noopener noreferrer">
+                {p.name}
+              </a>
+              <span>
+                {p.author ? `${p.author} · ` : ''}
+                <bdi>{p.license}</bdi>
+              </span>
+            </li>
+          ))}
+          {(Object.entries(BANNERS) as [string, (typeof BANNERS)[keyof typeof BANNERS]][]).map(([k, b]) => (
+            <li key={k}>
+              <a href={b.source} target="_blank" rel="noopener noreferrer">
+                {b.alt}
+              </a>
+              <span>
+                {b.author ? `${b.author} · ` : ''}
+                <bdi>{b.license}</bdi>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <p class="set-made">
         من إعداد <b>عبد الرحمن سامي</b>. نسأل الله أن ينفع به.

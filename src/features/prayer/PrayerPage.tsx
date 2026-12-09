@@ -4,6 +4,8 @@ import { countdown, gregorianDate, hijriDate, timeOfDay } from '../../lib/format
 import { prefs } from '../../state/prefs';
 import { Icon } from '../../ui/Icon';
 import { PageHeader } from '../../ui/kit';
+import { skyPhase } from '../../ui/art/sky';
+import { Skyline, skyStyle } from '../../ui/art/Skyline';
 import {
   type DayTimes,
   type NextPrayer,
@@ -25,6 +27,8 @@ import { startPrayerReminders } from './reminders';
 import { SettingsSheet } from './SettingsSheet';
 import { useNow } from './useNow';
 import './prayer.css';
+
+const LIGHT = new Set(['morning', 'noon', 'golden']);
 
 type SheetName = 'location' | 'settings' | 'month' | null;
 
@@ -103,6 +107,7 @@ export default function PrayerPage() {
     [day, now < day.times.fajr],
   );
   const nextTime = timeParts(next.time, loc.tz, hour12);
+  const phase = skyPhase(next.key, (next.time.getTime() - now.getTime()) / 60000);
   const bearing = qiblaBearing(loc.lat, loc.lon);
   const close = () => setSheet(null);
   const s = prayerSettings.value;
@@ -138,7 +143,11 @@ export default function PrayerPage() {
         </div>
       )}
 
-      <section class="pr-hero" aria-labelledby="pr-next-title">
+      <section
+        class={`pr-hero${LIGHT.has(phase) ? ' on-light' : ''}`}
+        style={skyStyle(phase)}
+        aria-labelledby="pr-next-title"
+      >
         <div class="pr-hero-top">
           <button
             class="pr-hero-place"
@@ -174,6 +183,7 @@ export default function PrayerPage() {
             <PrayerGlyph name="sunrise" size={16} /> يخرج وقت الفجر بشروق الشمس {timeOfDay(day.times.sunrise, loc.tz, hour12)}
           </p>
         )}
+        <Skyline phase={phase} />
       </section>
 
       <h2 class="section-title">

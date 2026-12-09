@@ -1,0 +1,310 @@
+.library {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.library .page-head {
+  margin-bottom: 0;
+}
+
+.lib-tabs {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--safe-t));
+  z-index: 5;
+  padding-block: 6px;
+  background: var(--bg);
+}
+
+.lib-offline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.88rem;
+}
+
+.lib-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lib-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lib-section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.lib-section-note {
+  margin-top: 2px;
+  font-size: 0.86rem;
+  color: var(--text-3);
+}
+
+.lib-channel {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* ── Rails of video cards ────────────────────────────────────────────── */
+.lib-rail-wrap {
+  position: relative;
+}
+
+.lib-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72%, 280px);
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  margin-inline: -16px;
+  padding: 2px 16px 8px;
+  scrollbar-width: none;
+}
+
+.lib-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.lib-rail-arrows {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .lib-rail {
+    grid-auto-columns: calc((100% - 36px) / 4);
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .lib-section-head {
+    padding-inline-end: 96px;
+  }
+
+  .lib-rail-arrows {
+    position: absolute;
+    top: -46px;
+    inset-inline-end: 0;
+    display: flex;
+    gap: 6px;
+  }
+}
+
+.lib-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  text-align: start;
+  scroll-snap-align: start;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lib-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.lib-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+
+.lib-play {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-start: 10px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding-inline-start: 2px;
+  border-radius: 50%;
+  background: var(--saffron);
+  color: #1d1b2c;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+}
+
+.lib-duration {
+  position: absolute;
+  bottom: 10px;
+  left: 10px; /* physical: the badge itself is LTR */
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(18, 17, 26, 0.82);
+  color: #fffaf0;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lib-card:hover .lib-thumb img {
+    transform: scale(1.04);
+  }
+}
+
+.lib-card:active .lib-thumb {
+  transform: scale(0.98);
+}
+
+.lib-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lib-avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  background: var(--surface-3);
+}
+
+.lib-meta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lib-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lib-author {
+  font-size: 0.8rem;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Sites ───────────────────────────────────────────────────────────── */
+.lib-sites {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lib-site {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color var(--fast);
+}
+
+.lib-site:hover {
+  border-color: var(--border-strong);
+}
+
+.lib-site-name {
+  font-weight: 700;
+}
+
+.lib-site-note {
+  font-size: 0.86rem;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.lib-site-host {
+  margin-top: auto;
+  font-size: 0.78rem;
+  color: var(--primary);
+  text-align: end;
+}
+
+.lib-fine {
+  font-size: 0.78rem;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* ── Player sheet ────────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .lib-tabs {
+    top: 0;
+  }
+
+  .sheet-panel.lib-sheet {
+    width: min(880px, calc(100vw - 48px));
+  }
+}
+
+.lib-player {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lib-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #000;
+}
+
+.lib-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.lib-player-author {
+  color: var(--text-3);
+  font-size: 0.9rem;
+}

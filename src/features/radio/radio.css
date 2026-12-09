@@ -45,9 +45,10 @@
   color: #fff;
   border: 0;
   background:
-    radial-gradient(160px 120px at 0% 100%, rgba(251, 191, 36, 0.22), transparent 70%),
-    linear-gradient(150deg, #064e3b, #047857 58%, #0f766e);
-  box-shadow: 0 14px 30px -18px rgba(4, 120, 87, 0.9);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28' viewBox='0 0 40 28'%3E%3Cpath d='M0 28C0 14 10 6 20 0C30 6 40 14 40 28M-20 14C-20 0 -10 -8 0 -14C10 -8 20 0 20 14M20 14C20 0 30 -8 40 -14C50 -8 60 0 60 14M-20 42C-20 28 -10 20 0 14C10 20 20 28 20 42M20 42C20 28 30 20 40 14C50 20 60 28 60 42' fill='none' stroke='%23d9a032' stroke-opacity='0.32' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 40px 28px,
+    radial-gradient(180px 140px at 0% 100%, rgba(217, 160, 50, 0.28), transparent 70%),
+    linear-gradient(150deg, #1d1b2c, #26429b 120%);
+  box-shadow: 0 16px 30px -18px rgba(29, 27, 44, 0.85);
   transition:
     transform var(--fast),
     box-shadow var(--fast);
@@ -55,9 +56,9 @@
 
 [data-theme='amoled'] .rd-live {
   background:
-    radial-gradient(160px 120px at 0% 100%, rgba(255, 213, 74, 0.16), transparent 70%),
-    linear-gradient(150deg, #022c22, #065f46 60%, #064e3b);
-  box-shadow: 0 0 0 1px #1f3b33;
+    radial-gradient(160px 120px at 0% 100%, rgba(240, 196, 106, 0.16), transparent 70%),
+    linear-gradient(150deg, #0b0b0f, #12122a 60%, #1b1b3a);
+  box-shadow: 0 0 0 1px #24242c;
 }
 
 .rd-live::after {
@@ -77,8 +78,8 @@
 .rd-live.is-playing,
 .rd-live.is-loading {
   box-shadow:
-    0 0 0 2.5px var(--accent-bright),
-    0 14px 30px -18px rgba(4, 120, 87, 0.9);
+    0 0 0 2.5px var(--saffron),
+    0 16px 30px -18px rgba(29, 27, 44, 0.85);
 }
 
 .rd-live.is-error {
@@ -138,13 +139,13 @@
 .rd-live .rd-play {
   margin-top: auto;
   align-self: flex-end;
-  background: #fff;
-  color: #047857;
+  background: var(--saffron);
+  color: var(--ink);
 }
 
 .rd-live.is-playing .rd-play {
-  background: var(--accent-bright);
-  color: #3b2400;
+  background: #fffaee;
+  color: var(--ink);
 }
 
 .rd-live .rd-fav {
@@ -410,4 +411,41 @@
 
 .rd-skeleton {
   padding-top: 4px;
+}
+
+/* A reciter's station: his portrait, with the play state in a small badge. */
+.rd-play.has-photo {
+  background: var(--surface-3);
+}
+
+.rd-play.has-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.rd-play.has-photo .rd-play-glyph {
+  position: absolute;
+  inset-block-end: -3px;
+  inset-inline-start: -3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.rd-play-glyph {
+  display: contents;
+}
+
+.rd-play.has-photo .rd-play-glyph .rd-bars {
+  transform: scale(0.6);
 }

@@ -3,7 +3,6 @@
  * One component keeps the bundle small and the stroke style consistent.
  */
 const P: Record<string, string> = {
-  logo: 'M3 13.5h4a4 4 0 0 1 4 4v4a3 3 0 0 0-3-3H3zM21 13.5h-4a4 4 0 0 0-4 4v4a3 3 0 0 1 3-3h4zM12 11.5V3M8.5 11.5v-5M15.5 11.5v-5M5 11.5V9M19 11.5V9',
   home: 'M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9',
   book: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z',
   headphones: 'M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z',
@@ -69,6 +68,10 @@ const P: Record<string, string> = {
   zap: 'M13 2 3 14h9l-1 8 10-12h-9z',
   gauge: 'M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0',
   waveform: 'M2 10v4M6 6v12M10 3v18M14 8v8M18 5v14M22 10v4',
+  heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',
+  wind: 'M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2',
+  hand: 'M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15',
 };
 
 export type IconName = keyof typeof P;

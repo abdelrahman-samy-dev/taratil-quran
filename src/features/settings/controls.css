@@ -166,7 +166,7 @@
 }
 
 .slider-value {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--primary);
   font-variant-numeric: tabular-nums;
   min-width: 3.5em;

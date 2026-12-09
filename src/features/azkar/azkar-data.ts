@@ -14,6 +14,8 @@ export interface Zekr {
   q?: string;
   /** Lead-in before the passage: a = isti'adha, b = basmala. */
   pre?: 'a' | 'b';
+  /** Starts a new group inside the category (e.g. "آيات الشفاء" in the ruqyah). */
+  head?: string;
 }
 
 export interface AzkarCategory {

@@ -1,12 +1,13 @@
 .listen-top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 @media (min-width: 900px) {
   .listen-top {
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 }
 
@@ -15,16 +16,29 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-xl);
   text-align: start;
+}
+
+.reciter-card {
+  min-width: 0;
+  background: var(--deep);
+  color: var(--on-deep);
+  box-shadow: var(--shadow-md);
+}
+
+.resume-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   transition:
     border-color var(--fast),
     box-shadow var(--fast);
 }
 
-.reciter-card:hover,
 .resume-card:hover {
-  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
 }
 
@@ -32,12 +46,12 @@
 .resume-icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   flex: none;
   border-radius: 14px;
-  background: linear-gradient(140deg, var(--primary), var(--primary-strong));
-  color: var(--on-primary);
+  background: var(--lapis);
+  color: #fffcf5;
 }
 
 .resume-icon {
@@ -56,13 +70,14 @@
 
 .reciter-label {
   font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-3);
+  font-weight: 500;
+  opacity: 0.75;
 }
 
 .reciter-name {
-  font-weight: 800;
-  font-size: 1.05rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -73,8 +88,199 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Narrow phones: let a long name take two lines instead of cutting it. */
+@media (max-width: 379px) {
+  .reciter-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+}
+
+.reciter-card .tag-accent {
+  background: rgba(217, 160, 50, 0.18);
+  color: var(--saffron);
+}
+
+/* ── Shelves of covers ─────────────────────────────────────────────── */
+.shelf {
+  margin-top: 26px;
+}
+
+.shelf-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(132px, 38vw, 172px);
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  padding: 14px 2px 26px;
+  margin-inline: -16px;
+  padding-inline: 16px;
+  scrollbar-width: none;
+  perspective: 1100px;
+}
+
+.shelf-track::-webkit-scrollbar {
+  display: none;
+}
+
+.shelf-item {
+  position: relative;
+  display: block;
+  scroll-snap-align: start;
+  border-radius: 14px;
+}
+
+.shelf-item:active .cover {
+  transform: scale(0.97);
+}
+
+.shelf-item .cover {
+  transition: transform var(--fast);
+}
+
+/* A wooden plank under every shelf, drawn in CSS. `local` makes it run the
+   whole scroll width, so the covers stand on one continuous board. */
+.shelf-track {
+  --wood-top: #e0b27a;
+  --wood-top-2: #cd985b;
+  --wood-face: #b07440;
+  --wood-face-2: #845528;
+  padding-bottom: 34px;
+  background:
+    repeating-linear-gradient(to bottom, rgba(60, 30, 10, 0.1) 0 1px, transparent 1px 4px) left bottom 10px / 100% 14px no-repeat local,
+    linear-gradient(to bottom, var(--wood-top), var(--wood-top-2)) left bottom 24px / 100% 9px no-repeat local,
+    linear-gradient(to bottom, var(--wood-face), var(--wood-face-2)) left bottom 10px / 100% 14px no-repeat local,
+    linear-gradient(to bottom, rgba(29, 27, 44, 0.26), transparent) left bottom 0 / 100% 10px no-repeat local;
+}
+
+[data-theme='dark'] .shelf-track,
+[data-theme='amoled'] .shelf-track {
+  --wood-top: #8a5f37;
+  --wood-top-2: #74502e;
+  --wood-face: #5c3c20;
+  --wood-face-2: #3d2714;
+}
+
+.shelf-shadow {
+  position: absolute;
+  inset-inline: 8%;
+  bottom: -6px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(29, 27, 44, 0.28), transparent);
+  pointer-events: none;
+}
+
+.shelf-item.is-current .cover {
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 5px var(--saffron),
+    0 18px 30px -22px rgba(29, 27, 44, 0.65);
+}
+
+@media (min-width: 1024px) {
+  .shelf-track {
+    margin-inline: 0;
+    padding-inline: 2px;
+    grid-auto-columns: 176px;
+  }
+}
+
+/* ── Reciter sheet ─────────────────────────────────────────────────── */
+.reciter-sheet .sheet-body {
+  padding-top: 18px;
+}
+
+.rs {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rs-cover {
+  width: min(210px, 58vw);
+  justify-self: center;
+  border-radius: 18px;
+}
+
+.rs-count {
+  font-size: 0.85rem;
   color: var(--text-3);
+  margin-bottom: 8px;
+}
+
+.rs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rs-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.rs-item.on {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--saffron) 70%, transparent);
+}
+
+.rs-item-text {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+}
+
+.rs-item-text strong {
+  font-weight: 600;
+}
+
+.rs-item-text span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.rs-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .rs {
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .rs-cover {
+    width: 100%;
+  }
+}
+
+/* ── Surahs ────────────────────────────────────────────────────────── */
+.listen-surahs-title {
+  margin-top: 18px;
 }
 
 .listen-tools {
@@ -91,7 +297,7 @@
 
 .surah-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 10px;
 }
 
@@ -109,13 +315,13 @@
 }
 
 .surah-card:hover {
-  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-color: var(--border-strong);
 }
 
 .surah-card.active {
-  border-color: var(--primary);
-  background: linear-gradient(to left, var(--primary-soft), var(--surface) 70%);
-  box-shadow: 0 8px 22px -14px var(--primary);
+  border-color: color-mix(in srgb, var(--saffron) 70%, transparent);
+  background: linear-gradient(to left, var(--accent-soft), var(--surface) 75%);
+  box-shadow: 0 10px 24px -16px rgba(140, 90, 11, 0.6);
 }
 
 .surah-card.unavailable {
@@ -130,43 +336,55 @@
   gap: 12px;
   padding: 12px 14px;
   text-align: start;
+  border-radius: var(--r-lg);
 }
 
 .surah-main:disabled {
   opacity: 1;
 }
 
+/* Surah number inside an eight-point star, like an ayah marker. */
 .surah-num {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   flex: none;
-  border-radius: 12px;
-  background: var(--surface-2);
   color: var(--text-2);
-  font-weight: 800;
-  font-size: 0.92rem;
-  transform: rotate(45deg);
+  font-weight: 700;
+  font-size: 0.86rem;
 }
 
-.surah-num > * {
-  transform: rotate(-45deg);
+.surah-num svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.surah-num:not(:has(> *)) {
-  transform: none;
-  border-radius: 12px;
+.surah-num path {
+  fill: var(--surface-2);
+  stroke: color-mix(in srgb, var(--saffron) 65%, transparent);
+  stroke-width: 1.3;
+  transition:
+    fill var(--fast),
+    stroke var(--fast);
+}
+
+.surah-num > span {
+  position: relative;
+  display: grid;
+  place-items: center;
 }
 
 .surah-card.active .surah-num {
-  background: var(--primary);
-  color: var(--on-primary);
-  transform: none;
+  color: var(--ink);
 }
 
-.surah-card.active .surah-num > * {
-  transform: none;
+.surah-card.active .surah-num path {
+  fill: var(--saffron);
+  stroke: var(--saffron);
 }
 
 .surah-text {
@@ -177,8 +395,8 @@
 }
 
 .surah-name {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.22rem;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

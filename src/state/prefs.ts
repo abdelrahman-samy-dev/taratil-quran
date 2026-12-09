@@ -63,7 +63,7 @@ export const resolvedTheme = computed<'light' | 'dark' | 'amoled'>(() => {
   return t;
 });
 
-const THEME_COLOR = { light: '#059669', dark: '#09090b', amoled: '#000000' } as const;
+const THEME_COLOR = { light: '#fffcf5', dark: '#1a1925', amoled: '#000000' } as const;
 
 effect(() => {
   const root = document.documentElement;

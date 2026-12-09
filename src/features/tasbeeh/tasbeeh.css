@@ -43,7 +43,7 @@
   display: grid;
   place-items: center;
   text-align: center;
-  font-family: var(--font-display);
+  font-family: var(--font-naskh);
   font-weight: 700;
   font-size: calc(1.75rem * var(--quran-scale));
   line-height: 1.5;
@@ -193,7 +193,7 @@
 
 .tb-num {
   font-size: clamp(3.4rem, 17vw, 4.8rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   animation: tb-pop 160ms var(--ease);
 }
@@ -310,7 +310,7 @@
   padding: 10px 12px;
   border-radius: var(--r-md);
   background: var(--accent-soft);
-  font-family: var(--font-display);
+  font-family: var(--font-naskh);
   font-size: 1.1rem;
   line-height: 1.9;
 }
@@ -387,7 +387,7 @@
 
 .tb-start {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--primary-ink);
   line-height: 1.6;
 }

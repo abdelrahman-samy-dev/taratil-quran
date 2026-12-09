@@ -1,3 +1,4 @@
+import { photoFor } from '../../data/photos';
 import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { downloadState, downloadSurah, removeDownload } from '../../audio/offline';
@@ -12,7 +13,9 @@ import {
   toggle,
   track,
 } from '../../audio/player';
+import { toneFor } from '../../audio/featured';
 import { ReciterPicker } from '../../audio/ReciterPicker';
+import { chooseRecitation, ReciterShelves } from '../../audio/ReciterShelves';
 import {
   findRecitation,
   loadRecitations,
@@ -24,11 +27,14 @@ import {
 import { arNum, normalizeArabic, parseArNum } from '../../lib/arabic';
 import { clock } from '../../lib/format';
 import { chapter, chapters, placeLabel } from '../../quran/data';
-import { prefs, setPref } from '../../state/prefs';
+import { prefs } from '../../state/prefs';
+import { CoverBadge } from '../../ui/art/Cover';
+import { starOutline } from '../../ui/art/Ornaments';
 import { Icon } from '../../ui/Icon';
 import { ErrorState, PageHeader, Segmented } from '../../ui/kit';
 import './listen.css';
 
+const STAR = starOutline(20, 20, 18.5, 0.8);
 const searchIndex = chapters.map((c) => normalizeArabic(`${c.ar} ${c.en}`));
 type Filter = 'all' | 'makkah' | 'madinah' | 'offline';
 
@@ -62,13 +68,22 @@ export default function ListenPage() {
 
   return (
     <div class="listen">
-      <PageHeader title="الاستماع للقرآن" subtitle="تلاوات لأكثر من ٢٠٠ قارئ مع تظليل الآية أثناء التلاوة" />
+      <PageHeader
+        banner="domes"
+        kicker="مجلس التلاوة"
+        title="الاستماع للقرآن"
+        subtitle="أكثر من مئتي قارئ بتسجيلاتهم الكاملة، والآية تتظلل أمامك مع التلاوة"
+      />
 
       <div class="listen-top">
-        <button class="reciter-card card" onClick={() => (pick.value = true)} aria-haspopup="dialog">
-          <span class="reciter-avatar" aria-hidden="true">
-            <Icon name="mic" size={22} />
-          </span>
+        <button class="reciter-card" onClick={() => (pick.value = true)} aria-haspopup="dialog">
+          {rec ? (
+            <CoverBadge seed={rec.reciterId} tone={toneFor(rec.reciterId)} size={54} photo={photoFor(rec.reciterId)} />
+          ) : (
+            <span class="reciter-avatar" aria-hidden="true">
+              <Icon name="mic" size={22} />
+            </span>
+          )}
           <span class="reciter-text">
             <span class="reciter-label">القارئ</span>
             <span class="reciter-name">{rec ? rec.name : recitationsError.value ? 'تعذر تحميل القراء' : 'جارٍ التحميل…'}</span>
@@ -83,7 +98,7 @@ export default function ListenPage() {
               </span>
             )}
           </span>
-          <span class="btn btn-sm btn-ghost">تغيير</span>
+          <span class="btn btn-sm btn-saffron">كل القرّاء</span>
         </button>
 
         {showResume && (
@@ -102,6 +117,9 @@ export default function ListenPage() {
         )}
       </div>
 
+      <ReciterShelves />
+
+      <h2 class="section-title listen-surahs-title">السور</h2>
       <div class="listen-tools">
         <label class="search-field">
           <Icon name="search" size={18} />
@@ -144,7 +162,12 @@ export default function ListenPage() {
                   onClick={() => (active ? toggle() : playSurah(c.id))}
                   aria-label={`${active && isPlaying.value ? 'إيقاف' : 'تشغيل'} سورة ${c.ar}`}
                 >
-                  <span class="surah-num">{active ? <EqualizerOrPlay /> : arNum(c.id)}</span>
+                  <span class="surah-num">
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                      <path d={STAR} />
+                    </svg>
+                    <span>{active ? <EqualizerOrPlay /> : arNum(c.id)}</span>
+                  </span>
                   <span class="surah-text">
                     <span class="surah-name display">سورة {c.ar}</span>
                     <span class="surah-meta">
@@ -194,12 +217,8 @@ export default function ListenPage() {
         open={pick.value}
         onClose={() => (pick.value = false)}
         onPick={(r) => {
-          setPref('reciter', r.id);
+          chooseRecitation(r);
           pick.value = false;
-          const cur = track.value;
-          if (cur?.kind === 'surah' && r.surahs.has(cur.surah)) {
-            void playSurah(cur.surah, { recitationId: r.id, ayah: currentAyah.value || undefined });
-          }
         }}
       />
     </div>

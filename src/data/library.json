@@ -1,0 +1,785 @@
+{
+ "people": [
+  {
+   "key": "amgad-samir",
+   "name": "أمجد سمير",
+   "honorific": "الشيخ",
+   "channelId": "UC_FFy2YxiElNMba-t-6VwTA",
+   "handle": "@amgad_samir",
+   "channelTitle": "أمجد سمير",
+   "kind": "lessons",
+   "note": "دروس في تدبّر القرآن والرقائق والسيرة، منها سلسلة «اهدنا» في تدبّر سورة الفاتحة."
+  },
+  {
+   "key": "ahmed-elaraby",
+   "name": "أحمد العربي",
+   "honorific": "د.",
+   "channelId": "UCF3kYy_SVFZVj5-YbFriKpQ",
+   "handle": "@Drahmedelarabyofficial",
+   "channelTitle": "د. أحمد العربي",
+   "kind": "podcast",
+   "note": "دروس في الرقائق وإصلاح القلب، وله سلسلة «تذوّق العبادات» مع «فاهم بودكاست»."
+  },
+  {
+   "key": "alaa-hamed",
+   "name": "علاء حامد",
+   "honorific": "الشيخ",
+   "channelId": "UCwLgnvgp32d8bHtQljXqWeQ",
+   "handle": "@3laaHamed",
+   "channelTitle": "Alaa Hamed - علاء حامد",
+   "kind": "lessons",
+   "note": "شرحٌ للسيرة النبوية على كتاب «الرحيق المختوم»، ودروسٌ في الرقائق."
+  },
+  {
+   "key": "hazem-shouman",
+   "name": "حازم شومان",
+   "honorific": "د.",
+   "channelId": "UCPuLTQ4ftEgpxfdSlN3Guhg",
+   "handle": "@DrHazemShouman",
+   "channelTitle": "د . حازم شومان - Dr . Hazem Shouman",
+   "kind": "lessons",
+   "note": "داعيةٌ مصري من المنصورة، له محاضرات وخطب في الرقائق وحسن الظن بالله."
+  },
+  {
+   "key": "ayman-swaid",
+   "name": "أيمن سويد",
+   "honorific": "د.",
+   "channelId": "UCKtLDrh3IgxwcZtxiTvOQAA",
+   "handle": "@Dr.AymanSwaid",
+   "channelTitle": "د. أيمن سويد Dr. Ayman Swaid",
+   "kind": "lessons",
+   "note": "عضو المجلس العالمي لشيوخ الإقراء، وله شرح كتاب «التجويد المصوَّر»."
+  },
+  {
+   "key": "fahad-alkandari",
+   "name": "فهد الكندري",
+   "honorific": "الشيخ",
+   "channelId": "UCTRGcT1KQVoQA1vdNLlbjhw",
+   "handle": "@فهد-الكندري",
+   "channelTitle": "Fahad Alkandari l فهد الكندري",
+   "kind": "lessons",
+   "note": "صاحب برنامج «مسافر مع القرآن» الذي يتنقّل فيه بين البلدان مع أهل القرآن."
+  },
+  {
+   "key": "ahmad-alnufais",
+   "name": "أحمد النفيس",
+   "honorific": "الشيخ",
+   "channelId": "UCTY0UNILf_OBsWF2WEv0mLQ",
+   "handle": "@Ahmad_Alnufais",
+   "channelTitle": "Ahmad alnufais | أحمد النفيس ",
+   "kind": "podcast",
+   "note": "قارئٌ وداعيةٌ من الكويت، له حوارات ومجالس في الرقائق والقرآن."
+  },
+  {
+   "key": "abdulmohsen-alahmad",
+   "name": "عبد المحسن الأحمد",
+   "honorific": "الشيخ",
+   "channelId": "UCXuQlnqATqwbZekYT30GG9g",
+   "handle": "@3bdelmohsen",
+   "channelTitle": "عبدالمحسن الأحمد",
+   "kind": "lessons",
+   "note": "محاضرات في الرقائق والتعلّق بالقرآن، منها «بالقرآن نحيا»."
+  },
+  {
+   "key": "alafasy",
+   "name": "مشاري راشد العفاسي",
+   "honorific": "الشيخ",
+   "channelId": "UCmMcOjsVehVlEOteyrhjI2Q",
+   "handle": "@alafasy",
+   "channelTitle": "Alafasy",
+   "kind": "recitation",
+   "note": "القناة الرسمية للشيخ، وتضمّ أرشيف تلاواته الصوتية والمرئية.",
+   "reciterId": 123
+  },
+  {
+   "key": "maher-almuaiqly",
+   "name": "ماهر المعيقلي",
+   "honorific": "الشيخ",
+   "channelId": "UCfimgqx1TcWuLkgcrm2Rkdw",
+   "handle": "@MaherAlMuaiqly",
+   "channelTitle": "Al Sheikh Maher Bin Hamad Al Muaiqly | الشيخ ماهر بن حمد المعيقلي",
+   "kind": "recitation",
+   "note": "القناة الرسمية للشيخ ماهر المعيقلي، وفيها تلاواته بنسخها الأصلية.",
+   "reciterId": 102
+  },
+  {
+   "key": "yasser-aldosari",
+   "name": "ياسر الدوسري",
+   "honorific": "أ.د.",
+   "channelId": "UCf5vl3vN4zU2NSdcL-3Z5Nw",
+   "handle": "@Yasseraldosry",
+   "channelTitle": "أ.د ياسر بن راشد الدوسري",
+   "kind": "recitation",
+   "note": "إمام وخطيب المسجد الحرام، وتنشر قناته الرسمية تلاواته وخطبه.",
+   "reciterId": 92
+  },
+  {
+   "key": "haramain-nabawi",
+   "name": "الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي",
+   "honorific": "",
+   "channelId": "UCIlGlkwiA6O_N_JBPasmNIA",
+   "handle": "@wmngovsa",
+   "channelTitle": "الهيئة العامة للعناية بشؤون الحرمين-المسجد النبوي ",
+   "kind": "khutba",
+   "note": "الحساب الرسمي للهيئة، وينشر خطب الجمعة من المسجد النبوي."
+  }
+ ],
+ "videos": [
+  {
+   "id": "j7Nnm12JuZw",
+   "title": "الشيخ عبد الباسط - سورة مريم (مرتل)",
+   "author": "القناة الرسمية للشيخ عبد الباسط عبد الصمد",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 51,
+   "duration": "23:30"
+  },
+  {
+   "id": "UR6vcevAi5o",
+   "title": "الشيخ عبد الباسط - سورة الكهف (مرتل)",
+   "author": "القناة الرسمية للشيخ عبد الباسط عبد الصمد",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 51,
+   "duration": "38:55"
+  },
+  {
+   "id": "vFR7LjO37to",
+   "title": "سورة يوسف - القارئ عبدالباسط عبدالصمد | Surah Yusuf - Qari Abdulbasit Abdussamad | ᴴᴰ",
+   "author": "موقع الشيخ عبد الباسط عبد الصمد",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 51,
+   "duration": "1:22:03"
+  },
+  {
+   "id": "v1XK6uB_R2U",
+   "title": "تجويد الشيخ محمد صديق المنشاوي - سورة مريم - نادر",
+   "author": "القنديل الرمادي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 112,
+   "duration": "41:07"
+  },
+  {
+   "id": "usO4zCCoprI",
+   "title": "الشيخ المنشاوي - سورة الحشر (مُرتَّل)",
+   "author": "القناة الرسمية للشيخ محمد صديق المنشاوي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 112,
+   "duration": "9:20"
+  },
+  {
+   "id": "cGLQax3zBzU",
+   "title": "الشيخ المنشاوي - سورة يس - تلاوة مُرتَّلة",
+   "author": "القناة الرسمية للشيخ محمد صديق المنشاوي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 112,
+   "duration": "15:36"
+  },
+  {
+   "id": "Dv-HKyt7QUE",
+   "title": "الشيخ الحصري - سورة البقرة (مرتّل)",
+   "author": "القناة الرسمية للشيخ محمود خليل الحصري",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 118,
+   "duration": "3:19:17"
+  },
+  {
+   "id": "6pjPrvL8-d4",
+   "title": "الشيخ الحصري - سورة الكهف (مرتّل)",
+   "author": "القناة الرسمية للشيخ محمود خليل الحصري",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 118,
+   "duration": "47:51"
+  },
+  {
+   "id": "f2KkpFENMxE",
+   "title": "الشيخ مصطفى إسماعيل - سورة الكهف (مُرتّل)",
+   "author": "القناة الرسمية للشيخ مصطفى إسماعيل",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 125,
+   "duration": "39:26"
+  },
+  {
+   "id": "qKN_zWRTYOo",
+   "title": "الشيخ مصطفى إسماعيل - سورة البقرة (مُرتّل)",
+   "author": "القناة الرسمية للشيخ مصطفى إسماعيل",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 125,
+   "duration": "1:56:10"
+  },
+  {
+   "id": "sVYb_novvMk",
+   "title": "محمد رفعت - سورة مريم [الاية ١-٤٠]",
+   "author": "القناة الرسمية للشيخ محمد رفعت",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 241,
+   "duration": "45:05"
+  },
+  {
+   "id": "7_M3t1L8_L4",
+   "title": "روائع الشيخ محمد رفعت - سورة الكهف | Muhamad Refaat - Surah Al Kahf",
+   "author": "القناة الرسمية للشيخ محمد رفعت",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 241,
+   "duration": "54:59"
+  },
+  {
+   "id": "KcIM1pglGao",
+   "title": "سورة الكهف - محمود علي البنا",
+   "author": "القناة الرسمية لفضيلة الشيخ محمود على البنّا",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 121,
+   "duration": "31:59"
+  },
+  {
+   "id": "r-cfal0wVX4",
+   "title": "سورة مريم - محمود علي البنا",
+   "author": "القناة الرسمية لفضيلة الشيخ محمود على البنّا",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 121,
+   "duration": "20:38"
+  },
+  {
+   "id": "yIb3fmhZRTI",
+   "title": "سورة يس - الشيخ محمد محمود الطبلاوي - مجود - جودة عالية",
+   "author": "Mohamed Zidan",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 106,
+   "duration": "42:58"
+  },
+  {
+   "id": "AYib62jG5-o",
+   "title": "اجمل ما قرأ الشيخ محمد محمود الطبلاوي - تلاوة مرئيه نادره تاريخيه",
+   "author": "دولة القرآن الكريم",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 106,
+   "duration": "14:09"
+  },
+  {
+   "id": "bT9fOlLoJzo",
+   "title": "الشيخ الدكتور أحمد نعينع ما تيسـر من سورة الشعراء من التلاوات الرائعة HD",
+   "author": "مَعـيـن l للقرآن الكريم HD",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 9,
+   "duration": "28:02"
+  },
+  {
+   "id": "m0NbsVxmaMo",
+   "title": "أحسن القصص سورة يوسف القارئ الطبيب أحمد نعينع",
+   "author": "القناة الرسمية للشيخ الدكتور أحمد نعينع",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 9,
+   "duration": "1:44:38"
+  },
+  {
+   "id": "h7F5Qp0JJAM",
+   "title": "سورة الكهف كاملة القارىء محمد جبريل",
+   "author": "Ahmed Farouk",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 111,
+   "duration": "39:29"
+  },
+  {
+   "id": "mxgQ56Vlo78",
+   "title": "الشيخ محمد جبريل | سورة يوسف عام ٢٠٠٤مـ - ١٤٢٥هـ | برواية حفص عن عاصم من طريق الطيبة",
+   "author": "Sheikh Muhammad Jebril",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 111,
+   "duration": "39:53"
+  },
+  {
+   "id": "fLHVCOLU_WI",
+   "title": "سورة الكهف 2005م الشيخ مشاري راشد العفاسي Surah Al-Kahf Mishary Rashid Alafasy",
+   "author": "Alafasy",
+   "category": "recitation",
+   "person": "alafasy",
+   "reciterId": 123,
+   "duration": "39:37"
+  },
+  {
+   "id": "X2YnP50cwNU",
+   "title": "Surah Al-Baqarah Mishary Rashed Alafasy سورة البقرة 1422هـ 2001م الشيخ مشاري راشد العفاسي",
+   "author": "Alafasy",
+   "category": "recitation",
+   "person": "alafasy",
+   "reciterId": 123,
+   "duration": "2:21:21"
+  },
+  {
+   "id": "kFn64z09MWA",
+   "title": "سورة يس 2013م الشيخ مشاري راشد العفاسي Surah Yasin - Mishary Alafasy",
+   "author": "Alafasy",
+   "category": "recitation",
+   "person": "alafasy",
+   "reciterId": 123,
+   "duration": "19:16"
+  },
+  {
+   "id": "d59osNA2LsQ",
+   "title": "قبس من تلاوة معالي الشيخ أ.د. عبدالرحمن السديس بـ المسجد الحرام من ليلة 19 رمضان 1447هـ.",
+   "author": "شؤون الأئمة والمؤذنين",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 54,
+   "duration": "8:15"
+  },
+  {
+   "id": "sCuTOJ6K3RA",
+   "title": "Surah Al Kahf Sudais (No Ads) 4K سورة الكهف مكتوبة (بدون اعلانات) الشيخ عبد الرحمن السديس جودة عالية",
+   "author": "Jannah Productions",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 54,
+   "duration": "24:55"
+  },
+  {
+   "id": "gC95Fe9ljuA",
+   "title": "إصدار مرئي من محراب الحرم المكي لجميع تلاوات الشيخ عبدالرحمن السديس لشهر رمضان 1443هـ",
+   "author": "مزامير آل داوود",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 54,
+   "duration": "1:10:55"
+  },
+  {
+   "id": "b4i7j6U7Ul8",
+   "title": "الشيخ ماهر المعيقلي - سورة البقرة (النسخة الأصلية) | (Surat Al-Baqarah (Official Audio",
+   "author": "Al Sheikh Maher Bin Hamad Al Muaiqly | الشيخ ماهر بن حمد المعيقلي",
+   "category": "recitation",
+   "person": "maher-almuaiqly",
+   "reciterId": 102,
+   "duration": "1:33:32"
+  },
+  {
+   "id": "GiC3CxD5tkM",
+   "title": "الشيخ ماهر المعيقلي - سورة الكهف (النسخة الأصلية) | (Surat Al-Kahf (Official Audio",
+   "author": "Al Sheikh Maher Bin Hamad Al Muaiqly | الشيخ ماهر بن حمد المعيقلي",
+   "category": "recitation",
+   "person": "maher-almuaiqly",
+   "reciterId": 102,
+   "duration": "23:39"
+  },
+  {
+   "id": "lEiaAwYZTfU",
+   "title": "سـورة طـه كاملة | لفضيلة الشيخ د. ماهر المعيقلي | تراويح ليلة ١٥ رمضان ١٤٤٠هـ",
+   "author": "تلاوات د. ماهر المعيقلي - almuaiqly10",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 102,
+   "duration": "21:33"
+  },
+  {
+   "id": "kJ0L1E6dyrY",
+   "title": "سورة طه بتحبير فريد للشيخ د. ياسر الدوسري من الحرم المكي | Surah Taha",
+   "author": "أ.د ياسر بن راشد الدوسري",
+   "category": "recitation",
+   "person": "yasser-aldosari",
+   "reciterId": 92,
+   "duration": "25:11"
+  },
+  {
+   "id": "_GsKIvd99YQ",
+   "title": "سورة الرحمن للشيخ د. ياسر الدوسري - Surah Ar-Rahman | Yasser Al-Dosari",
+   "author": "أ.د ياسر بن راشد الدوسري",
+   "category": "recitation",
+   "person": "yasser-aldosari",
+   "reciterId": 92,
+   "duration": "34:59"
+  },
+  {
+   "id": "63_AOCldyXo",
+   "title": "فاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي",
+   "author": "فاهم بودكاست",
+   "category": "podcast",
+   "person": "ahmed-elaraby",
+   "reciterId": null,
+   "duration": "2:12:48"
+  },
+  {
+   "id": "hK-9Be0prrA",
+   "title": "فاهم 37 | سلسلة تذوق العبادات - (2) القرآن | مع د. أحمد العربي",
+   "author": "فاهم بودكاست",
+   "category": "podcast",
+   "person": "ahmed-elaraby",
+   "reciterId": null,
+   "duration": "1:49:16"
+  },
+  {
+   "id": "r02p3K4Fhw0",
+   "title": "فاهم 86 | سلسلة رحلة الخلود - (1) الموت | مع د. أحمد العربي",
+   "author": "فاهم بودكاست",
+   "category": "podcast",
+   "person": "ahmed-elaraby",
+   "reciterId": null,
+   "duration": "1:54:09"
+  },
+  {
+   "id": "ZWraKKwNfpE",
+   "title": "كيف نصل إلى القلب السليم؟ | د.أحمد العربي | بودكاست بدون ورق",
+   "author": "بودكاست بدون ورق",
+   "category": "podcast",
+   "person": "ahmed-elaraby",
+   "reciterId": null,
+   "duration": "1:40:44"
+  },
+  {
+   "id": "35dxmgthnPM",
+   "title": "ماذا أريد من رمضان؟ د. أحمد العربي - الشيخ هيثم الدخين",
+   "author": "د. أحمد العربي",
+   "category": "podcast",
+   "person": "ahmed-elaraby",
+   "reciterId": null,
+   "duration": "1:42:10"
+  },
+  {
+   "id": "KB9__WJkSwY",
+   "title": "١- فاتحة الفاتحة | اهدنا | تأملات في سورة الفاتحة",
+   "author": "أمجد سمير",
+   "category": "lesson",
+   "person": "amgad-samir",
+   "reciterId": null,
+   "duration": "1:23:22"
+  },
+  {
+   "id": "Pq0iNJ4HVqc",
+   "title": "ألهاكم التكاثر | تدبر سورة التكاثر",
+   "author": "أمجد سمير",
+   "category": "lesson",
+   "person": "amgad-samir",
+   "reciterId": null,
+   "duration": "1:03:02"
+  },
+  {
+   "id": "sLy8yMk2qcE",
+   "title": "أستخيرك | تأملات في دعاء الاستخارة",
+   "author": "أمجد سمير",
+   "category": "lesson",
+   "person": "amgad-samir",
+   "reciterId": null,
+   "duration": "1:09:59"
+  },
+  {
+   "id": "agFMbV32JIc",
+   "title": "فاهم 54 | سلسلة لازم تتحرر - (1) التحرر من الغفلة | مع الشيخ/ أمجد سمير",
+   "author": "فاهم بودكاست",
+   "category": "podcast",
+   "person": "amgad-samir",
+   "reciterId": null,
+   "duration": "1:39:08"
+  },
+  {
+   "id": "Ys2W-xsyw2M",
+   "title": "البداية الإبراهيمية _ليه لازم السيرة تبدأ من هنا| السيرة النبوية 2 | كتاب الرحيق المختوم | علاء حامد",
+   "author": "Alaa Hamed - علاء حامد",
+   "category": "lesson",
+   "person": "alaa-hamed",
+   "reciterId": null,
+   "duration": "1:10:39"
+  },
+  {
+   "id": "0nCBMsZvxdw",
+   "title": "لأول مرة| شرح شجرة النسب النبوي | هتفهم معلومات صعبة بأبسط أسلوب | ( السيرة النبوية ) (3) |علاء حامد",
+   "author": "Alaa Hamed - علاء حامد",
+   "category": "lesson",
+   "person": "alaa-hamed",
+   "reciterId": null,
+   "duration": "1:07:50"
+  },
+  {
+   "id": "-rZF4cI2Ob4",
+   "title": "الفتح الأعظم | فتح مكة | تفاصيل مؤثرة تعرفها لأول مرة | السيرة النبوية ( 44 ) | م علاء حامد",
+   "author": "Alaa Hamed - علاء حامد",
+   "category": "lesson",
+   "person": "alaa-hamed",
+   "reciterId": null,
+   "duration": "1:36:54"
+  },
+  {
+   "id": "GI02MRtbLKg",
+   "title": "ذنوب الخلوات ( الجزء الأول ) - م/ علاء حامد",
+   "author": "Alaa Hamed - علاء حامد",
+   "category": "lesson",
+   "person": "alaa-hamed",
+   "reciterId": null,
+   "duration": "1:12:59"
+  },
+  {
+   "id": "ku9YOLTDppk",
+   "title": "قصص عجيبة في حسن الظن بالله | #محاضرة | د . حازم شومان",
+   "author": "د . حازم شومان - Dr . Hazem Shouman",
+   "category": "lesson",
+   "person": "hazem-shouman",
+   "reciterId": null,
+   "duration": "32:25"
+  },
+  {
+   "id": "2N0p8SIfe74",
+   "title": "أسرار الذكر | #محاضرة | د . حازم شومان",
+   "author": "د . حازم شومان - Dr . Hazem Shouman",
+   "category": "lesson",
+   "person": "hazem-shouman",
+   "reciterId": null,
+   "duration": "57:30"
+  },
+  {
+   "id": "ui_TcaF7mHQ",
+   "title": "عجائب الصلاة على رسول الله ﷺ الجزء الأول",
+   "author": "د . حازم شومان - Dr . Hazem Shouman",
+   "category": "lesson",
+   "person": "hazem-shouman",
+   "reciterId": null,
+   "duration": "1:20:08"
+  },
+  {
+   "id": "JumUAaQ93ss",
+   "title": "قصة سيدنا آدم | اللقاء ( 01 ) | #أبي_آدم | د . حازم شومان",
+   "author": "د . حازم شومان - Dr . Hazem Shouman",
+   "category": "lesson",
+   "person": "hazem-shouman",
+   "reciterId": null,
+   "duration": "1:09:41"
+  },
+  {
+   "id": "H6WTnSZ6G-0",
+   "title": "شرح كتاب التجويد المصور || الحلقة ( 1 ) || مقدمة في علم التجويد || د. أيمن سويد",
+   "author": "د. أيمن سويد Dr. Ayman Swaid",
+   "category": "lesson",
+   "person": "ayman-swaid",
+   "reciterId": null,
+   "duration": "22:39"
+  },
+  {
+   "id": "Es_a0IGHofc",
+   "title": "شرح كتاب التجويد المصور || الحلقة ( 3 ) || باب مخارج الحروف ـ الجوف ـ || د. أيمن سويد",
+   "author": "د. أيمن سويد Dr. Ayman Swaid",
+   "category": "lesson",
+   "person": "ayman-swaid",
+   "reciterId": null,
+   "duration": "16:10"
+  },
+  {
+   "id": "LYOO-6f3s0U",
+   "title": "شرح كتاب التجويد المصور || الحلقة ( 25 ) || أحكام النون الساكنة والتنوين || د. أيمن سويد",
+   "author": "د. أيمن سويد Dr. Ayman Swaid",
+   "category": "lesson",
+   "person": "ayman-swaid",
+   "reciterId": null,
+   "duration": "27:52"
+  },
+  {
+   "id": "efQQqv9bhxw",
+   "title": "برنامج مسافر مع القرآن الحلقة 2 -- الإخلاص -- مصر",
+   "author": "Fahad Alkandari l فهد الكندري",
+   "category": "lesson",
+   "person": "fahad-alkandari",
+   "reciterId": null,
+   "duration": "18:11"
+  },
+  {
+   "id": "wSCkFBu4wjM",
+   "title": "حلقة 2 مسافر مع القرآن 2 فهد الكندري في المدينة المنورة Ep2 Traveler with the Quran 2",
+   "author": "Fahad Alkandari l فهد الكندري",
+   "category": "lesson",
+   "person": "fahad-alkandari",
+   "reciterId": null,
+   "duration": "21:58"
+  },
+  {
+   "id": "F6QrXSUVGmw",
+   "title": "حلقة 21 مسافر مع القرآن 2 الشيخ فهد الكندري في الصين Ep21 Traveler with the Quran china",
+   "author": "Fahad Alkandari l فهد الكندري",
+   "category": "lesson",
+   "person": "fahad-alkandari",
+   "reciterId": null,
+   "duration": "22:40"
+  },
+  {
+   "id": "KBEFZ_EA_KA",
+   "title": "كيف تواجه أزمات الحياة بالصلاة؟ | بودكاست روايتهم 013 | أحمد النفيس",
+   "author": "بودكاست روايتهم ",
+   "category": "podcast",
+   "person": "ahmad-alnufais",
+   "reciterId": null,
+   "duration": "1:55:08"
+  },
+  {
+   "id": "6lcVobxXLR8",
+   "title": "بودكاست الشيخين الأحمدين | النفيس والعربي | لا تبتعد",
+   "author": "Ahmad alnufais | أحمد النفيس ",
+   "category": "podcast",
+   "person": "ahmad-alnufais",
+   "reciterId": null,
+   "duration": "1:57:10"
+  },
+  {
+   "id": "9WBXSmF9S5I",
+   "title": "لماذا نحب قراءة سورة يوسف؟ - بودكاست قراء",
+   "author": "Atheer - أثير",
+   "category": "podcast",
+   "person": "ahmad-alnufais",
+   "reciterId": null,
+   "duration": "1:44:39"
+  },
+  {
+   "id": "Vk2Si4UUR5U",
+   "title": "بالقرآن نحيا .. محاضرة كاملة مميزة",
+   "author": "عبدالمحسن الأحمد",
+   "category": "lesson",
+   "person": "abdulmohsen-alahmad",
+   "reciterId": null,
+   "duration": "1:32:33"
+  },
+  {
+   "id": "RI3mQ9HbdUk",
+   "title": "محاضرة إن الله يحب التوابين الشيخ عبدالمحسن الاحمد",
+   "author": "عبدالمحسن الأحمد",
+   "category": "lesson",
+   "person": "abdulmohsen-alahmad",
+   "reciterId": null,
+   "duration": "1:31:09"
+  },
+  {
+   "id": "EYAKFRCLzvs",
+   "title": "غذاء الروح - محاضرة مؤثرة لعبدالمحسن الأحمد",
+   "author": "عبدالمحسن الأحمد",
+   "category": "lesson",
+   "person": "abdulmohsen-alahmad",
+   "reciterId": null,
+   "duration": "56:01"
+  },
+  {
+   "id": "U_6cKCUizOA",
+   "title": "خطبة الجمعة : فضائل التوبة والإستغفار  19 رجب 1444هـ | الشيخ أحمد بن طالب",
+   "author": "الهيئة العامة للعناية بشؤون الحرمين-المسجد النبوي ",
+   "category": "khutba",
+   "person": "haramain-nabawi",
+   "reciterId": null,
+   "duration": "23:23"
+  },
+  {
+   "id": "EEmWlvRj18w",
+   "title": "خطبة الجمعة : بر الوالدين 4 ربيع الأول 1444هـ | لفضيلة الشيخ عبدالله البعيجان",
+   "author": "الهيئة العامة للعناية بشؤون الحرمين-المسجد النبوي ",
+   "category": "khutba",
+   "person": "haramain-nabawi",
+   "reciterId": null,
+   "duration": "16:22"
+  },
+  {
+   "id": "37FE0E9Ygtk",
+   "title": "خطبة الجمعة : سر الصلاة | 3 صفر 1443هـ | لفضيلة الشيخ أحمد طالب",
+   "author": "الهيئة العامة للعناية بشؤون الحرمين-المسجد النبوي ",
+   "category": "khutba",
+   "person": "haramain-nabawi",
+   "reciterId": null,
+   "duration": "14:45"
+  },
+  {
+   "id": "l5NP4lQeqc0",
+   "title": "إلا ما سعى | خطبة جمعة المسجد النبوي الشريف 30 / 6 / 1442 هـ الشيخ أحمد طالب",
+   "author": "الهيئة العامة للعناية بشؤون الحرمين-المسجد النبوي ",
+   "category": "khutba",
+   "person": "haramain-nabawi",
+   "reciterId": null,
+   "duration": "15:32"
+  },
+  {
+   "id": "4VXPeSLEjXA",
+   "title": "خطبة الجمعة من منبر المسجد الحرام لفضيلة الشيخ د. ياسر الدوسري | علو الهمة | 14-4-1448هـ",
+   "author": "تلاوات ياسر الدوسري إمام الحرم المكي",
+   "category": "khutba",
+   "person": "yasser-aldosari",
+   "reciterId": null,
+   "duration": "17:36"
+  },
+  {
+   "id": "kzStcEvAWvM",
+   "title": "نفسي أتوب | #خطبة_الجمعة | د . حازم شومان",
+   "author": "د . حازم شومان - Dr . Hazem Shouman",
+   "category": "khutba",
+   "person": "hazem-shouman",
+   "reciterId": null,
+   "duration": "47:32"
+  }
+ ],
+ "sites": [
+  {
+   "name": "المكتبة الشاملة",
+   "url": "https://shamela.ws/",
+   "note": "مكتبة رقمية واسعة لكتب التراث الإسلامي، يمكن تصفّحها والبحث في نصوصها.",
+   "kind": "library"
+  },
+  {
+   "name": "تراث",
+   "url": "https://app.turath.io/",
+   "note": "منصّة لقراءة الكتب الإسلامية وتحميلها.",
+   "kind": "library"
+  },
+  {
+   "name": "جامع الكتب الإسلامية",
+   "url": "https://ketabonline.com/ar",
+   "note": "مكتبة إلكترونية مجانية تضمّ آلاف الكتب الإسلامية مع البحث في نصوصها.",
+   "kind": "library"
+  },
+  {
+   "name": "كتب السيرة النبوية في المكتبة الشاملة",
+   "url": "https://shamela.ws/category/24",
+   "note": "قسم السيرة النبوية في المكتبة الشاملة، ويضمّ أمّهات كتب السيرة.",
+   "kind": "seerah"
+  },
+  {
+   "name": "المصحف الإلكتروني بجامعة الملك سعود",
+   "url": "https://quran.ksu.edu.sa/",
+   "note": "مصحف إلكتروني فيه التلاوات والتفاسير والترجمات.",
+   "kind": "quran"
+  },
+  {
+   "name": "قرآن.كوم",
+   "url": "https://quran.com/ar",
+   "note": "منصّة لقراءة القرآن الكريم والاستماع إليه ودراسته.",
+   "kind": "quran"
+  },
+  {
+   "name": "مجمع الملك فهد لطباعة المصحف الشريف",
+   "url": "https://qurancomplex.gov.sa/",
+   "note": "الموقع الرسمي للمجمع المعنيّ بنشر القرآن الكريم وعلومه وترجمات معانيه.",
+   "kind": "quran"
+  },
+  {
+   "name": "الباحث القرآني",
+   "url": "https://tafsir.app/",
+   "note": "يجمع التفاسير والقراءات وإعراب القرآن وأسباب النزول في مكان واحد.",
+   "kind": "tafsir"
+  },
+  {
+   "name": "الموسوعة القرآنية",
+   "url": "https://quranpedia.net/",
+   "note": "موسوعة للقرآن الكريم وعلومه: القراءات والتفاسير والترجمات والتجويد.",
+   "kind": "tafsir"
+  },
+  {
+   "name": "الموسوعة الحديثية – الدرر السنية",
+   "url": "https://dorar.net/hadith",
+   "note": "محرّك للبحث في الأحاديث ومعرفة درجتها وتخريجها.",
+   "kind": "hadith"
+  }
+ ]
+}

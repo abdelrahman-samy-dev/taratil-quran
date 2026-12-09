@@ -1,0 +1,495 @@
+/* ── Hand-built art: covers, badges, ornaments ─────────────────────────── */
+
+/* Reciter cover: art on top, a paper band with the name below. */
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--cv-bg, var(--surface-3));
+  box-shadow:
+    0 0 0 1px rgba(29, 27, 44, 0.08),
+    0 18px 30px -22px rgba(29, 27, 44, 0.65);
+  isolation: isolate;
+  text-align: start;
+}
+
+.cover-art {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Print texture over the art. */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(105deg, rgba(255, 255, 255, 0.16), transparent 32%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-band {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 11px 10px;
+  background: #fffaee;
+  color: #1d1b2c;
+  border-top: 3px solid var(--cv-fg);
+  box-shadow: inset 0 3px 0 var(--cv-deep);
+}
+
+.cover-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5em;
+}
+
+.cover-sub {
+  font-size: 0.72rem;
+  color: #655f70;
+  font-variant-numeric: tabular-nums;
+}
+
+.cover-flag {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  background: #fffaee;
+  color: #1d1b2c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+}
+
+.cover-lg {
+  border-radius: 18px;
+}
+
+.cover-lg .cover-band {
+  padding: 12px 14px 14px;
+}
+
+.cover-lg .cover-name {
+  font-size: 1.35rem;
+}
+
+.cover-lg .cover-sub {
+  font-size: 0.82rem;
+}
+
+.cover.skeleton {
+  box-shadow: none;
+}
+
+.cover-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.cover-badge svg {
+  display: block;
+}
+
+/* Tilt (driven by ui/tilt.ts on fine pointers). */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 260ms var(--ease);
+  transform-style: preserve-3d;
+}
+
+[data-tilt]:hover {
+  transition: transform 90ms linear;
+}
+
+[data-tilt] .cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.28), transparent 55%);
+  opacity: 0;
+  transition: opacity 200ms;
+  pointer-events: none;
+}
+
+[data-tilt]:hover .cover::before {
+  opacity: 1;
+}
+
+/* Lattice backgrounds */
+.lattice {
+  display: block;
+  pointer-events: none;
+}
+
+/* ── ✦ ── */
+.star-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--saffron);
+  flex: 1;
+  max-width: 120px;
+}
+
+.star-rule i {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* ── Shelf headers (listen + home) ─────────────────────────────────── */
+.shelf-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.shelf-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.shelf-note {
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+.shelf-arrows {
+  display: none;
+  gap: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shelf-arrows {
+    display: flex;
+  }
+
+  .shelf-arrows .icon-btn {
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+/* ── Timeline: the masters on one line, by year of birth ───────────── */
+.tl {
+  margin-top: 26px;
+}
+
+.tl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.tl-kicker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tl-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(128px, 36vw, 168px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  margin-inline: -16px;
+  padding: 6px 16px 10px;
+  scrollbar-width: none;
+}
+
+.tl-track::-webkit-scrollbar {
+  display: none;
+}
+
+.tl-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.tl-stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: clamp(176px, 46vw, 228px);
+}
+
+/* A soft arch of light behind each figure. */
+.tl-stage::before {
+  content: '';
+  position: absolute;
+  inset-inline: 12%;
+  bottom: 6px;
+  height: 78%;
+  border-radius: 999px 999px 10px 10px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--saffron) 22%, transparent), transparent 85%);
+  opacity: 0;
+  transition: opacity var(--med) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tl-item:hover .tl-stage::before {
+    opacity: 1;
+  }
+}
+
+.tl-item.is-current .tl-stage::before {
+  opacity: 1;
+}
+
+/* The line: one segment per item, so it runs edge to edge across the track. */
+.tl-rail {
+  position: relative;
+  width: calc(100% + 8px);
+  height: 30px;
+  margin: 10px -4px 0;
+}
+
+.tl-rail::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  border-top: 2px solid color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.tl-rail::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.tl-item.is-current .tl-rail::after {
+  background: var(--saffron);
+}
+
+/* The years between two reciters: a small tag sitting on the line, halfway
+   between their dots, clear of the portraits above. */
+.tl-gap {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+  padding: 1px 8px;
+  border-radius: var(--r-full);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.tl-year {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  line-height: 1.1;
+}
+
+.tl-name {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.tl-span {
+  font-size: 0.76rem;
+  color: var(--text-3);
+}
+
+.tl-note {
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--saffron) 16%, transparent);
+  color: color-mix(in srgb, var(--saffron) 55%, var(--text));
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tl-compact .tl-stage {
+  height: clamp(150px, 40vw, 196px);
+}
+
+@media (min-width: 1024px) {
+  .tl-track {
+    margin-inline: 0;
+    padding-inline: 0;
+    grid-auto-columns: minmax(150px, 1fr);
+  }
+}
+
+/* ── Real photographs ────────────────────────────────────────────────── */
+.cover-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--cv-deep, #1d1b2c);
+}
+
+.cover-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+/* Settle the photo onto the band in the reciter's colour. */
+.cover-photo::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 34%;
+  background: linear-gradient(to top, color-mix(in srgb, var(--cv-deep, #1d1b2c) 70%, transparent), transparent);
+}
+
+/* Timeline portraits sit in an arched window, like a mihrab. */
+.tl-portrait {
+  position: relative;
+  display: block;
+  width: min(86%, 150px);
+  aspect-ratio: 4 / 5;
+  margin-bottom: 6px;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  background: var(--surface-3);
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 4px color-mix(in srgb, var(--saffron) 70%, transparent),
+    0 18px 28px -20px rgba(29, 27, 44, 0.7);
+  transition: transform var(--med) var(--ease);
+}
+
+.tl-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+.tl-stage.has-photo::before {
+  inset-inline: 4%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tl-item:hover .tl-portrait {
+    transform: translateY(-6px);
+  }
+}
+
+.tl-item:active .tl-portrait {
+  transform: scale(0.97);
+}
+
+.tl-item.is-current .tl-portrait {
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 6px var(--saffron),
+    0 18px 28px -20px rgba(29, 27, 44, 0.7);
+}
+
+.cover-badge.has-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+/* No photo yet: the reciter's family name in an arched window. */
+.tl-monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(86%, 150px);
+  aspect-ratio: 4 / 5;
+  margin-bottom: 6px;
+  padding: 14px 10px 10px;
+  border-radius: 999px 999px 14px 14px;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(217, 160, 50, 0.28), transparent 70%),
+    linear-gradient(170deg, var(--deep), var(--deep-2));
+  color: var(--saffron);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 4px color-mix(in srgb, var(--saffron) 70%, transparent),
+    0 18px 28px -20px rgba(29, 27, 44, 0.7);
+  transition: transform var(--med) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tl-item:hover .tl-monogram {
+    transform: translateY(-6px);
+  }
+}

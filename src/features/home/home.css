@@ -1,189 +1,411 @@
+/* ── Home ──────────────────────────────────────────────────────────────────
+   Mobile: one column. Desktop: the sky hero beside a side column, then the
+   ayah and hadith side by side, then the sections. */
 .home {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 14px;
-}
-
-.home-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.home-greet {
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 0.95rem;
-}
-
-.home-date {
-  font-size: calc(1.7rem * var(--font-scale));
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.home-sub {
-  color: var(--text-3);
-  font-size: 0.88rem;
-}
-
-.streak-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  border-radius: var(--r-full);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 800;
-  flex: none;
-}
-
-.streak-pill small {
-  font-weight: 700;
-  font-size: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'hero' 'side' 'banners' 'ayah' 'reciters' 'hadith' 'sections';
 }
 
 .home-hero {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px;
-  background:
-    radial-gradient(500px 200px at 0% 0%, color-mix(in srgb, var(--accent-bright) 14%, transparent), transparent 70%),
-    linear-gradient(135deg, #0f5132, #047857 55%, #059669);
-  color: #fff;
-  border: 0;
-  box-shadow: 0 18px 40px -22px rgba(4, 120, 87, 0.8);
+  grid-area: hero;
+}
+.home-side {
+  grid-area: side;
+}
+.home-ayah {
+  grid-area: ayah;
+}
+.home-reciters {
+  grid-area: reciters;
+}
+.home-hadith {
+  grid-area: hadith;
+}
+.home-banners {
+  grid-area: banners;
+}
+.home-sections {
+  grid-area: sections;
 }
 
-[data-theme='amoled'] .home-hero {
-  background: linear-gradient(135deg, #03140c, #062a1b);
-  border: 1px solid var(--border);
+@media (min-width: 1024px) {
+  .home {
+    gap: 18px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+    grid-template-areas:
+      'hero side'
+      'banners banners'
+      'ayah ayah'
+      'reciters reciters'
+      'hadith hadith'
+      'sections sections';
+  }
+
+  /* The side column matches the hero's height: the reading card takes the rest. */
+  .home-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-side > :first-child {
+    flex: 1;
+  }
+}
+
+/* ── Hero: the skyline under today's sky ─────────────────────────────── */
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  isolation: isolate;
+  color: #fbf6ea;
+  background: linear-gradient(180deg, var(--sky-top, #171a45) 0%, var(--sky-mid, #2a2d63) 58%, var(--sky-bottom, #2a2d63) 100%);
+  box-shadow: var(--shadow-md);
+}
+
+/* The skyline keeps its proportions: under the words on phones, behind them on wide cards. */
+.home-hero .skyline {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -64px;
+  position: relative;
+  z-index: -1;
+}
+
+.home-hero .skyline g {
+  will-change: transform;
 }
 
 .home-hero::after {
   content: '';
   position: absolute;
-  inset-inline-end: -40px;
-  top: -40px;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  border: 30px solid rgba(255, 255, 255, 0.05);
+  inset: 0;
+  z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 
-.hero-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  position: relative;
-  z-index: 1;
+.sky-star {
+  animation: twinkle 3.6s ease-in-out infinite alternate;
 }
 
-.hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
+.sky-wave {
+  animation: drift 7s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.15;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-10px);
+  }
+}
+
+.hero-copy {
+  position: relative;
+  padding: 22px 22px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-shadow: 0 1px 14px rgba(10, 10, 30, 0.35);
+}
+
+.on-light .hero-copy {
+  color: var(--ink);
+  text-shadow: 0 1px 12px rgba(255, 248, 230, 0.6);
+}
+
+.hero-greet {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: #f6d48d;
+}
+
+.on-light .hero-greet {
+  color: #8c3a1c;
+}
+
+.hero-date {
+  font-family: var(--font-display);
   font-weight: 700;
+  font-size: clamp(1.45rem, 0.9rem + 3.4vw, 2.8rem);
+  line-height: 1.3;
+}
+
+.hero-sub {
+  font-size: 0.9rem;
   opacity: 0.85;
 }
 
-.home-hero h2 {
-  font-size: 1.9rem;
-  font-weight: 700;
-  color: #fff;
+.hero-prayer {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: rgba(10, 10, 30, 0.55);
+  color: #fbf6ea;
+  text-shadow: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  transition: transform var(--fast);
 }
 
-.home-hero .muted {
-  color: rgba(255, 255, 255, 0.8);
+.on-light .hero-prayer {
+  background: rgba(255, 252, 245, 0.88);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(29, 27, 44, 0.1) inset;
 }
 
-.hero-actions {
+.hero-prayer:active {
+  transform: scale(0.98);
+}
+
+.hero-prayer-name,
+.hero-prayer-left {
   display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 14px;
+  line-height: 1.35;
 }
 
-.home-hero .btn {
-  background: #fff;
-  color: #065f46;
+.hero-prayer-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
-.home-hero .btn:hover {
-  background: #ecfdf5;
+.hero-prayer small {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.8;
 }
 
-.home-hero .btn-ghost {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
+.hero-prayer-time {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
-.home-hero .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.24);
+.hero-prayer-left {
+  background: var(--saffron);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.1rem;
 }
 
-.hero-ring {
+.hero-prayer-left span {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.hero-place {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.streak-pill {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+  background: rgba(255, 252, 245, 0.92);
+  color: var(--vermilion);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.streak-pill small {
+  color: var(--text-2);
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+@media (min-width: 720px) {
+  .home-hero {
+    min-height: 420px;
+    justify-content: flex-start;
+  }
+
+  .hero-copy {
+    padding: 30px 34px 0;
+  }
+
+  .home-hero .skyline {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    margin: 0;
+  }
+}
+
+/* ── Side column: continue reading (ink card) + small cards ──────────── */
+.home-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.read-card {
   position: relative;
-  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--r-xl);
+  background: var(--deep);
+  color: var(--on-deep);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--shadow-md);
+}
+
+.read-card .lattice {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 75%);
+  mask-image: linear-gradient(to left, #000, transparent 75%);
+}
+
+.read-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.read-kicker {
+  font-size: 0.8rem;
+  color: var(--saffron);
+  font-weight: 600;
+}
+
+.read-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  line-height: 1.35;
+}
+
+.read-meta {
+  font-size: 0.88rem;
+  color: var(--on-deep-2);
+}
+
+.read-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-saffron {
+  background: var(--saffron);
+  color: var(--ink);
+}
+
+.btn-saffron:hover {
+  background: #e7b04a;
+}
+
+.btn-on-deep {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--on-deep);
+}
+
+.btn-on-deep:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.read-ring {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   flex: none;
+  color: var(--on-deep);
+  border-radius: var(--r-lg);
 }
 
-.hero-ring .ring-bg {
-  stroke: rgba(255, 255, 255, 0.18);
+.read-ring .ring-bg {
+  stroke: rgba(255, 255, 255, 0.12);
 }
 
-.hero-ring .ring-fg {
-  stroke: #fcd34d;
+.read-ring .ring-fg {
+  stroke: var(--saffron);
 }
 
 .ring-num {
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: #fff;
-}
-
-.hero-ring-label {
-  font-size: 0.75rem;
+  font-size: 1.7rem;
   font-weight: 700;
-  opacity: 0.9;
+}
+
+.ring-start {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.read-ring-label {
+  font-size: 0.72rem;
+  color: var(--on-deep-2);
   text-align: center;
-  max-width: 120px;
+  max-width: 110px;
+  line-height: 1.4;
 }
 
-@media (max-width: 420px) {
-  .home-hero {
-    padding: 16px;
+@media (max-width: 400px) {
+  .read-card {
+    flex-direction: column-reverse;
+    align-items: stretch;
   }
 
-  .home-hero h2 {
-    font-size: 1.55rem;
+  .read-ring {
+    flex-direction: row;
+    gap: 12px;
   }
 
-  .hero-ring .ring {
-    width: 92px !important;
-    height: 92px !important;
+  .read-ring .ring {
+    width: 72px !important;
+    height: 72px !important;
   }
 
-  .hero-ring .ring svg {
-    width: 92px;
-    height: 92px;
+  .read-ring .ring > svg {
+    width: 72px;
+    height: 72px;
+  }
+
+  .read-ring-label {
+    max-width: none;
+    text-align: start;
+    font-size: 0.85rem;
   }
 }
 
+/* Small cards: continue listening, azkar */
 .home-card {
   display: flex;
   align-items: center;
@@ -191,27 +413,48 @@
   padding: 14px 16px;
   text-align: start;
   width: 100%;
-  transition: border-color var(--fast);
+  color: var(--text);
 }
 
-.home-card:hover {
-  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+.home-card > .icon:last-child {
+  color: var(--text-3);
+  flex: none;
 }
 
 .home-card-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex: none;
-  border-radius: 12px;
+  border-radius: 14px;
+}
+
+.tone-lapis .quick-icon,
+.home-card-icon.tone-lapis {
   background: var(--primary-soft);
   color: var(--primary);
 }
 
-.home-card-icon.accent {
+.tone-saffron .quick-icon,
+.home-card-icon.tone-saffron {
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.tone-vermilion .quick-icon {
+  background: color-mix(in srgb, var(--vermilion) 14%, var(--surface));
+  color: var(--vermilion);
+}
+
+.tone-ink .quick-icon {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+[data-theme='dark'] .tone-vermilion .quick-icon,
+[data-theme='amoled'] .tone-vermilion .quick-icon {
+  color: #ff9a85;
 }
 
 .home-card-text {
@@ -223,129 +466,20 @@
 }
 
 .home-card-label {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.78rem;
   color: var(--text-3);
+  font-weight: 500;
 }
 
 .home-card-title {
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
 }
 
 .home-card-sub {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-3);
-}
-
-.home-ayah {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(135deg, color-mix(in srgb, var(--accent-bright) 50%, transparent), var(--border) 40%) border-box;
-  border: 1px solid transparent;
-}
-
-.home-ayah-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.home-ayah-head h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 1rem;
-  color: var(--accent);
-}
-
-.home-ayah-text {
-  text-align: center;
-  font-size: calc(1.55rem * var(--quran-scale));
-  line-height: 2.2;
-}
-
-.home-ayah-actions {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-@media (min-width: 900px) {
-  .quick-grid {
-    grid-template-columns: repeat(8, 1fr);
-  }
-}
-
-.quick-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 4px;
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.82rem;
-  font-weight: 700;
-  transition:
-    transform var(--fast),
-    border-color var(--fast);
-}
-
-.quick-item:hover {
-  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
-  transform: translateY(-2px);
-}
-
-.quick-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-@media (min-width: 1024px) {
-  .home {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    align-items: start;
-    gap: 16px 20px;
-  }
-
-  .home > .home-head,
-  .home > .section-title,
-  .home > .quick-grid {
-    grid-column: 1 / -1;
-  }
-
-  .home > .home-hero {
-    grid-column: 1;
-  }
-
-  .home > .home-ayah {
-    grid-column: 2;
-    grid-row: 2 / span 3;
-  }
-}
-
-.ring-start {
-  font-size: 1rem;
-  font-weight: 800;
 }
 
 .azkar-widget-progress {
@@ -360,44 +494,111 @@
   height: 6px;
 }
 
-@media (min-width: 1024px) {
-  .home > .home-prayer,
-  .home > .azkar-widget,
-  .home > .resume {
-    grid-column: 1;
-  }
+/* ── Ayah of the day: an illuminated page ─────────────────────────────── */
+.home-ayah {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 26px clamp(18px, 4vw, 48px) 22px;
+  border-radius: var(--r-xl);
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 0 0 6px var(--paper),
+    inset 0 0 0 7px color-mix(in srgb, var(--saffron) 55%, transparent),
+    var(--shadow-sm);
+  text-align: center;
 }
 
+.home-ayah-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.home-ayah-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.home-ayah-text {
+  max-width: 34ch;
+  margin-inline: auto;
+  font-size: calc(clamp(1.7rem, 1.4rem + 1.2vw, 2.3rem) * var(--quran-scale));
+  line-height: 2.1;
+  text-wrap: balance;
+}
+
+.home-ayah-tafsir {
+  max-width: 68ch;
+  margin: 0 auto 14px;
+  font-family: var(--font-naskh);
+  font-size: 1.08rem;
+  line-height: 1.95;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.home-ayah-tafsir .tag {
+  margin-inline-end: 4px;
+  font-family: var(--font-ui);
+  vertical-align: 2px;
+}
+
+.home-ayah-ref {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  margin: 4px 0 12px;
+}
+
+.home-ayah-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── Hadith of the day ────────────────────────────────────────────────── */
 .home-hadith {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 18px;
-  transition: border-color var(--fast);
-}
-
-.home-hadith:hover {
-  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: var(--r-xl);
 }
 
 .home-hadith-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 800;
-  color: var(--primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.home-hadith-head .icon {
+  color: var(--vermilion);
 }
 
 .home-hadith-head .tag {
   margin-inline-start: auto;
+  font-family: var(--font-ui);
 }
 
 .home-hadith-text {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-family: var(--font-naskh);
+  font-size: 1.2rem;
   line-height: 2;
+  color: var(--text);
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -407,12 +608,264 @@
   align-items: center;
   gap: 4px;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: auto;
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────── */
+.home-sections .section-title {
+  margin-top: 18px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 10px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  transition:
+    transform var(--med) var(--ease),
+    box-shadow var(--med) var(--ease);
+}
+
+.quick-item:active {
+  transform: scale(0.97);
+}
+
+.quick-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+}
+
+.quick-star {
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  color: var(--saffron);
+}
+
+.quick-label {
+  font-weight: 600;
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.quick-hint {
+  display: none;
+  font-size: 0.74rem;
+  color: var(--text-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quick-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+@media (min-width: 720px) {
+  .quick-item {
+    flex-direction: row;
+    text-align: start;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .quick-item > .quick-label,
+  .quick-item > .quick-hint {
+    display: block;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .quick-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .quick-icon {
+    grid-row: 1 / span 2;
+  }
+
+  .quick-label {
+    align-self: end;
+    font-size: 0.95rem;
+  }
+
+  .quick-hint {
+    align-self: start;
+  }
+}
+
+@media (max-width: 340px) {
+  .quick-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── Reciters timeline on the home page ───────────────────────────────── */
+.home-reciters {
+  position: relative;
+}
+
+.home-reciters .tl {
+  margin-top: 6px;
+}
+
+.home-reciters-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--primary);
 }
 
+/* ── Section groups ──────────────────────────────────────────────────── */
+.quick-group + .quick-group {
+  margin-top: 16px;
+}
+
+.quick-group-title {
+  margin: 0 2px 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+/* ── Photo banners ───────────────────────────────────────────────────── */
+.home-banners {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(84%, 340px);
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  margin-inline: -16px;
+  padding: 2px 16px 6px;
+  scrollbar-width: none;
+}
+
+.home-banners::-webkit-scrollbar {
+  display: none;
+}
+
+.hb {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 172px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: #12111a;
+  color: #fffaf0;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--fast) var(--ease);
+}
+
+.hb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(18, 17, 26, 0.88), rgba(18, 17, 26, 0.35) 55%, rgba(18, 17, 26, 0.05));
+}
+
+.hb .banner-img {
+  transition: transform 600ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hb:hover .banner-img {
+    transform: scale(1.04);
+  }
+}
+
+.hb:active {
+  transform: scale(0.98);
+}
+
+.hb-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.hb-kicker {
+  padding: 1px 9px;
+  margin-bottom: 4px;
+  border-radius: var(--r-full);
+  background: var(--saffron);
+  color: #1d1b2c;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.hb-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.hb-sub {
+  font-size: 0.84rem;
+  color: rgba(255, 250, 240, 0.84);
+}
+
+@media (min-width: 720px) {
+  .home-banners {
+    grid-auto-columns: min(46%, 340px);
+  }
+}
+
+/* Wide screens: a bento of one large tile and four small ones. */
 @media (min-width: 1024px) {
-  .home > .home-hadith {
-    grid-column: 1 / -1;
+  .home-banners {
+    grid-auto-flow: row;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: repeat(2, 150px);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .hb {
+    min-height: 0;
+  }
+
+  .hb:first-child {
+    grid-row: span 2;
+  }
+
+  .hb:first-child .hb-title {
+    font-size: 1.9rem;
   }
 }
