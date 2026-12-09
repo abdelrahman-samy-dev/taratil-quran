@@ -1,7 +1,9 @@
 /**
- * Real photographs shipped with the app. Every file is freely licensed on
- * Wikimedia Commons; crops and resizes are ours and keep the same licence.
- * The credits list is shown in Settings → «مصادر الصور».
+ * Painted reciter portraits shipped with the app. Each one was painted from a
+ * reference photo: most references are freely licensed on Wikimedia Commons;
+ * the few marked «مرجع للرسم فقط» are published photos used only as a drawing
+ * reference and are not shipped. The credits list is shown in Settings →
+ * «مصادر الصور».
  */
 
 export interface PhotoCredit {
@@ -15,14 +17,19 @@ export interface PhotoCredit {
 }
 
 export const RECITER_PHOTOS: PhotoCredit[] = [
+  { id: 5, name: 'أحمد بن علي العجمي', author: 'أحمد زين', license: 'CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Ahmad_bin_Ali_Al-Ajmi.png' },
   { id: 9, name: 'أحمد نعينع', author: 'NeinaaQari', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:DrAhmedNeinaa.jpg' },
+  { id: 12, name: 'إدريس أبكر', author: 'Quran Central', license: 'مرجع للرسم فقط', source: 'https://castbox.fm/channel/207131' },
   { id: 30, name: 'سعد الغامدي', author: 'الشيخ هيثم الدخين', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Saad_al_Ghamdi.jpg' },
   { id: 31, name: 'سعود الشريم', author: 'Sobi2203', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Saud_Shuraim_doing_the_Khutbah.png' },
   { id: 51, name: 'عبد الباسط عبد الصمد', author: '', license: 'Public domain', source: 'https://commons.wikimedia.org/wiki/File:Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_(3)_(cropped).jpg' },
   { id: 54, name: 'عبد الرحمن السديس', author: 'Prime Minister’s Office', license: 'GODL-India', source: 'https://commons.wikimedia.org/wiki/File:Abdul-Rahman_Al-Sudais_(Cropped,_2011).jpg' },
+  { id: 74, name: 'علي الحذيفي', author: 'سعوديبيديا', license: 'مرجع للرسم فقط', source: 'https://saudipedia.com/%D8%B9%D9%84%D9%8A-%D8%A7%D9%84%D8%AD%D8%B0%D9%8A%D9%81%D9%8A' },
   { id: 86, name: 'ناصر القطامي', author: 'Ayman dhū alghiná', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:%D8%B5%D9%88%D8%B1%D8%A9_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A.jpg' },
   { id: 92, name: 'ياسر الدوسري', author: 'MAL MALDIVE', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Yasser_Al-Dosari_(cropped).jpg' },
   { id: 102, name: 'ماهر المعيقلي', author: 'وليد أيوب', license: 'CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Maher_Al_Mueaqly.png' },
+  { id: 106, name: 'محمد محمود الطبلاوي', author: 'العين الإخبارية', license: 'مرجع للرسم فقط', source: 'https://al-ain.com/article/quran-egypt-voice' },
+  { id: 109, name: 'محمد أيوب', author: 'حساب الشيخ على تويتر', license: 'مرجع للرسم فقط', source: 'https://en.wikipedia.org/wiki/File:Muhammad_Ayyub.jpeg' },
   { id: 111, name: 'محمد جبريل', author: 'Alhidaya Croydon', license: 'CC BY 3.0', source: 'https://commons.wikimedia.org/wiki/File:Qari_Muhammad_Jebril,_Ramadan_2019.png' },
   { id: 112, name: 'محمد صديق المنشاوي', author: '', license: 'Public domain', source: 'https://commons.wikimedia.org/wiki/File:Elminshwey.jpg' },
   { id: 118, name: 'محمود خليل الحصري', author: 'Zubairkhan1', license: 'Public domain', source: 'https://commons.wikimedia.org/wiki/File:Hussary.jpg' },
@@ -35,7 +42,7 @@ export const RECITER_PHOTOS: PhotoCredit[] = [
 const BASE = import.meta.env.BASE_URL;
 const HAS = new Set(RECITER_PHOTOS.map((p) => p.id));
 
-/** A portrait (4:5, 360×450 WebP) for the reciter, when we have a licensed one. */
+/** A painted portrait (4:5, 480×600 WebP) for the reciter, when we have one. */
 export function photoFor(reciterId: number): string | undefined {
   return HAS.has(reciterId) ? `${BASE}img/reciters/${reciterId}.webp` : undefined;
 }
@@ -47,7 +54,7 @@ const loose = (s: string) =>
     .replace(/[أإآ]/g, 'ا')
     .replace(/ى/g, 'ي')
     .replace(/ة/g, 'ه')
-    .replace(/s+/g, '');
+    .replace(/\s+/g, '');
 
 const BY_NAME = RECITER_PHOTOS.map((p) => [loose(p.name), p.id] as const);
 

@@ -17,6 +17,8 @@ export default defineConfig({
         globPatterns: [
           '**/*.{js,css,html,webmanifest}',
           'icons/icon.svg',
+          'icons/favicon.svg',
+          'favicon.ico',
           'icons/icon-192.png',
           'fonts/*.woff2',
           'assets/readex-pro-arabic-wght-*.woff2',
