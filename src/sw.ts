@@ -80,6 +80,24 @@ registerRoute(
   }),
 );
 
+// Reciter portraits and banner photos: kept once seen, so they work offline.
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/img/'),
+  new CacheFirst({
+    cacheName: 'taratil-images-v1',
+    plugins: [new CacheableResponsePlugin({ statuses: [200] }), new ExpirationPlugin({ maxEntries: 120, purgeOnQuotaError: true })],
+  }),
+);
+
+// YouTube thumbnails in the library.
+registerRoute(
+  ({ url }) => url.hostname === 'i.ytimg.com',
+  new CacheFirst({
+    cacheName: 'taratil-thumbs-v1',
+    plugins: [ok, new ExpirationPlugin({ maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 30, purgeOnQuotaError: true })],
+  }),
+);
+
 // QCF v2 per-page mushaf fonts.
 registerRoute(
   ({ url }) => /(^|\.)qurancdn\.com$|quran\.foundation$/.test(url.hostname) && url.pathname.includes('/fonts/'),

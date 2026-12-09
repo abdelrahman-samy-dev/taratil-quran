@@ -1,3 +1,4 @@
+import { photoForName } from '../../data/photos';
 import { signal, useSignal } from '@preact/signals';
 import { memo } from 'preact/compat';
 import { useEffect, useMemo } from 'preact/hooks';
@@ -94,7 +95,7 @@ export default function RadioPage() {
 
   return (
     <div class="rd-page">
-      <PageHeader title="إذاعات القرآن الكريم" subtitle="بث مباشر وإذاعات متواصلة لكبار القراء والتفسير والترجمات" />
+      <PageHeader banner="cairo" title="إذاعات القرآن الكريم" subtitle="بث مباشر وإذاعات متواصلة لكبار القراء والتفسير والترجمات" />
 
       {!searching && (
         <section aria-labelledby="rd-live-title">
@@ -250,11 +251,15 @@ const LiveCard = memo(function LiveCard({ station: s, state, fav }: { station: S
 
 const StationRow = memo(function StationRow({ station: s, state, fav }: { station: Station; state: RowState; fav: boolean }) {
   const sub = s.live ? `بث مباشر · ${s.live.country}` : (s.subtitle ?? 'بث متواصل');
+  const photo = photoForName(s.name);
   return (
     <div class={`rd-row is-${state}`}>
       <button class="rd-row-main" onClick={() => press(s, state)} aria-label={actionLabel(state, s.name)}>
-        <span class={`rd-play${state === 'loading' ? ' loading' : ''}`} aria-hidden="true">
-          <PlayGlyph state={state} size={18} />
+        <span class={`rd-play${photo ? ' has-photo' : ''}${state === 'loading' ? ' loading' : ''}`} aria-hidden="true">
+          {photo && <img src={photo} alt="" width={44} height={44} loading="lazy" decoding="async" />}
+          <span class="rd-play-glyph">
+            <PlayGlyph state={state} size={photo ? 12 : 18} />
+          </span>
         </span>
         <span class="rd-row-text">
           <span class="rd-name">{baseName(s)}</span>

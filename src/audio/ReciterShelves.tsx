@@ -6,7 +6,9 @@ import { Cover } from '../ui/art/Cover';
 import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
 import { tilt } from '../ui/tilt';
-import { SHELVES, toneFor, yearsFor } from './featured';
+import { SHELVES, toneFor, yearsFor, type FeaturedReciter } from './featured';
+import { photoFor } from '../data/photos';
+import { Timeline } from './Timeline';
 import { currentAyah, playSurah, track } from './player';
 import { favoriteReciters, findRecitation, recitations, styleLabel, toggleFavorite, type Recitation } from './reciters';
 
@@ -27,19 +29,33 @@ export function chooseRecitation(r: Recitation) {
   }
 }
 
+/** `?r=<reciterId>` (from the home timeline) opens that reciter's sheet once. */
+function reciterFromUrl(): number | null {
+  if (typeof location === 'undefined') return null;
+  const id = Number(new URLSearchParams(location.search).get('r'));
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
 export function ReciterShelves() {
-  const open = useSignal<number | null>(null);
+  const open = useSignal<number | null>(reciterFromUrl());
   const current = findRecitation(prefs.value.reciter)?.reciterId;
-  if (!recitations.value.length) return <ShelvesSkeleton />;
+  const onOpen = (id: number) => (open.value = id);
+  const close = () => {
+    open.value = null;
+    if (location.search.includes('r=')) history.replaceState(history.state, '', location.pathname);
+  };
 
   return (
     <>
       {SHELVES.map((s) => {
+        // The masters stand on a timeline; it is drawn from static data, so it shows at once.
+        if (s.id === 'egypt') return <Timeline key={s.id} shelf={s} current={current} onOpen={onOpen} />;
+        if (!recitations.value.length) return <ShelvesSkeleton key={s.id} />;
         const items = s.reciters.map((f) => ({ f, recs: recitationsOf(f.reciterId) })).filter((x) => x.recs.length);
         if (!items.length) return null;
-        return <Shelf key={s.id} title={s.title} note={s.note} items={items} current={current} onOpen={(id) => (open.value = id)} />;
+        return <Shelf key={s.id} title={s.title} note={s.note} items={items} current={current} onOpen={onOpen} />;
       })}
-      <ReciterSheet reciterId={open.value} onClose={() => (open.value = null)} />
+      <ReciterSheet reciterId={open.value} onClose={close} />
     </>
   );
 }
@@ -53,7 +69,7 @@ function Shelf({
 }: {
   title: string;
   note: string;
-  items: { f: { reciterId: number; years?: [number, number]; tone: number }; recs: Recitation[] }[];
+  items: { f: FeaturedReciter; recs: Recitation[] }[];
   current?: number;
   onOpen: (id: number) => void;
 }) {
@@ -89,7 +105,7 @@ function Shelf({
             onClick={() => onOpen(f.reciterId)}
             aria-label={`${recs[0].name}${f.years ? `، ${f.years[0]}–${f.years[1]}` : ''}`}
           >
-            <Cover seed={f.reciterId} tone={f.tone} name={recs[0].name} sub={yearsLabel(f.years) ?? `${arNum(recs.length)} ${recs.length > 2 ? 'تسجيلات' : recs.length === 2 ? 'تسجيلان' : 'تسجيل'}`}>
+            <Cover seed={f.reciterId} tone={f.tone} photo={photoFor(f.reciterId)} name={recs[0].name} sub={yearsLabel(f.years) ?? `${arNum(recs.length)} ${recs.length > 2 ? 'تسجيلات' : recs.length === 2 ? 'تسجيلان' : 'تسجيل'}`}>
               {current === f.reciterId && (
                 <span class="cover-flag">
                   <Icon name="check" size={12} /> قارئك
@@ -131,7 +147,7 @@ export function ReciterSheet({ reciterId, onClose }: { reciterId: number | null;
       {first && reciterId && (
         <div class="rs">
           <div class="rs-cover" ref={tilt(7)}>
-            <Cover seed={reciterId} tone={toneFor(reciterId)} name={first.name} sub={yearsLabel(years)} size="lg" />
+            <Cover seed={reciterId} tone={toneFor(reciterId)} photo={photoFor(reciterId)} name={first.name} sub={yearsLabel(years)} size="lg" />
           </div>
           <div class="rs-body">
             <p class="rs-count">

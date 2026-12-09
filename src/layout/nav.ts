@@ -35,16 +35,29 @@ export const NAV: NavItem[] = [
   { path: '/tafsir', label: 'التفسير والتسميع', short: 'التفسير', icon: 'scroll', group: 'quran', blurb: 'التفسير ووضع الحفظ' },
   { path: '/search', label: 'البحث في القرآن', short: 'البحث', icon: 'search', group: 'quran', blurb: 'ابحث بكلمة من آية' },
   { path: '/azkar', label: 'الأذكار', short: 'أذكار', icon: 'sun', group: 'worship', primary: true, blurb: 'الصباح والمساء وغيرها' },
+  {
+    path: '/azkar/ruqyah',
+    label: 'الرقية الشرعية',
+    short: 'الرقية',
+    icon: 'shield',
+    group: 'worship',
+    blurb: 'آيات وأدعية الشفاء',
+  },
   { path: '/prayer', label: 'مواقيت الصلاة', short: 'المواقيت', icon: 'clock', group: 'worship', blurb: 'حسب مدينتك' },
   { path: '/qibla', label: 'اتجاه القبلة', short: 'القبلة', icon: 'compass', group: 'worship', blurb: 'بالبوصلة أو الخريطة' },
   { path: '/tasbeeh', label: 'السبحة', icon: 'beads', group: 'worship', blurb: 'عدّاد بلمسة' },
   { path: '/werd', label: 'الورد والإنجازات', short: 'الورد', icon: 'target', group: 'worship', blurb: 'خطة الختمة' },
   { path: '/radio', label: 'إذاعات القرآن', short: 'الإذاعة', icon: 'radio', group: 'more', blurb: 'بث مباشر' },
+  { path: '/library', label: 'المكتبة المرئية', short: 'المرئيات', icon: 'play', group: 'more', blurb: 'تلاوات ودروس وخطب' },
   { path: '/hadith', label: 'الأحاديث', icon: 'library', group: 'more', blurb: 'كتب السنة' },
   { path: '/settings', label: 'الإعدادات', icon: 'settings', group: 'more' },
 ];
 
+const matches = (path: string, current: string) =>
+  path === '/' ? current === '/' : current === path || current.startsWith(`${path}/`);
+
+/** Active when the route matches and no longer nav path (e.g. /azkar/ruqyah over /azkar) matches too. */
 export function isActive(path: string, current: string): boolean {
-  if (path === '/') return current === '/';
-  return current === path || current.startsWith(`${path}/`);
+  if (!matches(path, current)) return false;
+  return !NAV.some((n) => n.path.length > path.length && n.path.startsWith(path) && matches(n.path, current));
 }

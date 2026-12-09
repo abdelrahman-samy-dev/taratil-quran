@@ -26,6 +26,7 @@ export const AZKAR_META: AzkarMeta[] = [
   { id: 'general', title: 'تسابيح وأذكار عامة', short: 'تسابيح', targets: Array(16).fill(100) },
   { id: 'quranic', title: 'أدعية قرآنية', short: 'أدعية قرآنية', targets: Array(26).fill(1) },
   { id: 'prophets', title: 'أدعية الأنبياء', short: 'أدعية الأنبياء', targets: Array(13).fill(1) },
+  { id: 'ruqyah', title: 'الرقية الشرعية', short: 'الرقية', targets: [...Array(22).fill(1), 3, 7, 7, 1, 1, 3] },
 ];
 
 const META_BY_ID = new Map(AZKAR_META.map((m) => [m.id, m]));

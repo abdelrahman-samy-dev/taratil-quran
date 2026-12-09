@@ -1,3 +1,4 @@
+import { photoFor } from '../data/photos';
 import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { normalizeArabic } from '../lib/arabic';
@@ -79,7 +80,7 @@ export function ReciterPicker({ open, onClose, onPick, surah }: Props) {
             const fav = favoriteReciters.value.includes(r.id);
             return (
               <li key={r.id} class={`picker-item${selected ? ' selected' : ''}`} role="option" aria-selected={selected}>
-                <CoverBadge seed={r.reciterId} tone={toneFor(r.reciterId)} size={40} />
+                <CoverBadge seed={r.reciterId} tone={toneFor(r.reciterId)} size={40} photo={photoFor(r.reciterId)} />
                 <button class="picker-main" onClick={() => onPick(r)}>
                   <span class="picker-name">{r.name}</span>
                   <span class="picker-meta">

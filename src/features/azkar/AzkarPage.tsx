@@ -1,4 +1,5 @@
 import { useSignal } from '@preact/signals';
+import { Fragment } from 'preact';
 import { useCallback, useEffect, useMemo, useRef } from 'preact/hooks';
 import { useLocation, useRoute } from 'preact-iso';
 import { arNum } from '../../lib/arabic';
@@ -14,6 +15,40 @@ import { ZekrCard } from './ZekrCard';
 import './azkar.css';
 
 const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** How to recite the ruqyah: short, plain guidance above the texts. */
+function RuqyahIntro() {
+  return (
+    <section class="ruqyah-intro" aria-labelledby="ruqyah-intro-title">
+      <div class="ruqyah-intro-text">
+        <p class="ruqyah-kicker hand">بسم الله أرقيك</p>
+        <h2 id="ruqyah-intro-title" class="ruqyah-title">
+          آيات وأدعية ثابتة يرقي بها المسلم نفسه وأهله
+        </h2>
+        <ul class="ruqyah-steps">
+          <li>
+            <Icon name="heart" size={16} /> اقرأ بيقين وحضور قلب، فالشفاء من الله وحده.
+          </li>
+          <li>
+            <Icon name="wind" size={16} /> انفث بعد القراءة نفثًا خفيفًا، وامسح بيدك اليمنى.
+          </li>
+          <li>
+            <Icon name="hand" size={16} /> ضع يدك على موضع الألم عند الدعاء.
+          </li>
+          <li>
+            <Icon name="book" size={16} /> الرقية الشرعية بالقرآن والأدعية الثابتة دون غيرها.
+          </li>
+        </ul>
+      </div>
+      <svg class="ruqyah-art" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 6C80 18 98 34 98 58V112H22V58C22 34 40 18 60 6Z" fill="none" stroke="currentColor" stroke-width="2.4" />
+        <path d="M60 22C74 31 86 43 86 60V112H34V60C34 43 46 31 60 22Z" fill="currentColor" opacity="0.08" />
+        <path d="M60 96C52 89 42 86 32 87V79C42 78 52 81 60 88C68 81 78 78 88 79V87C78 86 68 89 60 96Z" fill="currentColor" />
+        <path d="M51.5 46.5H68.5V63.5H51.5Z M60 43L72 55L60 67L48 55Z" fill="var(--saffron)" />
+      </svg>
+    </section>
+  );
+}
 
 export default function AzkarPage() {
   const { params } = useRoute();
@@ -140,6 +175,8 @@ export default function AzkarPage() {
         <Progress value={p.done} max={p.total} label={`التقدّم في ${cat.title}`} />
       </div>
 
+      {cat.id === 'ruqyah' && <RuqyahIntro />}
+
       {p.reps === 0 && (
         <p class="azkar-hint">
           <Icon name="info" size={16} />
@@ -149,16 +186,22 @@ export default function AzkarPage() {
 
       <ol class="zekr-list" ref={listRef}>
         {cat.items.map((item, i) => (
-          <ZekrCard
-            key={`${cat.id}-${i}`}
-            item={item}
-            index={i}
-            count={counts?.[i] ?? 0}
-            title={cat.title}
-            onTap={onTap}
-            onUndo={onUndo}
-            attribution={cat.id === 'prophets'}
-          />
+          <Fragment key={`${cat.id}-${i}`}>
+            {item.head && (
+              <li class="zekr-group" role="presentation">
+                <h2 class="zekr-group-title">{item.head}</h2>
+              </li>
+            )}
+            <ZekrCard
+              item={item}
+              index={i}
+              count={counts?.[i] ?? 0}
+              title={cat.title}
+              onTap={onTap}
+              onUndo={onUndo}
+              attribution={cat.id === 'prophets'}
+            />
+          </Fragment>
         ))}
       </ol>
 

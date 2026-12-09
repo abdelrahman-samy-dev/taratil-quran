@@ -1,3 +1,4 @@
+import { photoFor } from '../../data/photos';
 import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { downloadState, downloadSurah, removeDownload } from '../../audio/offline';
@@ -68,6 +69,7 @@ export default function ListenPage() {
   return (
     <div class="listen">
       <PageHeader
+        banner="domes"
         kicker="مجلس التلاوة"
         title="الاستماع للقرآن"
         subtitle="أكثر من مئتي قارئ بتسجيلاتهم الكاملة، والآية تتظلل أمامك مع التلاوة"
@@ -76,7 +78,7 @@ export default function ListenPage() {
       <div class="listen-top">
         <button class="reciter-card" onClick={() => (pick.value = true)} aria-haspopup="dialog">
           {rec ? (
-            <CoverBadge seed={rec.reciterId} tone={toneFor(rec.reciterId)} size={54} />
+            <CoverBadge seed={rec.reciterId} tone={toneFor(rec.reciterId)} size={54} photo={photoFor(rec.reciterId)} />
           ) : (
             <span class="reciter-avatar" aria-hidden="true">
               <Icon name="mic" size={22} />

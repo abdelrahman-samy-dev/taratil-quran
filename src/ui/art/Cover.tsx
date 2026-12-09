@@ -1,7 +1,7 @@
 /**
- * Reciter covers: a printed sleeve per reciter — a field of geometric ornament,
- * an eight-point medallion, and a paper band with the name. The art is
- * generated from the reciter id, so every voice keeps the same cover. No portraits.
+ * Reciter covers: a printed sleeve per reciter with a paper band for the name.
+ * A real, licensed photograph when we have one (data/photos.ts); otherwise an
+ * ornament generated from the reciter id.
  */
 import type { ComponentChildren } from 'preact';
 import { starOutline, starPath } from './Ornaments';
@@ -21,9 +21,19 @@ export const COVER_TONES: { bg: string; fg: string; deep: string }[] = [
 
 const n = (v: number) => Math.round(v * 100) / 100;
 
-function lattice(fg: string) {
+/** Interlocking pointed arches, like a field of domes (no crossing lines). */
+function scales(fg: string) {
+  const w = 30;
+  const h = 21;
   let d = '';
-  for (let y = -10; y <= 120; y += 26) for (let x = -10; x <= 130; x += 26) d += starOutline(x, y, 12, 0.72);
+  for (let row = -1; row < 7; row++) {
+    const y = row * (h / 2);
+    const off = row % 2 === 0 ? 0 : w / 2;
+    for (let x = -w + off; x < 130; x += w) {
+      d += `M${n(x)} ${n(y + h)}C${n(x)} ${n(y + h / 2)} ${n(x + w / 4)} ${n(y + h * 0.2)} ${n(x + w / 2)} ${n(y)}`;
+      d += `C${n(x + (w * 3) / 4)} ${n(y + h * 0.2)} ${n(x + w)} ${n(y + h / 2)} ${n(x + w)} ${n(y + h)}`;
+    }
+  }
   return <path d={d} fill="none" stroke={fg} stroke-width="1" opacity="0.5" />;
 }
 
@@ -60,7 +70,7 @@ function rays(fg: string) {
   );
 }
 
-const PATTERNS = [lattice, arches, waves, rays];
+const PATTERNS = [scales, arches, waves, rays];
 
 export function CoverArt({ seed, tone }: { seed: number; tone: number }) {
   const t = COVER_TONES[tone % COVER_TONES.length];
@@ -84,10 +94,12 @@ export function Cover({
   name,
   sub,
   size = 'md',
+  photo,
   children,
 }: {
   seed: number;
   tone: number;
+  photo?: string;
   name: string;
   sub?: ComponentChildren;
   size?: 'sm' | 'md' | 'lg';
@@ -96,7 +108,13 @@ export function Cover({
   const t = COVER_TONES[tone % COVER_TONES.length];
   return (
     <span class={`cover cover-${size}`} style={{ '--cv-bg': t.bg, '--cv-fg': t.fg, '--cv-deep': t.deep }}>
-      <CoverArt seed={seed} tone={tone} />
+      {photo ? (
+        <span class="cover-photo">
+          <img src={photo} alt="" width={360} height={450} loading="lazy" decoding="async" />
+        </span>
+      ) : (
+        <CoverArt seed={seed} tone={tone} />
+      )}
       <span class="cover-band">
         <strong class="cover-name">{name}</strong>
         {sub && <small class="cover-sub">{sub}</small>}
@@ -107,8 +125,15 @@ export function Cover({
 }
 
 /** A small square badge for long lists: the medallion on the reciter's colour. */
-export function CoverBadge({ seed, tone, size = 44 }: { seed: number; tone: number; size?: number }) {
+export function CoverBadge({ seed, tone, size = 44, photo }: { seed: number; tone: number; size?: number; photo?: string }) {
   const t = COVER_TONES[tone % COVER_TONES.length];
+  if (photo) {
+    return (
+      <span class="cover-badge has-photo" style={{ width: `${size}px`, height: `${size}px`, background: t.bg }} aria-hidden="true">
+        <img src={photo} alt="" width={size} height={size} loading="lazy" decoding="async" />
+      </span>
+    );
+  }
   return (
     <span class="cover-badge" style={{ width: `${size}px`, height: `${size}px`, background: t.bg, color: t.fg }} aria-hidden="true">
       <svg viewBox="0 0 40 40" width={size} height={size}>

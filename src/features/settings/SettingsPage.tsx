@@ -1,6 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
+import { BANNERS } from '../../data/banners';
+import { RECITER_PHOTOS } from '../../data/photos';
 import { arNum } from '../../lib/arabic';
 import { hijriDate, timeOfDay } from '../../lib/format';
 import { DEFAULT_PREFS, prefs, setPref, type MushafTone, type Shape, type Theme } from '../../state/prefs';
@@ -474,6 +476,35 @@ function AboutSection() {
           ))}
         </dl>
       </div>
+
+      <details class="set-block set-photos">
+        <summary class="set-sub">مصادر الصور</summary>
+        <p class="setting-hint">صور القرّاء والمعالم من ويكيميديا كومنز برخص حرة، وقصّها وتصغيرها من عملنا وبالرخصة نفسها.</p>
+        <ul class="set-photo-list">
+          {RECITER_PHOTOS.map((p) => (
+            <li key={p.id}>
+              <a href={p.source} target="_blank" rel="noopener noreferrer">
+                {p.name}
+              </a>
+              <span>
+                {p.author ? `${p.author} · ` : ''}
+                <bdi>{p.license}</bdi>
+              </span>
+            </li>
+          ))}
+          {(Object.entries(BANNERS) as [string, (typeof BANNERS)[keyof typeof BANNERS]][]).map(([k, b]) => (
+            <li key={k}>
+              <a href={b.source} target="_blank" rel="noopener noreferrer">
+                {b.alt}
+              </a>
+              <span>
+                {b.author ? `${b.author} · ` : ''}
+                <bdi>{b.license}</bdi>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <p class="set-made">
         من إعداد <b>عبد الرحمن سامي</b>. نسأل الله أن ينفع به.

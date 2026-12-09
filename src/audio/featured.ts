@@ -5,6 +5,10 @@
  */
 export interface FeaturedReciter {
   reciterId: number;
+  /** Display name for places that render before the reciter list loads (the timeline). */
+  name?: string;
+  /** One well-documented fact, shown on the timeline. */
+  note?: string;
   /** Life span, for the reciters of the Egyptian school who have passed away. */
   years?: [number, number];
   /** Cover palette (see ui/art/Cover.tsx); chosen so neighbours differ. */
@@ -21,16 +25,16 @@ export interface Shelf {
 export const SHELVES: Shelf[] = [
   {
     id: 'egypt',
-    title: 'أعلام دولة التلاوة المصرية',
-    note: 'بترتيب الميلاد · تسجيلاتهم الأصلية',
+    title: 'دولة التلاوة المصرية',
+    note: 'سبعة أصوات على خط واحد، بترتيب الميلاد',
     reciters: [
-      { reciterId: 241, years: [1882, 1950], tone: 2 },
-      { reciterId: 125, years: [1905, 1978], tone: 1 },
-      { reciterId: 118, years: [1917, 1980], tone: 0 },
-      { reciterId: 112, years: [1920, 1969], tone: 4 },
-      { reciterId: 121, years: [1926, 1985], tone: 5 },
-      { reciterId: 51, years: [1927, 1988], tone: 6 },
-      { reciterId: 106, years: [1934, 2020], tone: 7 },
+      { reciterId: 241, name: 'محمد رفعت', note: 'افتتح بث الإذاعة المصرية بتلاوته', years: [1882, 1950], tone: 2 },
+      { reciterId: 125, name: 'مصطفى إسماعيل', years: [1905, 1978], tone: 1 },
+      { reciterId: 118, name: 'محمود خليل الحصري', note: 'أول من سجّل المصحف المرتل كاملًا', years: [1917, 1980], tone: 0 },
+      { reciterId: 112, name: 'محمد صديق المنشاوي', years: [1920, 1969], tone: 4 },
+      { reciterId: 121, name: 'محمود علي البنا', years: [1926, 1985], tone: 5 },
+      { reciterId: 51, name: 'عبد الباسط عبد الصمد', note: 'أول نقيب لقراء مصر', years: [1927, 1988], tone: 6 },
+      { reciterId: 106, name: 'محمد محمود الطبلاوي', years: [1934, 2020], tone: 7 },
     ],
   },
   {
@@ -67,3 +71,4 @@ export function yearsFor(reciterId: number): [number, number] | undefined {
   for (const s of SHELVES) for (const r of s.reciters) if (r.reciterId === reciterId) return r.years;
   return undefined;
 }
+

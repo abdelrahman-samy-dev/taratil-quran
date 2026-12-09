@@ -139,6 +139,7 @@ export default function QiblaPage() {
   return (
     <div class="qb-page">
       <PageHeader
+        banner="kiswa"
         title="اتجاه القبلة"
         subtitle={
           <button class="qb-place" onClick={() => setLocOpen(true)} aria-haspopup="dialog" aria-label={`الموقع: ${placeLabel(loc)}. تغيير الموقع`}>

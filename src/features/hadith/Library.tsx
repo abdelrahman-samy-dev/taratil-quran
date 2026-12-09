@@ -27,7 +27,7 @@ export function Library() {
 
   return (
     <div class="hadith-page">
-      <PageHeader title="الأحاديث النبوية" subtitle="كتب السنة المشهورة للقراءة والبحث، وتعمل دون اتصال بعد تنزيلها" />
+      <PageHeader banner="nabawi" title="الأحاديث النبوية" subtitle="كتب السنة المشهورة للقراءة والبحث، وتعمل دون اتصال بعد تنزيلها" />
       <DailyCard />
 
       <h2 class="section-title">الكتب الستة</h2>

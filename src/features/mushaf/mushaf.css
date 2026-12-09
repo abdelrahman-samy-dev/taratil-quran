@@ -43,9 +43,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: calc(6px + var(--safe-t)) 8px 6px 4px;
-  background: var(--glass);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  background: var(--chrome);
   border-bottom: 1px solid var(--border);
   transition:
     transform var(--med) var(--ease),

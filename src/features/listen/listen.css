@@ -114,42 +114,6 @@
   margin-top: 26px;
 }
 
-.shelf-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-
-.shelf-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.4rem;
-  line-height: 1.3;
-}
-
-.shelf-note {
-  font-size: 0.82rem;
-  color: var(--text-3);
-}
-
-.shelf-arrows {
-  display: none;
-  gap: 4px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .shelf-arrows {
-    display: flex;
-  }
-
-  .shelf-arrows .icon-btn {
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-  }
-}
-
 .shelf-track {
   display: grid;
   grid-auto-flow: column;
@@ -185,17 +149,34 @@
   transition: transform var(--fast);
 }
 
-/* A painted wooden ledge under every shelf, drawn in CSS. */
+/* A wooden plank under every shelf, drawn in CSS. `local` makes it run the
+   whole scroll width, so the covers stand on one continuous board. */
 .shelf-track {
+  --wood-top: #e0b27a;
+  --wood-top-2: #cd985b;
+  --wood-face: #b07440;
+  --wood-face-2: #845528;
+  padding-bottom: 34px;
   background:
-    linear-gradient(to bottom, transparent calc(100% - 22px), rgba(29, 27, 44, 0.08) calc(100% - 22px), transparent calc(100% - 8px)) no-repeat;
+    repeating-linear-gradient(to bottom, rgba(60, 30, 10, 0.1) 0 1px, transparent 1px 4px) left bottom 10px / 100% 14px no-repeat local,
+    linear-gradient(to bottom, var(--wood-top), var(--wood-top-2)) left bottom 24px / 100% 9px no-repeat local,
+    linear-gradient(to bottom, var(--wood-face), var(--wood-face-2)) left bottom 10px / 100% 14px no-repeat local,
+    linear-gradient(to bottom, rgba(29, 27, 44, 0.26), transparent) left bottom 0 / 100% 10px no-repeat local;
+}
+
+[data-theme='dark'] .shelf-track,
+[data-theme='amoled'] .shelf-track {
+  --wood-top: #8a5f37;
+  --wood-top-2: #74502e;
+  --wood-face: #5c3c20;
+  --wood-face-2: #3d2714;
 }
 
 .shelf-shadow {
   position: absolute;
-  inset-inline: 10%;
-  bottom: -14px;
-  height: 14px;
+  inset-inline: 8%;
+  bottom: -6px;
+  height: 10px;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(29, 27, 44, 0.28), transparent);
   pointer-events: none;

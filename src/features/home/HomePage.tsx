@@ -2,17 +2,21 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { lastSession, playSurah, resumeLast, track } from '../../audio/player';
 import { findRecitation, loadRecitations } from '../../audio/reciters';
+import type { BannerKey } from '../../data/banners';
 import { arNum } from '../../lib/arabic';
 import { shareText } from '../../lib/device';
 import { countdown, gregorianDate, hijriDate } from '../../lib/format';
 import { chapter, chapterAtPage, juzAtPage, parseKey, surahText } from '../../quran/data';
 import { prefs } from '../../state/prefs';
 import { lastRead, streak, todayLog, werdTarget } from '../../state/progress';
-import { Khatam, StarLattice, StarRule } from '../../ui/art/Ornaments';
+import { ArchLattice, Khatam, StarRule } from '../../ui/art/Ornaments';
 import { greetingFor, skyPhase, type SkyPhase } from '../../ui/art/sky';
 import { Skyline, skyStyle } from '../../ui/art/Skyline';
-import { Icon, type IconName } from '../../ui/Icon';
-import { Ring } from '../../ui/kit';
+import { SHELVES } from '../../audio/featured';
+import { Timeline } from '../../audio/Timeline';
+import { NAV, NAV_GROUPS } from '../../layout/nav';
+import { Icon } from '../../ui/Icon';
+import { BannerImage, Ring } from '../../ui/kit';
 import { timeParts } from '../prayer/calc';
 import { migrateLegacyCity, nextPrayerNow, prayerLocation, calcSettings } from '../prayer/prayer-state';
 import { startPrayerReminders } from '../prayer/reminders';
@@ -21,17 +25,98 @@ import { ayahOfTheDay } from './ayat';
 import { AzkarWidget, HadithWidget } from './widgets';
 import './home.css';
 
-type Tone = 'lapis' | 'saffron' | 'vermilion' | 'ink';
-const QUICK: { path: string; label: string; hint: string; icon: IconName; tone: Tone }[] = [
-  { path: '/mushaf', label: 'المصحف', hint: '٦٠٤ صفحات', icon: 'book', tone: 'lapis' },
-  { path: '/listen', label: 'الاستماع', hint: 'مئتا قارئ', icon: 'headphones', tone: 'saffron' },
-  { path: '/tafsir', label: 'التفسير', hint: 'والتسميع', icon: 'scroll', tone: 'vermilion' },
-  { path: '/azkar', label: 'الأذكار', hint: 'صباحًا ومساءً', icon: 'sun', tone: 'ink' },
-  { path: '/prayer', label: 'المواقيت', hint: 'حسب مدينتك', icon: 'clock', tone: 'saffron' },
-  { path: '/qibla', label: 'القبلة', hint: 'بالبوصلة', icon: 'compass', tone: 'vermilion' },
-  { path: '/tasbeeh', label: 'السبحة', hint: 'عدّاد بلمسة', icon: 'beads', tone: 'ink' },
-  { path: '/radio', label: 'الإذاعة', hint: 'بث مباشر', icon: 'radio', tone: 'lapis' },
+const TONES = ['lapis', 'saffron', 'vermilion', 'ink'] as const;
+
+/** Every section of the app, grouped as in the sidebar (home and settings left out). */
+const SECTIONS = NAV_GROUPS.map((g) => ({
+  ...g,
+  items: NAV.filter((n) => n.group === g.id && n.path !== '/' && n.path !== '/settings'),
+}));
+
+/** Ayah of the day, with a short explanation from al-Muyassar so the card reads as a lesson. */
+function HomeAyah() {
+  const key = ayahOfTheDay(new Date());
+  const [s, a] = parseKey(key);
+  const ayah = useSignal('');
+  const tafsir = useSignal('');
+
+  useEffect(() => {
+    surahText(s)
+      .then((d) => (ayah.value = d.v[a - 1] ?? ''))
+      .catch(() => {});
+    const idle = (window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1200))) as (cb: () => void) => number;
+    idle(() =>
+      void import('../tafsir/editions')
+        .then((m) => m.loadTafsir(s, 'ar.muyassar'))
+        .then((t) => (tafsir.value = t[a - 1] ?? ''))
+        .catch(() => {}),
+    );
+  }, [key]);
+
+  return (
+    <section class="home-ayah" aria-labelledby="home-ayah-title">
+      <header class="home-ayah-head">
+        <StarRule />
+        <h2 id="home-ayah-title">آية اليوم</h2>
+        <StarRule />
+      </header>
+      <p class="quran-text home-ayah-text">
+        {ayah.value ? (
+          <>
+            {ayah.value} <span class="ayah-num">{arNum(a)}</span>
+          </>
+        ) : (
+          <span class="skeleton-line" style={{ display: 'block', height: '1.4em' }} />
+        )}
+      </p>
+      <p class="home-ayah-ref">
+        سورة {chapter(s).ar} · الآية {arNum(a)}
+      </p>
+      {tafsir.value && (
+        <p class="home-ayah-tafsir">
+          <span class="tag">التفسير الميسر</span> {tafsir.value}
+        </p>
+      )}
+      <div class="home-ayah-actions">
+        <button class="chip" onClick={() => playSurah(s, { ayah: a })}>
+          <Icon name="headphones" size={14} /> استمع
+        </button>
+        <a class="chip" href={`/tafsir/${s}?a=${a}`}>
+          <Icon name="scroll" size={14} /> التفسير كاملًا
+        </a>
+        <button class="chip" onClick={() => shareText(`﴿${ayah.value}﴾ [${chapter(s).ar}: ${arNum(a)}]`)}>
+          <Icon name="share" size={14} /> مشاركة
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/** Photo banners into the main sections. The first one is the large tile on wide screens. */
+const HIGHLIGHTS: { href: string; banner: BannerKey; kicker?: string; title: string; sub: string }[] = [
+  { href: '/library', banner: 'reading', kicker: 'جديد', title: 'المكتبة المرئية', sub: 'تلاوات مصورة ودروس وبودكاست وخطب مختارة' },
+  { href: '/listen', banner: 'azhar', title: 'دولة التلاوة المصرية', sub: 'رفعت والحصري والمنشاوي وعبد الباسط' },
+  { href: '/azkar/ruqyah', banner: 'blue-quran', title: 'الرقية الشرعية', sub: 'آيات وأدعية الشفاء الثابتة' },
+  { href: '/radio', banner: 'cairo', title: 'إذاعات القرآن', sub: 'بث مباشر على مدار الساعة' },
+  { href: '/qibla', banner: 'kiswa', title: 'اتجاه القبلة', sub: 'بالبوصلة أو على الخريطة' },
 ];
+
+function Highlights() {
+  return (
+    <section class="home-banners" aria-label="مختارات">
+      {HIGHLIGHTS.map((h, i) => (
+        <a key={h.href} class="hb" href={h.href}>
+          <BannerImage name={h.banner} sizes={i === 0 ? '(min-width: 1024px) 420px, 84vw' : '(min-width: 1024px) 260px, 84vw'} />
+          <span class="hb-text">
+            {h.kicker && <span class="hb-kicker">{h.kicker}</span>}
+            <span class="hb-title">{h.title}</span>
+            <span class="hb-sub">{h.sub}</span>
+          </span>
+        </a>
+      ))}
+    </section>
+  );
+}
 
 function HomeHero() {
   const now = useNow(1000);
@@ -92,21 +177,13 @@ function HomeHero() {
 }
 
 export default function HomePage() {
-  const now = new Date();
   const page = lastRead.value.page || 1;
   const c = chapterAtPage(page);
   const read = todayLog.value.pages.length;
   const target = werdTarget.value;
-  const key = ayahOfTheDay(now);
-  const [s, a] = parseKey(key);
-  const ayah = useSignal('');
-
   useEffect(() => {
-    surahText(s)
-      .then((d) => (ayah.value = d.v[a - 1] ?? ''))
-      .catch(() => {});
     if (lastSession.value) void loadRecitations().catch(() => {});
-  }, [key]);
+  }, []);
 
   useEffect(() => {
     // When idle, fetch the reader and the last-read page so "افتح المصحف" opens instantly.
@@ -124,7 +201,7 @@ export default function HomePage() {
 
       <div class="home-side">
         <section class="read-card">
-          <StarLattice size={46} stroke="#d9a032" opacity={0.16} />
+          <ArchLattice scale={1.2} stroke="#d9a032" opacity={0.2} />
           <div class="read-text">
             <span class="read-kicker">تابع القراءة</span>
             <h2 class="read-title">سورة {c.ar}</h2>
@@ -167,55 +244,40 @@ export default function HomePage() {
         <AzkarWidget />
       </div>
 
-      <section class="home-ayah" aria-labelledby="home-ayah-title">
-        <header class="home-ayah-head">
-          <StarRule />
-          <h2 id="home-ayah-title">آية اليوم</h2>
-          <StarRule />
-        </header>
-        <p class="quran-text home-ayah-text">
-          {ayah.value ? (
-            <>
-              {ayah.value} <span class="ayah-num">{arNum(a)}</span>
-            </>
-          ) : (
-            <span class="skeleton-line" style={{ display: 'block', height: '1.4em' }} />
-          )}
-        </p>
-        <p class="home-ayah-ref">
-          سورة {chapter(s).ar} · الآية {arNum(a)}
-        </p>
-        <div class="home-ayah-actions">
-          <button class="chip" onClick={() => playSurah(s, { ayah: a })}>
-            <Icon name="headphones" size={14} /> استمع
-          </button>
-          <a class="chip" href={`/tafsir/${s}?a=${a}`}>
-            <Icon name="scroll" size={14} /> التفسير
-          </a>
-          <button class="chip" onClick={() => shareText(`﴿${ayah.value}﴾ [${chapter(s).ar}: ${arNum(a)}]`)}>
-            <Icon name="share" size={14} /> مشاركة
-          </button>
-        </div>
-      </section>
+      <Highlights />
+
+      <HomeAyah />
+
+      <div class="home-reciters">
+        <Timeline shelf={SHELVES[0]} compact />
+        <a class="home-reciters-more" href="/listen">
+          كل القرّاء والسور <Icon name="chevronLeft" size={16} />
+        </a>
+      </div>
 
       <HadithWidget />
 
       <section class="home-sections" aria-labelledby="home-sections-title">
         <h2 class="section-title" id="home-sections-title">
-          الأقسام
+          أقسام تراتيل
         </h2>
-        <nav class="quick-grid" aria-label="الوصول السريع">
-          {QUICK.map((q) => (
-            <a key={q.path} href={q.path} class={`quick-item tone-${q.tone}`}>
-              <span class="quick-icon">
-                <Icon name={q.icon} size={24} />
-                <Khatam size={10} class="quick-star" />
-              </span>
-              <span class="quick-label">{q.label}</span>
-              <small class="quick-hint">{q.hint}</small>
-            </a>
-          ))}
-        </nav>
+        {SECTIONS.map((g, gi) => (
+          <div key={g.id} class="quick-group">
+            <h3 class="quick-group-title">{g.label}</h3>
+            <nav class="quick-grid" aria-label={g.label}>
+              {g.items.map((q, i) => (
+                <a key={q.path} href={q.path} class={`quick-item tone-${TONES[(gi + i) % TONES.length]}`}>
+                  <span class="quick-icon">
+                    <Icon name={q.icon} size={24} />
+                    <Khatam size={10} class="quick-star" />
+                  </span>
+                  <span class="quick-label">{q.short ?? q.label}</span>
+                  {q.blurb && <small class="quick-hint">{q.blurb}</small>}
+                </a>
+              ))}
+            </nav>
+          </div>
+        ))}
       </section>
     </div>
   );

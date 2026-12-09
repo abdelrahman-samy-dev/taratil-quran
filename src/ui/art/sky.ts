@@ -32,20 +32,20 @@ export const SKY: Record<SkyPhase, SkyColors> = {
     water: '#3a355f', glow: '#f6c58a', light: true, stars: 0.35, body: 'none', bx: 90, by: 236, windows: true,
   },
   morning: {
-    top: '#9dbbe6', mid: '#cfdbef', bottom: '#f7e8c6', far: '#b5bfdb', mid2: '#6c79a8', near: '#2c386c',
-    water: '#8fa3cf', glow: '#f7c55a', light: false, stars: 0, body: 'sun', bx: 92, by: 92, windows: false,
+    top: '#6aaeea', mid: '#b3d9f6', bottom: '#fff0cf', far: '#a3c4ea', mid2: '#4b70b6', near: '#1b2a63',
+    water: '#5f98da', glow: '#ffc23f', light: false, stars: 0, body: 'sun', bx: 92, by: 92, windows: false,
   },
   noon: {
-    top: '#86a9de', mid: '#bccfee', bottom: '#f4e4bd', far: '#aab6d6', mid2: '#5f6c9e', near: '#26326a',
-    water: '#7f96c8', glow: '#f9cf6b', light: false, stars: 0, body: 'sun', bx: 205, by: 58, windows: false,
+    top: '#5fa5e8', mid: '#a6d2f6', bottom: '#fbeac2', far: '#98bce8', mid2: '#4467ad', near: '#18265a',
+    water: '#5590d6', glow: '#ffd25a', light: false, stars: 0, body: 'sun', bx: 205, by: 58, windows: false,
   },
   golden: {
-    top: '#7e89c4', mid: '#d9b9b4', bottom: '#f3c987', far: '#c49c8a', mid2: '#7f5f72', near: '#34263f',
-    water: '#b88d84', glow: '#f6b955', light: false, stars: 0, body: 'sun', bx: 318, by: 132, windows: false,
+    top: '#97ade6', mid: '#f2c1a2', bottom: '#ffd68f', far: '#e0a88e', mid2: '#a2566b', near: '#3b1f40',
+    water: '#e9a57c', glow: '#ffb444', light: false, stars: 0, body: 'sun', bx: 318, by: 132, windows: false,
   },
   sunset: {
-    top: '#28275f', mid: '#a84a6a', bottom: '#f18c4c', far: '#77405f', mid2: '#3a2446', near: '#1d1430',
-    water: '#5a2f4f', glow: '#ffb26b', light: true, stars: 0.15, body: 'sun', bx: 316, by: 214, windows: true,
+    top: '#24215e', mid: '#b4476b', bottom: '#ff8f45', far: '#7e3d62', mid2: '#3d2148', near: '#1b112e',
+    water: '#63304f', glow: '#ffb26b', light: true, stars: 0.15, body: 'sun', bx: 316, by: 214, windows: true,
   },
   dusk: {
     top: '#121436', mid: '#352f63', bottom: '#7a5784', far: '#3b315e', mid2: '#1d1a3e', near: '#100f28',

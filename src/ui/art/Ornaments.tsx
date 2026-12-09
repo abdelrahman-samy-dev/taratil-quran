@@ -1,4 +1,4 @@
-/** Small hand-built ornaments: the eight-point star (khatam), a star lattice and dividers. */
+/** Small hand-built ornaments: the eight-point star (khatam), an arch lattice and dividers. */
 import { useId } from 'preact/hooks';
 
 export function starPath(cx: number, cy: number, r: number): string {
@@ -29,29 +29,27 @@ export function Khatam({ size = 16, class: cls, fill = 'currentColor' }: { size?
   );
 }
 
-/** A repeating lattice of eight-point stars, for card backgrounds. */
-export function StarLattice({
-  size = 44,
+/** Interlocking pointed arches (like a field of Cairo domes), for card backgrounds. */
+export const ARCH_SCALES =
+  'M0 28C0 14 10 6 20 0C30 6 40 14 40 28M-20 14C-20 0 -10 -8 0 -14C10 -8 20 0 20 14M20 14C20 0 30 -8 40 -14C50 -8 60 0 60 14M-20 42C-20 28 -10 20 0 14C10 20 20 28 20 42M20 42C20 28 30 20 40 14C50 20 60 28 60 42';
+
+export function ArchLattice({
+  scale = 1,
   stroke = 'currentColor',
   opacity = 0.14,
   class: cls,
 }: {
-  size?: number;
+  scale?: number;
   stroke?: string;
   opacity?: number;
   class?: string;
 }) {
   const id = useId();
-  const h = size / 2;
   return (
     <svg class={`lattice${cls ? ` ${cls}` : ''}`} width="100%" height="100%" aria-hidden="true">
       <defs>
-        <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse">
-          <path d={starOutline(h, h, h * 0.98, 0.72)} fill="none" stroke={stroke} stroke-width="1" />
-          <path d={starOutline(0, 0, h * 0.42, 0.7)} fill="none" stroke={stroke} stroke-width="1" />
-          <path d={starOutline(size, 0, h * 0.42, 0.7)} fill="none" stroke={stroke} stroke-width="1" />
-          <path d={starOutline(0, size, h * 0.42, 0.7)} fill="none" stroke={stroke} stroke-width="1" />
-          <path d={starOutline(size, size, h * 0.42, 0.7)} fill="none" stroke={stroke} stroke-width="1" />
+        <pattern id={id} width={40 * scale} height={28 * scale} patternUnits="userSpaceOnUse">
+          <path d={ARCH_SCALES} transform={`scale(${scale})`} fill="none" stroke={stroke} stroke-width={1.1 / scale} />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} opacity={opacity} />

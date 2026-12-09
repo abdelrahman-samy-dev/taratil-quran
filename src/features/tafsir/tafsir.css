@@ -31,14 +31,14 @@
 }
 
 .tf-hero::before {
-  /* faint eight-point star ornament */
+  /* faint field of pointed arches */
   content: '';
   position: absolute;
   inset: 0;
   opacity: 0.07;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2326429b' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 56px 56px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28' viewBox='0 0 40 28'%3E%3Cpath d='M0 28C0 14 10 6 20 0C30 6 40 14 40 28M-20 14C-20 0 -10 -8 0 -14C10 -8 20 0 20 14M20 14C20 0 30 -8 40 -14C50 -8 60 0 60 14M-20 42C-20 28 -10 20 0 14C10 20 20 28 20 42M20 42C20 28 30 20 40 14C50 20 60 28 60 42' fill='none' stroke='%2326429b' stroke-opacity='1' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 48px 34px;
   mask-image: linear-gradient(to bottom, #000, transparent 85%);
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
 }
@@ -134,9 +134,7 @@ a.tf-nav:hover {
   z-index: 20;
   margin: 0 -16px 14px;
   padding: 8px 16px;
-  background: var(--glass);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  background: var(--chrome);
   border-bottom: 1px solid var(--border);
 }
 

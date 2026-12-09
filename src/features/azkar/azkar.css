@@ -34,9 +34,7 @@
   z-index: 20;
   padding: 10px 14px 12px;
   border-radius: var(--r-lg);
-  background: var(--glass);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  background: var(--chrome);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
@@ -401,4 +399,114 @@
 /* The kit positions every svg inside .ring absolutely; keep the check icon centred. */
 .zekr-count .ring-label .icon {
   position: static;
+}
+
+/* ── Ruqyah: intro card and group headings ─────────────────────────────── */
+.ruqyah-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 20px 18px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(120% 90% at 0% 100%, rgba(217, 160, 50, 0.22), transparent 60%),
+    linear-gradient(160deg, var(--deep), var(--deep-2));
+  color: var(--on-deep);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.ruqyah-intro-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ruqyah-kicker {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--saffron);
+}
+
+.ruqyah-title {
+  margin: 2px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.ruqyah-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--on-deep-2);
+}
+
+.ruqyah-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ruqyah-steps .icon {
+  flex: none;
+  margin-top: 4px;
+  color: var(--saffron);
+}
+
+.ruqyah-art {
+  flex: none;
+  width: clamp(84px, 18vw, 132px);
+  height: auto;
+  color: var(--on-deep);
+  opacity: 0.92;
+}
+
+@media (max-width: 479px) {
+  .ruqyah-intro {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .ruqyah-art {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    width: 64px;
+    opacity: 0.5;
+  }
+  .ruqyah-title {
+    padding-inline-end: 60px;
+  }
+}
+
+.zekr-group {
+  list-style: none;
+  margin: 10px 2px 0;
+}
+
+.zekr-group:first-child {
+  margin-top: 0;
+}
+
+.zekr-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.zekr-group-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to left, var(--border-strong), transparent);
 }

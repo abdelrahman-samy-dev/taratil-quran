@@ -142,7 +142,7 @@ export default function SearchPage() {
 
   return (
     <div class="sr-page">
-      <PageHeader title="البحث في القرآن" subtitle="في آيات القرآن الكريم كلها، بالكلمة أو اسم السورة أو رقم الآية" />
+      <PageHeader banner="manuscript" title="البحث في القرآن" subtitle="في آيات القرآن الكريم كلها، بالكلمة أو اسم السورة أو رقم الآية" />
 
       <form
         role="search"

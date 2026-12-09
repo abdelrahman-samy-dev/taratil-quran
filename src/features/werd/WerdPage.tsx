@@ -32,7 +32,7 @@ export default function WerdPage() {
 
   return (
     <div class="werd">
-      <PageHeader title="الورد والإنجازات" subtitle="قراءتك اليومية، خطة الختمة، وما حققته حتى الآن" />
+      <PageHeader banner="rahl" title="الورد والإنجازات" subtitle="قراءتك اليومية، خطة الختمة، وما حققته حتى الآن" />
 
       <div class="werd-top">
         <TodayCard />

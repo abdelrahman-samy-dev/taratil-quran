@@ -1,21 +1,44 @@
 import type { ComponentChildren, JSX } from 'preact';
+import { bannerSrc, bannerSrcSet, type BannerKey } from '../data/banners';
 import { arNum } from '../lib/arabic';
 import { Icon, type IconName } from './Icon';
+
+/** A wide photograph behind a title (decorative: the title carries the meaning). */
+export function BannerImage({ name, sizes, eager }: { name: BannerKey; sizes: string; eager?: boolean }) {
+  return (
+    <img
+      class="banner-img"
+      src={bannerSrc(name)}
+      srcset={bannerSrcSet(name)}
+      sizes={sizes}
+      alt=""
+      width={1600}
+      height={700}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      {...(eager ? { fetchpriority: 'high' } : {})}
+    />
+  );
+}
 
 export function PageHeader({
   title,
   subtitle,
   actions,
   kicker,
+  banner,
 }: {
   title: string;
   subtitle?: ComponentChildren;
   actions?: ComponentChildren;
   kicker?: string;
+  /** A photograph behind the title. */
+  banner?: BannerKey;
 }) {
   return (
-    <header class="page-head">
-      <div>
+    <header class={`page-head${banner ? ' has-banner' : ''}`}>
+      {banner && <BannerImage name={banner} sizes="(min-width: 1024px) 880px, 100vw" eager />}
+      <div class="page-head-text">
         {kicker && <p class="page-kicker">{kicker}</p>}
         <h1 class="page-title">{title}</h1>
         {subtitle && <p class="page-sub">{subtitle}</p>}
