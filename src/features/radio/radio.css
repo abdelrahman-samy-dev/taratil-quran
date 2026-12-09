@@ -45,9 +45,10 @@
   color: #fff;
   border: 0;
   background:
-    radial-gradient(160px 120px at 0% 100%, rgba(251, 191, 36, 0.22), transparent 70%),
-    linear-gradient(150deg, #064e3b, #047857 58%, #0f766e);
-  box-shadow: 0 14px 30px -18px rgba(4, 120, 87, 0.9);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 2l5.7 8.3L37.6 8l-2.3 9.9L44 22l-8.7 4.1 2.3 9.9-9.9-2.3L22 42l-5.7-8.3L6.4 36l2.3-9.9L0 22l8.7-4.1L6.4 8l9.9 2.3z' fill='none' stroke='%23d9a032' stroke-opacity='.22'/%3E%3C/svg%3E"),
+    radial-gradient(180px 140px at 0% 100%, rgba(217, 160, 50, 0.28), transparent 70%),
+    linear-gradient(150deg, #1d1b2c, #26429b 120%);
+  box-shadow: 0 16px 30px -18px rgba(29, 27, 44, 0.85);
   transition:
     transform var(--fast),
     box-shadow var(--fast);
@@ -55,9 +56,9 @@
 
 [data-theme='amoled'] .rd-live {
   background:
-    radial-gradient(160px 120px at 0% 100%, rgba(255, 213, 74, 0.16), transparent 70%),
-    linear-gradient(150deg, #022c22, #065f46 60%, #064e3b);
-  box-shadow: 0 0 0 1px #1f3b33;
+    radial-gradient(160px 120px at 0% 100%, rgba(240, 196, 106, 0.16), transparent 70%),
+    linear-gradient(150deg, #0b0b0f, #12122a 60%, #1b1b3a);
+  box-shadow: 0 0 0 1px #24242c;
 }
 
 .rd-live::after {
@@ -77,8 +78,8 @@
 .rd-live.is-playing,
 .rd-live.is-loading {
   box-shadow:
-    0 0 0 2.5px var(--accent-bright),
-    0 14px 30px -18px rgba(4, 120, 87, 0.9);
+    0 0 0 2.5px var(--saffron),
+    0 16px 30px -18px rgba(29, 27, 44, 0.85);
 }
 
 .rd-live.is-error {
@@ -138,13 +139,13 @@
 .rd-live .rd-play {
   margin-top: auto;
   align-self: flex-end;
-  background: #fff;
-  color: #047857;
+  background: var(--saffron);
+  color: var(--ink);
 }
 
 .rd-live.is-playing .rd-play {
-  background: var(--accent-bright);
-  color: #3b2400;
+  background: #fffaee;
+  color: var(--ink);
 }
 
 .rd-live .rd-fav {

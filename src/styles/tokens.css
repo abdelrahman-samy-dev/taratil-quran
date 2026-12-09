@@ -1,140 +1,180 @@
-/* ── Design tokens ─────────────────────────────────────────────────────────
-   Same identity as Taratil v3 (emerald + amber, Cairo / Amiri), tuned for
-   contrast (WCAG AA) and three themes. */
+/* ── Design tokens · Taratil v5 ─────────────────────────────────────────────
+   Concept: a living manuscript. Warm paper and ink, lapis and saffron as the
+   two illumination colours, vermilion for the few things that are live.
+   Type: Readex Pro (interface), Reem Kufi (titles), Aref Ruqaa (the brand's
+   handwritten touch), Amiri (hadith and long Naskh text). */
 :root {
   --font-scale: 1;
   --quran-scale: 1;
 
-  --font-ui: 'Cairo Variable', 'Cairo', system-ui, 'Segoe UI', Tahoma, sans-serif;
-  --font-display: 'Amiri', 'Cairo Variable', serif;
+  --font-ui: 'Readex Pro Variable', 'Readex Pro', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Reem Kufi Variable', 'Reem Kufi', 'Readex Pro Variable', sans-serif;
+  --font-hand: 'Aref Ruqaa', 'Amiri', serif;
+  --font-naskh: 'Amiri', 'Readex Pro Variable', serif;
   --font-quran: 'Uthmanic Hafs', 'Amiri', serif;
 
-  --primary: #059669;
-  --primary-strong: #047857;
-  --primary-soft: #ecfdf5;
-  --primary-ink: #065f46;
-  --on-primary: #ffffff;
-  --accent: #b45309;
-  --accent-bright: #d97706;
-  --accent-soft: #fef3c7;
+  /* Illumination colours */
+  --lapis: #26429b;
+  --saffron: #d9a032;
+  --vermilion: #c2412d;
+  --ink: #1d1b2c;
 
-  --bg: #f6f8f7;
-  --surface: #ffffff;
-  --surface-2: #f1f5f4;
-  --surface-3: #e7edeb;
-  --text: #0f172a;
-  --text-2: #475569;
-  --text-3: #64748b;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --live: #e11d48;
+  --primary: #26429b;
+  --primary-strong: #1c3380;
+  --primary-soft: #e4e6f1;
+  --primary-ink: #1a2c6b;
+  --on-primary: #fffcf5;
+  --accent: #8c5a0b;
+  --accent-bright: #d9a032;
+  --accent-soft: #f6e8c8;
 
-  --glass: rgba(255, 255, 255, 0.78);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 6px 20px -6px rgba(15, 23, 42, 0.12);
-  --shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.22);
-  --ring: 0 0 0 3px rgba(5, 150, 105, 0.28);
+  --bg: #f4eee1;
+  --surface: #fffcf5;
+  --surface-2: #efe7d6;
+  --surface-3: #e5dac3;
+  --text: #1d1b2c;
+  --text-2: #48445a;
+  --text-3: #655f70;
+  --border: #e3d8c0;
+  --border-strong: #cfc1a2;
+  --danger: #b3261e;
+  --danger-soft: #f8e2dc;
+  --live: #c2412d;
 
-  --paper: #fdfaf2;
-  --paper-ink: #1c1917;
-  --paper-frame: #d6c7a1;
-  --verse-hl: rgba(217, 119, 6, 0.16);
-  --verse-hl-strong: rgba(217, 119, 6, 0.28);
+  /* Chrome that sits over content is always opaque. */
+  --chrome: #fffcf5;
+  --chrome-border: #e3d8c0;
+  /* The "ink" surfaces: hero cards, player, active nav. */
+  --deep: #1d1b2c;
+  --deep-2: #2a2840;
+  --on-deep: #f4eee1;
+  --on-deep-2: #bdb7c9;
+
+  --shadow-sm: 0 1px 0 rgba(29, 27, 44, 0.04), 0 1px 3px rgba(29, 27, 44, 0.06);
+  --shadow-md: 0 10px 24px -14px rgba(29, 27, 44, 0.28);
+  --shadow-lg: 0 28px 56px -24px rgba(29, 27, 44, 0.38);
+  --ring: 0 0 0 3px rgba(38, 66, 155, 0.3);
+
+  --paper: #fffaee;
+  --paper-ink: #1d1b2c;
+  --paper-frame: #d9b56a;
+  --verse-hl: rgba(217, 160, 50, 0.2);
+  --verse-hl-strong: rgba(217, 160, 50, 0.34);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .17 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 18px;
-  --r-xl: 24px;
+  --r-xl: 26px;
   --r-full: 999px;
 
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --fast: 140ms;
   --med: 240ms;
+  --slow: 420ms;
 
-  --sidebar-w: 264px;
-  --topbar-h: 58px;
-  --bottombar-h: 64px;
-  --mini-h: 68px;
+  --sidebar-w: 272px;
+  --topbar-h: 60px;
+  --bottombar-h: 68px;
+  --mini-h: 70px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
+  --content-w: 1240px;
 
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --primary: #10b981;
-  --primary-strong: #34d399;
-  --primary-soft: rgba(16, 185, 129, 0.14);
-  --primary-ink: #6ee7b7;
-  --on-primary: #04130d;
-  --accent: #fbbf24;
-  --accent-bright: #fbbf24;
-  --accent-soft: rgba(251, 191, 36, 0.14);
+  --primary: #a3b5ff;
+  --primary-strong: #c3cfff;
+  --primary-soft: rgba(163, 181, 255, 0.14);
+  --primary-ink: #c9d3ff;
+  --on-primary: #10132e;
+  --accent: #ebbb5e;
+  --accent-bright: #ebbb5e;
+  --accent-soft: rgba(235, 187, 94, 0.14);
 
-  --bg: #0b0d0c;
-  --surface: #141816;
-  --surface-2: #1b201e;
-  --surface-3: #252b28;
-  --text: #f1f5f4;
-  --text-2: #b6c2be;
-  --text-3: #8b9792;
-  --border: #252b28;
-  --border-strong: #34403b;
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
-  --live: #fb7185;
+  --bg: #12111a;
+  --surface: #1a1925;
+  --surface-2: #232231;
+  --surface-3: #2d2c3d;
+  --text: #f3eee2;
+  --text-2: #c9c3b6;
+  --text-3: #a29c90;
+  --border: #2b2a39;
+  --border-strong: #3b3a4c;
+  --danger: #ff8a7a;
+  --danger-soft: rgba(255, 138, 122, 0.12);
+  --live: #ff7a63;
 
-  --glass: rgba(20, 24, 22, 0.8);
+  --chrome: #1a1925;
+  --chrome-border: #2b2a39;
+  --deep: #232144;
+  --deep-2: #2e2b58;
+  --on-deep: #f3eee2;
+  --on-deep-2: #c2bdd6;
+
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
-  --ring: 0 0 0 3px rgba(16, 185, 129, 0.35);
+  --shadow-md: 0 12px 28px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 28px 56px -20px rgba(0, 0, 0, 0.8);
+  --ring: 0 0 0 3px rgba(163, 181, 255, 0.38);
 
-  --paper: #16130e;
-  --paper-ink: #ece5d3;
-  --paper-frame: #5b4f33;
-  --verse-hl: rgba(251, 191, 36, 0.14);
-  --verse-hl-strong: rgba(251, 191, 36, 0.26);
+  --paper: #1b1913;
+  --paper-ink: #efe7d3;
+  --paper-frame: #6b5a33;
+  --verse-hl: rgba(235, 187, 94, 0.16);
+  --verse-hl-strong: rgba(235, 187, 94, 0.28);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   color-scheme: dark;
 }
 
 [data-theme='amoled'] {
-  --primary: #00d97e;
-  --primary-strong: #34e89e;
-  --primary-soft: rgba(0, 217, 126, 0.1);
-  --primary-ink: #7cf3c0;
-  --on-primary: #00140b;
-  --accent: #ffd54a;
-  --accent-bright: #ffd54a;
-  --accent-soft: rgba(255, 213, 74, 0.12);
+  --primary: #a8b9ff;
+  --primary-strong: #c8d3ff;
+  --primary-soft: rgba(168, 185, 255, 0.12);
+  --primary-ink: #ccd6ff;
+  --on-primary: #0b0e26;
+  --accent: #f0c46a;
+  --accent-bright: #f0c46a;
+  --accent-soft: rgba(240, 196, 106, 0.12);
 
   --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-2: #111111;
-  --surface-3: #1a1a1a;
-  --text: #ececec;
-  --text-2: #b0b0b0;
-  --text-3: #8a8a8a;
-  --border: #1f1f1f;
-  --border-strong: #2e2e2e;
-  --danger: #ff6b6b;
-  --danger-soft: rgba(255, 107, 107, 0.1);
-  --live: #ff5c7a;
+  --surface: #0b0b0f;
+  --surface-2: #131318;
+  --surface-3: #1c1c23;
+  --text: #efeadf;
+  --text-2: #bdb8ad;
+  --text-3: #959086;
+  --border: #1f1f27;
+  --border-strong: #2f2f39;
+  --danger: #ff8a7a;
+  --danger-soft: rgba(255, 138, 122, 0.1);
+  --live: #ff7a63;
 
-  --glass: rgba(0, 0, 0, 0.86);
+  --chrome: #000000;
+  --chrome-border: #1f1f27;
+  --deep: #12122a;
+  --deep-2: #1b1b3a;
+  --on-deep: #efeadf;
+  --on-deep-2: #b9b5cc;
+
   --shadow-sm: none;
   --shadow-md: none;
-  --shadow-lg: 0 0 0 1px #222;
-  --ring: 0 0 0 3px rgba(0, 217, 126, 0.35);
+  --shadow-lg: 0 0 0 1px #24242c;
+  --ring: 0 0 0 3px rgba(168, 185, 255, 0.38);
 
   --paper: #000000;
-  --paper-ink: #e8e2d0;
-  --paper-frame: #3d3523;
-  --verse-hl: rgba(255, 213, 74, 0.13);
-  --verse-hl-strong: rgba(255, 213, 74, 0.24);
+  --paper-ink: #e9e2cf;
+  --paper-frame: #4a3f25;
+  --verse-hl: rgba(240, 196, 106, 0.14);
+  --verse-hl-strong: rgba(240, 196, 106, 0.26);
+
+  --grain: none;
 
   color-scheme: dark;
 }

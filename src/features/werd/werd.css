@@ -43,22 +43,24 @@
     var(--surface);
 }
 
-/* Faint eight-point star (۞) as a quiet identity mark. */
-.werd-today::before,
-.werd-today::after {
+/* A hand-drawn eight-point star (khatam) as the quiet identity mark. */
+.werd-today::before {
   content: '';
   position: absolute;
-  top: -34px;
-  inset-inline-start: -34px;
-  width: 128px;
-  height: 128px;
-  border: 1.5px solid color-mix(in srgb, var(--primary) 16%, transparent);
-  border-radius: var(--r-sm);
+  top: -52px;
+  inset-inline-end: -52px;
+  width: 150px;
+  height: 150px;
+  background: var(--saffron);
+  opacity: 0.42;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2'%3E%3Cpath d='M64.0 4.0L81.6 21.6L106.4 21.6L106.4 46.4L124.0 64.0L106.4 81.6L106.4 106.4L81.6 106.4L64.0 124.0L46.4 106.4L21.6 106.4L21.6 81.6L4.0 64.0L21.6 46.4L21.6 21.6L46.4 21.6Z'/%3E%3Cpath d='M64.0 26.8L74.9 37.7L90.3 37.7L90.3 53.1L101.2 64.0L90.3 74.9L90.3 90.3L74.9 90.3L64.0 101.2L53.1 90.3L37.7 90.3L37.7 74.9L26.8 64.0L37.7 53.1L37.7 37.7L53.1 37.7Z'/%3E%3Ccircle cx='64' cy='64' r='9'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2'%3E%3Cpath d='M64.0 4.0L81.6 21.6L106.4 21.6L106.4 46.4L124.0 64.0L106.4 81.6L106.4 106.4L81.6 106.4L64.0 124.0L46.4 106.4L21.6 106.4L21.6 81.6L4.0 64.0L21.6 46.4L21.6 21.6L46.4 21.6Z'/%3E%3Cpath d='M64.0 26.8L74.9 37.7L90.3 37.7L90.3 53.1L101.2 64.0L90.3 74.9L90.3 90.3L74.9 90.3L64.0 101.2L53.1 90.3L37.7 90.3L37.7 74.9L26.8 64.0L37.7 53.1L37.7 37.7L53.1 37.7Z'/%3E%3Ccircle cx='64' cy='64' r='9'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
   pointer-events: none;
 }
 
-.werd-today::after {
-  transform: rotate(45deg);
+[data-theme='dark'] .werd-today::before,
+[data-theme='amoled'] .werd-today::before {
+  opacity: 0.24;
 }
 
 .werd-today-main {
@@ -81,7 +83,7 @@
 
 .werd-ring-num {
   font-size: 2.1rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -186,7 +188,7 @@
 
 .werd-streak-num {
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .werd-streak-num small {
@@ -259,7 +261,7 @@
 .werd-inline-input .input {
   max-width: 140px;
   text-align: center;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* Goal */
@@ -324,7 +326,7 @@
 
 .werd-portion-kicker {
   color: var(--accent);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.8rem;
 }
 
@@ -552,13 +554,13 @@
 
 .wc-label.today {
   fill: var(--accent);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .wc-val {
   fill: var(--text-2);
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 700;
   font-family: var(--font-ui);
 }
 
@@ -622,7 +624,7 @@
 
 .werd-chart-sum dd {
   margin: 0;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1rem;
 }
 
@@ -693,7 +695,7 @@
 }
 
 .werd-badge-title {
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.45;
 }
 
@@ -714,7 +716,7 @@
   gap: 4px;
   margin-top: 6px;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent);
 }
 
@@ -807,7 +809,7 @@
   border-radius: var(--r-md);
   background: var(--primary-soft);
   color: var(--primary);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.85rem;
 }
 

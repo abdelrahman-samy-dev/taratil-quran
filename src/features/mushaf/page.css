@@ -73,7 +73,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.78rem;
-  font-family: var(--font-display);
+  font-family: var(--font-naskh);
   color: color-mix(in srgb, var(--ink) 62%, transparent);
   min-height: 1.6em;
   padding: 0 4px;
@@ -156,7 +156,7 @@
   justify-content: center;
   width: 100%;
   height: 82%;
-  font-family: var(--font-display);
+  font-family: var(--font-naskh);
   font-weight: 700;
   font-size: 0.82em;
   border: 1.5px solid var(--frame);

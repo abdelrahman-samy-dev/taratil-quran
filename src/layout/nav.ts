@@ -1,28 +1,47 @@
 import type { IconName } from '../ui/Icon';
 
+export type NavGroup = 'quran' | 'worship' | 'more';
+
 export interface NavItem {
   path: string;
   label: string;
   short?: string;
   icon: IconName;
+  group: NavGroup;
+  /** One line for the "all sections" sheet and the home grid. */
+  blurb?: string;
   /** Shown in the mobile bottom bar. */
   primary?: boolean;
 }
 
+export const NAV_GROUPS: { id: NavGroup; label: string }[] = [
+  { id: 'quran', label: 'القرآن' },
+  { id: 'worship', label: 'العبادات' },
+  { id: 'more', label: 'المكتبة' },
+];
+
 export const NAV: NavItem[] = [
-  { path: '/', label: 'الرئيسية', icon: 'home', primary: true },
-  { path: '/mushaf', label: 'المصحف', icon: 'book', primary: true },
-  { path: '/listen', label: 'الاستماع', short: 'استماع', icon: 'headphones', primary: true },
-  { path: '/azkar', label: 'الأذكار', short: 'أذكار', icon: 'sun', primary: true },
-  { path: '/tafsir', label: 'التفسير والتسميع', short: 'التفسير', icon: 'scroll' },
-  { path: '/prayer', label: 'مواقيت الصلاة', short: 'المواقيت', icon: 'clock' },
-  { path: '/qibla', label: 'اتجاه القبلة', short: 'القبلة', icon: 'compass' },
-  { path: '/tasbeeh', label: 'السبحة', icon: 'beads' },
-  { path: '/radio', label: 'إذاعات القرآن', short: 'الإذاعة', icon: 'radio' },
-  { path: '/hadith', label: 'الأحاديث', icon: 'library' },
-  { path: '/werd', label: 'الورد والإنجازات', short: 'الورد', icon: 'target' },
-  { path: '/search', label: 'البحث في القرآن', short: 'البحث', icon: 'search' },
-  { path: '/settings', label: 'الإعدادات', icon: 'settings' },
+  { path: '/', label: 'الرئيسية', icon: 'home', group: 'quran', primary: true },
+  { path: '/mushaf', label: 'المصحف', icon: 'book', group: 'quran', primary: true, blurb: 'مصحف المدينة صفحة بصفحة' },
+  {
+    path: '/listen',
+    label: 'الاستماع',
+    short: 'استماع',
+    icon: 'headphones',
+    group: 'quran',
+    primary: true,
+    blurb: 'أكثر من مئتي قارئ',
+  },
+  { path: '/tafsir', label: 'التفسير والتسميع', short: 'التفسير', icon: 'scroll', group: 'quran', blurb: 'التفسير ووضع الحفظ' },
+  { path: '/search', label: 'البحث في القرآن', short: 'البحث', icon: 'search', group: 'quran', blurb: 'ابحث بكلمة من آية' },
+  { path: '/azkar', label: 'الأذكار', short: 'أذكار', icon: 'sun', group: 'worship', primary: true, blurb: 'الصباح والمساء وغيرها' },
+  { path: '/prayer', label: 'مواقيت الصلاة', short: 'المواقيت', icon: 'clock', group: 'worship', blurb: 'حسب مدينتك' },
+  { path: '/qibla', label: 'اتجاه القبلة', short: 'القبلة', icon: 'compass', group: 'worship', blurb: 'بالبوصلة أو الخريطة' },
+  { path: '/tasbeeh', label: 'السبحة', icon: 'beads', group: 'worship', blurb: 'عدّاد بلمسة' },
+  { path: '/werd', label: 'الورد والإنجازات', short: 'الورد', icon: 'target', group: 'worship', blurb: 'خطة الختمة' },
+  { path: '/radio', label: 'إذاعات القرآن', short: 'الإذاعة', icon: 'radio', group: 'more', blurb: 'بث مباشر' },
+  { path: '/hadith', label: 'الأحاديث', icon: 'library', group: 'more', blurb: 'كتب السنة' },
+  { path: '/settings', label: 'الإعدادات', icon: 'settings', group: 'more' },
 ];
 
 export function isActive(path: string, current: string): boolean {

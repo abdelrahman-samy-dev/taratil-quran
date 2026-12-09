@@ -3,7 +3,6 @@
  * One component keeps the bundle small and the stroke style consistent.
  */
 const P: Record<string, string> = {
-  logo: 'M3 13.5h4a4 4 0 0 1 4 4v4a3 3 0 0 0-3-3H3zM21 13.5h-4a4 4 0 0 0-4 4v4a3 3 0 0 1 3-3h4zM12 11.5V3M8.5 11.5v-5M15.5 11.5v-5M5 11.5V9M19 11.5V9',
   home: 'M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9',
   book: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z',
   headphones: 'M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z',

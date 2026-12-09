@@ -402,7 +402,7 @@
   border-radius: var(--r-full);
   background: var(--primary-soft);
   color: var(--primary-ink);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.9rem;
 }
 
@@ -438,7 +438,7 @@
 }
 
 .hadith-text {
-  font-family: var(--font-display);
+  font-family: var(--font-naskh);
   font-size: var(--hadith-size, 1.22rem);
   line-height: 2.05;
   color: var(--text);
@@ -476,7 +476,7 @@
 }
 
 .hd-grade-value {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .hd-grade-by {
@@ -577,7 +577,7 @@
   border-radius: 10px;
   background: var(--surface-2);
   color: var(--text-2);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.85rem;
 }
 
@@ -593,7 +593,7 @@
 }
 
 .hd-section-name {
-  font-family: var(--font-display);
+  font-family: var(--font-naskh);
   font-weight: 700;
   font-size: 1.15rem;
   line-height: 1.5;

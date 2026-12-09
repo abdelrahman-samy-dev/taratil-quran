@@ -6,6 +6,7 @@ import { hijriDate, timeOfDay } from '../../lib/format';
 import { DEFAULT_PREFS, prefs, setPref, type MushafTone, type Shape, type Theme } from '../../state/prefs';
 import { Icon, type IconName } from '../../ui/Icon';
 import { PageHeader, Switch } from '../../ui/kit';
+import { Mark } from '../../ui/Logo';
 import { APP_VERSION } from './backup';
 import { ChoiceGroup, Slider, useConfirm } from './controls';
 import { DataSection } from './DataSection';
@@ -442,10 +443,10 @@ function AboutSection() {
     <>
       <div class="set-about-head">
         <span class="set-about-logo" aria-hidden="true">
-          <Icon name="logo" size={34} />
+          <Mark size={40} />
         </span>
         <div>
-          <p class="set-about-name display">تراتيل</p>
+          <p class="set-about-name hand">تراتيل</p>
           <p class="setting-hint">الإصدار {arNum(APP_VERSION)} · مجاني ومفتوح المصدر، بلا إعلانات</p>
         </div>
       </div>

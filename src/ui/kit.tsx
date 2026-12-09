@@ -6,14 +6,17 @@ export function PageHeader({
   title,
   subtitle,
   actions,
+  kicker,
 }: {
   title: string;
   subtitle?: ComponentChildren;
   actions?: ComponentChildren;
+  kicker?: string;
 }) {
   return (
     <header class="page-head">
       <div>
+        {kicker && <p class="page-kicker">{kicker}</p>}
         <h1 class="page-title">{title}</h1>
         {subtitle && <p class="page-sub">{subtitle}</p>}
       </div>
