@@ -291,8 +291,8 @@
 .tl-rail {
   position: relative;
   width: calc(100% + 8px);
-  height: 26px;
-  margin-inline: -4px;
+  height: 30px;
+  margin: 10px -4px 0;
 }
 
 .tl-rail::before {
@@ -320,13 +320,21 @@
   background: var(--saffron);
 }
 
+/* The years between two reciters: a small tag sitting on the line, halfway
+   between their dots, clear of the portraits above. */
 .tl-gap {
   position: absolute;
+  z-index: 1;
   inset-inline-start: 0;
-  bottom: calc(50% + 4px);
-  transform: translateX(50%);
+  top: 50%;
+  transform: translate(50%, -50%);
+  padding: 1px 8px;
+  border-radius: var(--r-full);
+  background: var(--bg);
+  border: 1px solid var(--border);
   font-size: 0.68rem;
   font-weight: 500;
+  line-height: 1.6;
   color: var(--text-3);
   white-space: nowrap;
 }
