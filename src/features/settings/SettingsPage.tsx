@@ -479,7 +479,7 @@ function AboutSection() {
 
       <details class="set-block set-photos">
         <summary class="set-sub">مصادر الصور</summary>
-        <p class="setting-hint">صور القرّاء والمعالم من ويكيميديا كومنز برخص حرة، وقصّها وتصغيرها من عملنا وبالرخصة نفسها.</p>
+        <p class="setting-hint">لوحات القرّاء رُسمت رقميًا بالذكاء الاصطناعي اعتمادًا على صورهم الحرة في ويكيميديا كومنز، وصور المعالم من ويكيميديا كومنز. الرسم والقص من عملنا وبالرخصة نفسها.</p>
         <ul class="set-photo-list">
           {RECITER_PHOTOS.map((p) => (
             <li key={p.id}>

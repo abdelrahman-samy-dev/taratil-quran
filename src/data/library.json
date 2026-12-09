@@ -41,16 +41,6 @@
    "note": "داعيةٌ مصري من المنصورة، له محاضرات وخطب في الرقائق وحسن الظن بالله."
   },
   {
-   "key": "mustafa-hosny",
-   "name": "مصطفى حسني",
-   "honorific": "الداعية",
-   "channelId": "UCwttCEi9Fq1DgTd5Anil6rQ",
-   "handle": "@MustafaHosny",
-   "channelTitle": "Mustafa Hosny",
-   "kind": "lessons",
-   "note": "داعيةٌ مصري، له برامج في السيرة النبوية وتدبّر القرآن مثل «نور» و«الحصن»."
-  },
-  {
    "key": "ayman-swaid",
    "name": "أيمن سويد",
    "honorific": "د.",
@@ -566,42 +556,6 @@
    "person": "hazem-shouman",
    "reciterId": null,
    "duration": "1:09:41"
-  },
-  {
-   "id": "HruuCEeLDvU",
-   "title": "الحلقة 1 - ولادة سيدنا النبي ﷺ وتغير الحياة بعد مجيئه - نور - مصطفى حسني - EPS 1-Noor -Mustafa Hosny",
-   "author": "Mustafa Hosny",
-   "category": "lesson",
-   "person": "mustafa-hosny",
-   "reciterId": null,
-   "duration": "51:31"
-  },
-  {
-   "id": "DD06bEhNTvk",
-   "title": "الحلقة 8 - رحلة الإسراء والمعراج - نور - مصطفى حسني - EPS 8 - Noor - Mustafa Hosny",
-   "author": "Mustafa Hosny",
-   "category": "lesson",
-   "person": "mustafa-hosny",
-   "reciterId": null,
-   "duration": "52:37"
-  },
-  {
-   "id": "Tifv2n0u-Jg",
-   "title": "الحلقة 1 - سر سورة الكهف - الحصن - مصطفى حسني - EPS 1 - ElHesn - Mustafa Hosny",
-   "author": "Mustafa Hosny",
-   "category": "lesson",
-   "person": "mustafa-hosny",
-   "reciterId": null,
-   "duration": "24:58"
-  },
-  {
-   "id": "BKt8Piw8pj4",
-   "title": "تفسير سورة يوسف كاملة - نفوس - مصطفى حسني",
-   "author": "Mustafa Hosny",
-   "category": "lesson",
-   "person": "mustafa-hosny",
-   "reciterId": null,
-   "duration": "10:36:48"
   },
   {
    "id": "H6WTnSZ6G-0",
