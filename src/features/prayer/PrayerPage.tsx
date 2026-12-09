@@ -13,6 +13,7 @@ import {
   TIME_KEYS,
   addDaysYMD,
   computeDay,
+  deviceTimeZone,
   methodInfo,
   prayerLabel,
   qiblaBearing,
@@ -107,6 +108,9 @@ export default function PrayerPage() {
     [day, now < day.times.fajr],
   );
   const nextTime = timeParts(next.time, loc.tz, hour12);
+  // A place on another clock than this device: show the same moment on the device's clock too.
+  const devTime = timeParts(next.time, deviceTimeZone(), hour12);
+  const deviceTime = devTime.time !== nextTime.time || devTime.period !== nextTime.period ? devTime : null;
   const phase = skyPhase(next.key, (next.time.getTime() - now.getTime()) / 60000);
   const bearing = qiblaBearing(loc.lat, loc.lon);
   const close = () => setSheet(null);
@@ -174,6 +178,11 @@ export default function PrayerPage() {
             <span class="pr-hero-time">
               {nextTime.time} {nextTime.period && <small>{nextTime.period}</small>}
             </span>
+            {deviceTime && (
+              <span class="pr-hero-local">
+                <span>بتوقيت {loc.name}</span> · <span>يوافق {deviceTime.time} {deviceTime.period} بتوقيت جهازك</span>
+              </span>
+            )}
           </div>
           <HeroTimer next={next} onDone={() => setBump((b) => b + 1)} />
         </div>

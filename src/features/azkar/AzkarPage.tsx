@@ -1,5 +1,5 @@
 import { useSignal } from '@preact/signals';
-import { Fragment } from 'preact';
+import { type ComponentChildren, Fragment } from 'preact';
 import { useCallback, useEffect, useMemo, useRef } from 'preact/hooks';
 import { useLocation, useRoute } from 'preact-iso';
 import { arNum } from '../../lib/arabic';
@@ -9,8 +9,9 @@ import { Icon } from '../../ui/Icon';
 import { Progress, Segmented } from '../../ui/kit';
 import { Sheet } from '../../ui/Sheet';
 import { toast } from '../../ui/toast';
-import { CATEGORIES, getCategory } from './azkar-data';
+import { type AzkarCategory, CATEGORIES, getCategory } from './azkar-data';
 import { azkarSummary, azkarToday, nextUnfinished, progressOf, resetAzkar, suggestedCategory, tapZekr, undoZekr } from './azkar-state';
+import { HisnChapterPage, HisnIndexPage } from './HisnPages';
 import { ZekrCard } from './ZekrCard';
 import './azkar.css';
 
@@ -50,10 +51,58 @@ function RuqyahIntro() {
   );
 }
 
+/** Category tabs, with «حصن المسلم» as the last one. */
+export function AzkarTabs({ value }: { value: string }) {
+  const { route } = useLocation();
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // Bring the selected tab into view in the scrolling tab strip.
+  useEffect(() => {
+    tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [value]);
+
+  const tabs = [
+    ...CATEGORIES.map((c) => ({
+      value: c.id,
+      label: (
+        <>
+          {c.short}
+          {azkarSummary(c.id).complete && <Icon name="check" size={14} class="azkar-tab-check" label="مكتملة" />}
+        </>
+      ),
+    })),
+    { value: 'hisn', label: <>حصن المسلم</> },
+  ];
+
+  return (
+    <div class="azkar-tabs" ref={tabsRef}>
+      <Segmented scroll label="أقسام الأذكار" value={value} options={tabs} onChange={(id) => route(`/azkar/${id}`, true)} />
+    </div>
+  );
+}
+
 export default function AzkarPage() {
   const { params } = useRoute();
-  const { route } = useLocation();
+  if (params.cat === 'hisn') {
+    const id = Number(params.id);
+    return Number.isInteger(id) && id > 0 ? <HisnChapterPage id={id} /> : <HisnIndexPage />;
+  }
   const cat = getCategory(params.cat) ?? getCategory(suggestedCategory())!;
+  return <AzkarView key={cat.id} cat={cat} tab={cat.id} />;
+}
+
+interface ViewProps {
+  cat: AzkarCategory;
+  /** The selected tab. */
+  tab: string;
+  /** A line above the title (e.g. the book and section of a Hisn chapter). */
+  kicker?: ComponentChildren;
+  /** After the list (e.g. previous / next chapter). */
+  footer?: ComponentChildren;
+}
+
+/** One category of azkar: sticky progress header, the cards, and the done note. */
+export function AzkarView({ cat, tab, kicker, footer }: ViewProps) {
   const targets = useMemo(() => cat.items.map((i) => i.count), [cat]);
 
   const counts = azkarToday.value.counts[cat.id];
@@ -64,7 +113,6 @@ export default function AzkarPage() {
   const headRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const doneRef = useRef<HTMLElement>(null);
-  const tabsRef = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
 
   // Keep the screen on while reading, if the user wants it.
@@ -75,11 +123,6 @@ export default function AzkarPage() {
   }, [keepAwake]);
 
   useEffect(() => () => clearTimeout(timer.current), []);
-
-  // Bring the selected tab into view in the scrolling tab strip.
-  useEffect(() => {
-    tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }, [cat.id]);
 
   /** Scrolls `el` just below the sticky header, after the done state has painted. */
   const reveal = useCallback((find: () => HTMLElement | null | undefined, focus: boolean) => {
@@ -134,25 +177,14 @@ export default function AzkarPage() {
     toast(`أُعيد عدّاد ${cat.title}`);
   };
 
-  const tabs = CATEGORIES.map((c) => ({
-    value: c.id,
-    label: (
-      <>
-        {c.short}
-        {azkarSummary(c.id).complete && <Icon name="check" size={14} class="azkar-tab-check" label="مكتملة" />}
-      </>
-    ),
-  }));
-
   return (
     <div class="azkar">
-      <div class="azkar-tabs" ref={tabsRef}>
-        <Segmented scroll label="أقسام الأذكار" value={cat.id} options={tabs} onChange={(id) => route(`/azkar/${id}`, true)} />
-      </div>
+      <AzkarTabs value={tab} />
 
       <div class={`azkar-head${p.complete ? ' is-complete' : ''}`} ref={headRef}>
         <div class="azkar-head-row">
           <div class="azkar-head-text">
+            {kicker && <p class="azkar-kicker">{kicker}</p>}
             <h1 class="azkar-title">{cat.title}</h1>
             <p class="azkar-sub">
               <span>
@@ -220,6 +252,8 @@ export default function AzkarPage() {
           </a>
         </section>
       )}
+
+      {footer}
 
       <p class="sr-only" aria-live="polite">
         {announce.value}

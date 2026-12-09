@@ -42,7 +42,35 @@ export type MethodKey =
   | 'Singapore'
   | 'MoonsightingCommittee'
   | 'NorthAmerica'
-  | 'Tehran';
+  | 'Tehran'
+  | 'Jordan'
+  | 'Morocco'
+  | 'Algeria'
+  | 'Tunisia'
+  | 'Malaysia'
+  | 'Indonesia'
+  | 'Russia';
+
+type AdhanMethod = Exclude<keyof typeof CalculationMethod, 'Other'>;
+
+interface CustomMethod {
+  fajr: number;
+  isha: number;
+  /** Fixed offsets (minutes) the authority adds to its tables. */
+  adj?: Partial<Record<PrayerKey, number>>;
+}
+
+/** Official methods adhan doesn't ship: the authority's twilight angles and offsets. */
+const CUSTOM_METHODS: Partial<Record<MethodKey, CustomMethod>> = {
+  Jordan: { fajr: 18, isha: 18, adj: { maghrib: 5 } },
+  // The ministry's tables put Dhuhr and Maghrib five minutes after noon and sunset.
+  Morocco: { fajr: 19, isha: 17, adj: { dhuhr: 5, maghrib: 5 } },
+  Algeria: { fajr: 18, isha: 17 },
+  Tunisia: { fajr: 18, isha: 18 },
+  Malaysia: { fajr: 20, isha: 18 },
+  Indonesia: { fajr: 20, isha: 18 },
+  Russia: { fajr: 16, isha: 15 },
+};
 
 export interface MethodInfo {
   key: MethodKey;
@@ -61,7 +89,14 @@ export const METHODS: MethodInfo[] = [
   { key: 'Kuwait', name: 'الكويت', detail: 'الفجر ١٨° · العشاء ١٧٫٥°' },
   { key: 'Qatar', name: 'قطر', detail: 'الفجر ١٨° · العشاء بعد المغرب بـ٩٠ دقيقة' },
   { key: 'Turkey', name: 'رئاسة الشؤون الدينية التركية', detail: 'تقريب لطريقة ديانت، الأدق داخل تركيا' },
-  { key: 'Singapore', name: 'سنغافورة وماليزيا وإندونيسيا', detail: 'الفجر ٢٠° · العشاء ١٨°' },
+  { key: 'Jordan', name: 'وزارة الأوقاف الأردنية', detail: 'الفجر ١٨° · العشاء ١٨° · المغرب بعد الغروب بخمس دقائق' },
+  { key: 'Morocco', name: 'وزارة الأوقاف المغربية', detail: 'الفجر ١٩° · العشاء ١٧° · الظهر والمغرب بعد خمس دقائق' },
+  { key: 'Algeria', name: 'وزارة الشؤون الدينية الجزائرية', detail: 'الفجر ١٨° · العشاء ١٧°' },
+  { key: 'Tunisia', name: 'تونس', detail: 'الفجر ١٨° · العشاء ١٨°' },
+  { key: 'Malaysia', name: 'ماليزيا (جاكيم)', detail: 'الفجر ٢٠° · العشاء ١٨°' },
+  { key: 'Indonesia', name: 'وزارة الشؤون الدينية الإندونيسية', detail: 'الفجر ٢٠° · العشاء ١٨°' },
+  { key: 'Singapore', name: 'سنغافورة (المجلس الإسلامي)', detail: 'الفجر ٢٠° · العشاء ١٨°' },
+  { key: 'Russia', name: 'الإدارة الدينية لمسلمي روسيا', detail: 'الفجر ١٦° · العشاء ١٥°' },
   { key: 'MoonsightingCommittee', name: 'لجنة رؤية الهلال', detail: 'الفجر ١٨° · العشاء ١٨° مع تعديل موسمي' },
   { key: 'NorthAmerica', name: 'الجمعية الإسلامية لأمريكا الشمالية', detail: 'الفجر ١٥° · العشاء ١٥°' },
   { key: 'Tehran', name: 'معهد الجيوفيزياء بجامعة طهران', detail: 'الفجر ١٧٫٧° · العشاء ١٤° · المغرب ٤٫٥°' },
@@ -71,14 +106,69 @@ export function methodInfo(key: MethodKey): MethodInfo {
   return METHODS.find((m) => m.key === key) ?? METHODS[2];
 }
 
-const TZ_COUNTRY: Record<string, string> = { 'Africa/Cairo': 'EG', 'Asia/Riyadh': 'SA' };
+/**
+ * The official method of each country whose authority publishes one. Countries
+ * not listed use the Muslim World League, the common international default.
+ */
+export const COUNTRY_METHOD: Record<string, MethodKey> = {
+  EG: 'Egyptian',
+  SA: 'UmmAlQura',
+  AE: 'Dubai',
+  KW: 'Kuwait',
+  QA: 'Qatar',
+  JO: 'Jordan',
+  MA: 'Morocco',
+  DZ: 'Algeria',
+  TN: 'Tunisia',
+  TR: 'Turkey',
+  IR: 'Tehran',
+  PK: 'Karachi',
+  AF: 'Karachi',
+  IN: 'Karachi',
+  BD: 'Karachi',
+  MY: 'Malaysia',
+  ID: 'Indonesia',
+  SG: 'Singapore',
+  RU: 'Russia',
+  US: 'NorthAmerica',
+  CA: 'NorthAmerica',
+};
 
-/** Default method for a country: EG → Egyptian, SA → Umm al-Qura, else MWL. */
+/** Country of a time zone, for places saved without a country code. */
+const TZ_COUNTRY: Record<string, string> = {
+  'Africa/Cairo': 'EG',
+  'Asia/Riyadh': 'SA',
+  'Asia/Dubai': 'AE',
+  'Asia/Kuwait': 'KW',
+  'Asia/Qatar': 'QA',
+  'Asia/Amman': 'JO',
+  'Africa/Casablanca': 'MA',
+  'Africa/Algiers': 'DZ',
+  'Africa/Tunis': 'TN',
+  'Europe/Istanbul': 'TR',
+  'Asia/Tehran': 'IR',
+  'Asia/Karachi': 'PK',
+  'Asia/Kabul': 'AF',
+  'Asia/Kolkata': 'IN',
+  'Asia/Dhaka': 'BD',
+  'Asia/Kuala_Lumpur': 'MY',
+  'Asia/Kuching': 'MY',
+  'Asia/Jakarta': 'ID',
+  'Asia/Pontianak': 'ID',
+  'Asia/Makassar': 'ID',
+  'Asia/Jayapura': 'ID',
+  'Asia/Singapore': 'SG',
+};
+
+/** ISO country code for a time zone we know, e.g. 'Asia/Dubai' → 'AE'. */
+export function countryOfTimeZone(tz: string | undefined | null): string | undefined {
+  return tz ? TZ_COUNTRY[tz] : undefined;
+}
+
+/** Default method for a place: its country's official method, else the Muslim World League. */
 export function methodForCountry(countryCode?: string | null, tz?: string): MethodKey {
-  const cc = (countryCode || (tz ? TZ_COUNTRY[tz] : '') || '').toUpperCase();
-  if (cc === 'EG') return 'Egyptian';
-  if (cc === 'SA') return 'UmmAlQura';
-  return 'MuslimWorldLeague';
+  const cc = (countryCode || countryOfTimeZone(tz) || '').toUpperCase();
+  return COUNTRY_METHOD[cc] ?? 'MuslimWorldLeague';
 }
 
 export type HighLatRule = 'middleofthenight' | 'seventhofthenight' | 'twilightangle';
@@ -191,7 +281,16 @@ export function isRamadan(ymd: YMD): boolean {
 // ── Prayer times ───────────────────────────────────────────────────────────
 
 export function buildParams(settings: CalcSettings, place: Place, ymd?: YMD) {
-  const params = (CalculationMethod[settings.method] ?? CalculationMethod.MuslimWorldLeague)();
+  const custom = CUSTOM_METHODS[settings.method];
+  let params;
+  if (custom) {
+    params = CalculationMethod.Other();
+    params.fajrAngle = custom.fajr;
+    params.ishaAngle = custom.isha;
+    params.methodAdjustments = { ...params.methodAdjustments, ...custom.adj };
+  } else {
+    params = (CalculationMethod[settings.method as AdhanMethod] ?? CalculationMethod.MuslimWorldLeague)();
+  }
   const coords = new Coordinates(place.lat, place.lon);
   params.madhab = settings.madhab === 'hanafi' ? Madhab.Hanafi : Madhab.Shafi;
   params.highLatitudeRule = settings.highLatRule === 'auto' ? HighLatitudeRule.recommended(coords) : settings.highLatRule;

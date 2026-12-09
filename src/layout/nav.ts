@@ -35,6 +35,7 @@ export const NAV: NavItem[] = [
   { path: '/tafsir', label: 'التفسير والتسميع', short: 'التفسير', icon: 'scroll', group: 'quran', blurb: 'التفسير ووضع الحفظ' },
   { path: '/search', label: 'البحث في القرآن', short: 'البحث', icon: 'search', group: 'quran', blurb: 'ابحث بكلمة من آية' },
   { path: '/azkar', label: 'الأذكار', short: 'أذكار', icon: 'sun', group: 'worship', primary: true, blurb: 'الصباح والمساء وغيرها' },
+  { path: '/azkar/hisn', label: 'حصن المسلم', icon: 'fortress', group: 'worship', blurb: 'أذكار كل الأحوال' },
   {
     path: '/azkar/ruqyah',
     label: 'الرقية الشرعية',

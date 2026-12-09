@@ -37,12 +37,28 @@ test.describe('core screens', () => {
   test('every route renders without errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    for (const path of ['/', '/mushaf', '/listen', '/tafsir', '/azkar', '/prayer', '/qibla', '/tasbeeh', '/radio', '/hadith', '/werd', '/search', '/settings']) {
+    for (const path of ['/', '/mushaf', '/listen', '/tafsir', '/azkar', '/azkar/hisn', '/azkar/hisn/68', '/prayer', '/qibla', '/tasbeeh', '/radio', '/hadith', '/werd', '/search', '/settings']) {
       await page.goto(path);
       await expect(page.locator('#main')).toBeVisible();
       await expect(page.locator('#main h1, #main .mushaf-bar').first()).toBeVisible({ timeout: 15_000 });
     }
     expect(errors).toEqual([]);
+  });
+});
+
+test.describe('حصن المسلم', () => {
+  test('finds a chapter, opens it and moves to the next one', async ({ page }) => {
+    await page.goto('/azkar/hisn');
+    await expect(page.getByRole('heading', { level: 1, name: 'حصن المسلم' })).toBeVisible();
+    await expect(page.locator('.hisn-row')).toHaveCount(132);
+    await page.getByRole('searchbox', { name: 'ابحث في حصن المسلم' }).fill('المطر');
+    const rows = page.locator('.hisn-row');
+    await expect(rows.first()).toContainText('المطر');
+    await rows.first().click();
+    await expect(page.locator('#main h1.azkar-title')).toContainText('المطر');
+    const title = await page.locator('#main h1.azkar-title').textContent();
+    await page.locator('.hisn-pager-link.is-next').click();
+    await expect(page.locator('#main h1.azkar-title')).not.toHaveText(title ?? '');
   });
 });
 

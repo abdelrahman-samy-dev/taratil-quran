@@ -29,6 +29,14 @@
 .home-sections {
   grid-area: sections;
 }
+.occasions {
+  grid-area: occasions;
+}
+
+/* On an occasion (Friday, Ramadan…) its cards come right after the reading card. */
+.home.has-occasions {
+  grid-template-areas: 'hero' 'side' 'occasions' 'banners' 'ayah' 'reciters' 'hadith' 'sections';
+}
 
 @media (min-width: 1024px) {
   .home {
@@ -41,6 +49,21 @@
       'reciters reciters'
       'hadith hadith'
       'sections sections';
+  }
+
+  .home.has-occasions {
+    grid-template-areas:
+      'hero side'
+      'occasions occasions'
+      'banners banners'
+      'ayah ayah'
+      'reciters reciters'
+      'hadith hadith'
+      'sections sections';
+  }
+
+  .occasions {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
 
   /* The side column matches the hero's height: the reading card takes the rest. */
@@ -219,6 +242,17 @@
   align-items: center;
   gap: 4px;
   font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.hero-place-tz span {
+  white-space: nowrap;
+}
+
+.hero-place-tz {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  font-weight: 500;
   opacity: 0.85;
 }
 
@@ -868,4 +902,114 @@
   .hb:first-child .hb-title {
     font-size: 1.9rem;
   }
+}
+
+/* ── Seasons: bunting and lanterns over the hero (Ramadan, the Eids) ─── */
+.season-decor {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  width: 100%;
+  height: 150px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.has-season .hero-copy {
+  padding-top: 38px;
+}
+
+.season-hang {
+  animation: lantern-sway 4.8s var(--ease-in-out) infinite alternate;
+}
+
+.season-spark {
+  filter: drop-shadow(0 0 5px rgba(246, 199, 102, 0.5));
+}
+
+@keyframes lantern-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@media (min-width: 720px) {
+  .has-season .hero-copy {
+    padding-top: 46px;
+  }
+}
+
+/* ── Occasions: Friday, Ramadan, the Eids, a new month ───────────────── */
+.occasions {
+  display: grid;
+  gap: 14px;
+}
+
+.occasion {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.occasion-ramadan,
+.occasion-eid-fitr,
+.occasion-eid-adha,
+.occasion-arafah {
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 62%);
+  border-color: color-mix(in srgb, var(--accent-bright) 40%, var(--border));
+}
+
+.occasion-glyph {
+  flex: none;
+  width: 46px;
+  height: 50px;
+  padding: 7px;
+  border-radius: 23px 23px 10px 10px / 26px 26px 10px 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.occasion-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.occasion-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.occasion-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.occasion-body {
+  margin: 2px 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.occasion-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.occasion-links .chip {
+  background: var(--surface-2);
+  color: var(--text);
 }

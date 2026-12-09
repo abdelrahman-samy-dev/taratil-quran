@@ -400,6 +400,14 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'حصن المسلم',
+    who: (
+      <a href="https://www.hisnmuslim.com" target="_blank" rel="noopener noreferrer">
+        hisnmuslim.com
+      </a>
+    ),
+  },
+  {
     what: 'مواقيت الصلاة',
     who: (
       <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener noreferrer">
