@@ -2,31 +2,34 @@
   <img src="public/icons/icon.svg" width="112" height="112" alt="Taratil logo">
   <h1>تراتيل · Taratil</h1>
   <p>
-    <a href="https://taratil-quran.vercel.app/"><img src="https://img.shields.io/badge/Open_the_app-taratil--quran.vercel.app-059669?style=for-the-badge" alt="Open the app"></a>
+    <a href="https://taratil-quran.vercel.app/"><img src="https://img.shields.io/badge/Open_the_app-taratil--quran.vercel.app-2f4fb0?style=for-the-badge" alt="Open the app"></a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-4.0.0-059669?style=flat-square" alt="Version 4.0.0">
-    <img src="https://img.shields.io/badge/PWA-offline_ready-0ea5e9?style=flat-square" alt="PWA">
-    <img src="https://img.shields.io/badge/price-free-brightgreen?style=flat-square" alt="Free">
-    <img src="https://img.shields.io/badge/made_by-Abdelrahman_Samy-d97706?style=flat-square" alt="Made by Abdelrahman Samy">
+    <img src="https://img.shields.io/badge/version-5.0.0-2f4fb0?style=flat-square" alt="Version 5.0.0">
+    <img src="https://img.shields.io/badge/PWA-offline_ready-1f3786?style=flat-square" alt="PWA">
+    <img src="https://img.shields.io/badge/price-free-d9a032?style=flat-square" alt="Free">
+    <img src="https://img.shields.io/badge/made_by-Abdelrahman_Samy-d9a032?style=flat-square" alt="Made by Abdelrahman Samy">
   </p>
 </div>
 
 <div dir="rtl" align="right">
 
-<p align="center"><b>مصحف المدينة، تلاوات مع تظليل الآية، التفسير، الأذكار، مواقيت الصلاة والقبلة<br>في تطبيق واحد خفيف يعمل بدون إنترنت</b></p>
+<p align="center"><b>مصحف المدينة، تلاوات مع تظليل الآية، التفسير والترجمة، الحديث، الأذكار، مواقيت الصلاة والقبلة<br>في تطبيق واحد خفيف يعمل بدون إنترنت</b></p>
 
 <p align="center">
 تراتيل مجاني بالكامل، بلا إعلانات ولا اشتراكات ولا تسجيل دخول.<br>
 نسأل الله أن يجعله صدقة جارية عنّا وعن جميع المسلمين، الأحياء منهم والأموات.
 </p>
 
+<p align="center"><img src="public/icons/og.png" width="720" alt="تراتيل: المصحف، التلاوة، التفسير، الأذكار، المواقيت"></p>
+
 ## المميزات
 
 ### المصحف
 
 - **خط مصحف المدينة الأصلي** (طبعة مجمع الملك فهد) بدل الصور: حاد في أي حجم، وخفيف، ويتلوّن مع الوضع الليلي.
-- صفحتان متجاورتان على الشاشات العريضة كالمصحف المطبوع، والسحب لتقليب الصفحات على الجوال.
+- **المصحف الملوّن بالتجويد** بألوان أحكام التلاوة، مع دليل يشرح كل لون.
+- صفحتان متجاورتان على الشاشات العريضة كالمصحف المطبوع، والسحب لتقليب الصفحات على الجوال بحركة تتبع إصبعك.
 - اضغط على أي آية لتستمع منها، أو تكررها للحفظ، أو تقرأ تفسيرها، أو تنسخها وتشاركها، أو تحفظ عليها علامة.
 - **متابعة التلاوة:** الآية التي يقرؤها القارئ تُظلَّل والصفحات تتقلب معه.
 - فهرس للسور والأجزاء والعلامات، وألوان ورقية مريحة مع تعتيم للقراءة الليلية.
@@ -39,25 +42,54 @@
 - المشغّل يعرض صفحة المصحف نفسها والآية المتلوّة مظلّلة.
 - التحكم من شاشة القفل والسماعات، سرعات التلاوة، تكرار السورة أو الآية، ومؤقت نوم.
 - **تحميل السور للاستماع بدون إنترنت**، ومتابعة الاستماع من حيث توقفت.
+- **إذاعات القرآن** المباشرة.
+
+### التفسير والترجمة والتسميع
+
+- تسعة تفاسير: الميسر، السعدي، الجلالين، ابن كثير، الوسيط، البغوي، القرطبي، الطبري، والتحرير والتنوير.
+- **ترجمة معاني القرآن** بست عشرة لغة، منها الإنجليزية والفرنسية والأردية والإندونيسية والتركية.
+- **وضع التسميع:** تُخفى الآيات، وتكشف كل آية بلمسة بعد أن تسمّعها.
+- **البحث في القرآن** بالكلمة أو باسم السورة ورقم الآية.
+
+### الورد والحفظ
+
+- هدف يومي، **خطة ختمة**، أيام متتالية، رسوم بيانية، وإنجازات.
+- **خطة الحفظ:** تختار ما تحفظه (جزء عمّ، أو جزءَي تبارك وعمّ، أو القرآن كله بدءًا من الناس أو من الفاتحة) ومقدار الحفظ من ربع صفحة إلى صفحتين يوميًا. يقسّم التطبيق المقرر على أسطر المصحف وينتهي دائمًا عند آية كاملة، ويضيف مراجعة القريب والبعيد كل يوم.
+
+### الأذكار والعبادات
+
+- **الأذكار** بعدّاد لكل ذكر، والآيات فيها بنص المصحف وخطه.
+- **حصن المسلم** كاملًا بأبوابه، مع **تخريج** كل ذكر من الكتاب نفسه تحت الذكر.
+- **الرقية الشرعية** من الآيات والأدعية.
+- **أسماء الله الحسنى** بشرح الإمام الخطابي من كتابه «شأن الدعاء».
+- **السبحة** مع تسبيح ما بعد الصلاة.
+- **مواقيت الصلاة تُحسب على جهازك** وتعمل بدون إنترنت، و**اتجاه القبلة** بالبوصلة أو الخريطة.
+- **إشعارات** تصلك والتطبيق مغلق: مواقيت الصلاة، الصلاة على النبي ﷺ، حديث اليوم، الجمعة، والمناسبات الإسلامية.
+
+### الحديث والمكتبة
+
+- **الأحاديث** من كتب السنة: صحيح البخاري، صحيح مسلم، السنن الأربع، موطأ مالك، الأربعون النووية، الأحاديث القدسية، والأربعون للدهلوي، مع البحث داخل الكتاب.
+- **رياض الصالحين** للنووي بتحقيق الشيخ شعيب الأرنؤوط، مرتّبًا على أبوابه.
+- **المكتبة المرئية:** تلاوات، ودروس في تعلّم التجويد، ودروس وبودكاست، وخطب، تُشاهَد داخل التطبيق، مع روابط لمواقع مفيدة.
 
 ### وأيضًا
 
-- **التفسير ووضع التسميع** (الميسر، الجلالين، القرطبي، البغوي، الوسيط، التحرير والتنوير).
-- **البحث في القرآن** بالكلمة أو باسم السورة ورقم الآية.
-- **الأذكار** بعدّاد لكل ذكر، والآيات فيها بنص المصحف وخطه، و**السبحة** مع تسبيح ما بعد الصلاة.
-- **مواقيت الصلاة تُحسب على جهازك** وتعمل بدون إنترنت، و**اتجاه القبلة** بالبوصلة.
-- **إذاعات القرآن** المباشرة، و**الأحاديث** من كتب السنة مع البحث داخل الكتاب.
-- **الورد والختمة:** هدف يومي، خطة ختمة، أيام متتالية، رسوم بيانية، وإنجازات.
-- نسخة احتياطية لبياناتك، وثلاثة أوضاع للمظهر: فاتح، داكن، وأسود.
-- بيانات مستخدمي الإصدار السابق (العلامات، آخر صفحة، الورد، الإعدادات) تُنقل تلقائيًا عند التحديث.
+- تهنئة وتذكير بالمناسبات في الصفحة الرئيسية: رمضان، العيدان، يوم عرفة، العشر من ذي الحجة، رأس السنة الهجرية، والجمعة.
+- خمسة أوضاع للمظهر: **مع الصلاة** (فاتح من الفجر إلى المغرب وداكن بعده)، أو حسب الجهاز، أو فاتح، أو داكن، أو أسود.
+- نسخة احتياطية لبياناتك تحفظها وتسترجعها متى شئت.
+- بلا حسابات: علاماتك وورْدك وإعداداتك محفوظة على جهازك.
 
 ## مصادر البيانات
 
-- نص القرآن وخطوط صفحات المصحف: [Quran.com](https://quran.com) و[مجمع الملك فهد لطباعة المصحف الشريف](https://qurancomplex.gov.sa).
+- نص القرآن وخطوط صفحات المصحف وخطوط التجويد: [Quran.com / Quran Foundation](https://quran.foundation) و[مجمع الملك فهد لطباعة المصحف الشريف](https://qurancomplex.gov.sa).
 - التلاوات ومواضع الآيات والإذاعات: [mp3quran.net](https://mp3quran.net).
-- التفاسير: [alquran.cloud](https://alquran.cloud).
+- التفاسير والترجمات: [alquran.cloud](https://alquran.cloud) و[spa5k/tafsir_api](https://github.com/spa5k/tafsir_api) (نصوص Quran.com).
 - الأحاديث: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api).
-- البحث عن المدن: [Open-Meteo](https://open-meteo.com).
+- رياض الصالحين بتحقيق الأرنؤوط: [OpenITI](https://zenodo.org/records/17767721) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)).
+- شرح أسماء الله الحسنى من «شأن الدعاء» للخطابي: [OpenITI](https://github.com/OpenITI/0400AH/tree/master/data/0388AbuSulaymanKhattabi) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)).
+- حصن المسلم: [hisnmuslim.com](https://www.hisnmuslim.com)، وتخريج الأذكار: [muslimpack/HisnElmoslem_App](https://github.com/muslimpack/HisnElmoslem_App) (GPL-3.0).
+- حساب مواقيت الصلاة: [adhan-js](https://github.com/batoulapps/adhan-js)، والبحث عن المدن: [Open-Meteo](https://open-meteo.com).
+- المكتبة المرئية: مقاطع منشورة على YouTube تُعرض من قنواتها. صور المعالم من [Wikimedia Commons](https://commons.wikimedia.org)، وتفاصيل كل صورة في الإعدادات ← حول تراتيل.
 
 ## المطوّر
 
@@ -76,6 +108,7 @@
 | Build | [Vite](https://vite.dev), one lazy-loaded chunk per screen |
 | Offline | Service worker with Workbox (`src/sw.ts`) |
 | Prayer times & qibla | [adhan-js](https://github.com/batoulapps/adhan-js) |
+| Notifications | Web Push from a Cloudflare Worker + D1 (`push/`) |
 | Tests | Vitest (logic) + Playwright (browser, on the production build) |
 
 ```text
@@ -87,10 +120,12 @@ src/
   state/               preferences, reading progress and werd
   lib/                 storage (+ one-time v3 migration), Arabic, formatting, network
   features/<screen>/   one folder per screen with its components and styles
-  ui/                  shared components (sheets, icons, controls)
+  ui/                  shared components (sheets, icons, controls, ornaments)
   sw.ts                service worker
-public/data/           static data: text per surah, search index, 604 mushaf page layouts
-scripts/               data and icon generators
+public/data/           static data: Quran text and search index, mushaf page layouts and line weights,
+                       Hisn al-Muslim, Riyad as-Salihin, Asma al-Husna
+push/                  push server (Cloudflare Worker), see push/README.md
+scripts/               data and icon generators (each documents its source)
 tests/                 unit (Vitest) and e2e (Playwright)
 ```
 
@@ -101,7 +136,7 @@ npm test             # unit tests
 npm run build        # production build in dist/
 npm run e2e          # browser tests against the production build
 npm run data:quran   # regenerate Quran data from the Quran.com API (not needed at runtime)
-npm run icons        # regenerate app icons from public/icons/icon.svg
+npm run icons        # regenerate app icons and the social preview from public/icons/icon.svg
 ```
 
-Deployed on Vercel (`vercel.json`): it builds the project and rewrites app routes to `index.html`.
+Deployed on Vercel (`vercel.json`): it builds the project, rewrites app routes to `index.html`, and forwards `/api/push/*` to the push Worker.
