@@ -1,5 +1,5 @@
 import { useSignal } from '@preact/signals';
-import type { JSX } from 'preact';
+import { Fragment, type JSX } from 'preact';
 import { useEffect, useMemo, useRef } from 'preact/hooks';
 import { useRoute } from 'preact-iso';
 import { arNum, normalizeArabic, parseArNum } from '../../lib/arabic';
@@ -66,6 +66,7 @@ function BookLoader({ info }: { info: BookInfo }) {
         <Icon name="chevronRight" size={18} /> كل كتب الحديث
       </a>
       <PageHeader title={info.name} subtitle={`${compilerLine(info)} · ${hadithCount(info.count)}`} />
+      {info.credit && <BookCredit credit={info.credit} />}
     </>
   );
 
@@ -98,6 +99,66 @@ function BookLoader({ info }: { info: BookInfo }) {
   );
 }
 
+function BookCredit({ credit: c }: { credit: NonNullable<BookInfo['credit']> }) {
+  return (
+    <p class="hint hd-book-credit">
+      {c.edition}. النص من مشروع{' '}
+      <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
+        <bdi>{c.source}</bdi>
+      </a>{' '}
+      بترخيص{' '}
+      <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer">
+        <bdi>{c.license}</bdi>
+      </a>
+      .
+    </p>
+  );
+}
+
+/** A section's heading in the list; for books with groups (كتب) also the group's heading when it starts. */
+function SectionHead({ book, index }: { book: Book; index: number }) {
+  const { sections, groups } = book;
+  const s = sections[index];
+  const label = sectionLabel(book.info.slug, s, index);
+  const g = groups && s.group != null ? groups[s.group] : undefined;
+  const opensGroup = !!g && (index === 0 || sections[index - 1].group !== s.group);
+  if (!g) {
+    return (
+      <h2 id={`sec-head-${index}`} class="hadith-section-head">
+        <span>{label}</span>
+        <small>{rangeLabel(s)}</small>
+      </h2>
+    );
+  }
+  return (
+    <>
+      {opensGroup && (
+        <div class="hd-group-head">
+          <h2 class="hd-group-title">{g.title}</h2>
+          {g.intro && (
+            <details class="hd-intro-more">
+              <summary>
+                {g.introTitle ?? 'مقدمة'}
+                <Icon name="chevronDown" size={18} class="hd-intro-chev" />
+              </summary>
+              <p class="hd-intro">{g.intro}</p>
+            </details>
+          )}
+        </div>
+      )}
+      <div id={`sec-head-${index}`} class="hd-bab">
+        <h3 class="hadith-section-head hd-bab-head">
+          <span>{label}</span>
+          <small>
+            الباب {arNum(s.id)} · {rangeLabel(s)}
+          </small>
+        </h3>
+        {s.intro && <p class="hd-intro">{s.intro}</p>}
+      </div>
+    </>
+  );
+}
+
 function Reader({ book }: { book: Book }) {
   const { slug } = book.info;
   const { hadiths, sections } = book;
@@ -114,7 +175,7 @@ function Reader({ book }: { book: Book }) {
   const flash = useSignal<number | null>(null);
   const visible = useSignal(0); // index of the card at the top of the screen
   const sheet = useSignal<'sections' | 'jump' | null>(null);
-  const scrollTarget = useRef<number | null>(null);
+  const scrollTarget = useRef<string | null>(null); // id of the element to bring into view
   const handledN = useRef<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -148,13 +209,14 @@ function Reader({ book }: { book: Book }) {
   );
   const terms = useMemo(() => (q.value ? queryTerms(q.value) : []), [q.value]);
 
-  const jumpToIndex = (i: number) => {
+  /** Shows hadith i and the ones after it; `anchor` is the element to scroll to (the card by default). */
+  const jumpToIndex = (i: number, anchor = `h-${i}`) => {
     input.value = '';
     q.value = '';
     start.value = i;
     end.value = Math.min(hadiths.length, i + PAGE);
     flash.value = i;
-    scrollTarget.current = i;
+    scrollTarget.current = anchor;
     setTimeout(() => flash.value === i && (flash.value = null), 2200);
   };
 
@@ -183,9 +245,9 @@ function Reader({ book }: { book: Book }) {
 
   // Scroll a jump target into view once it is rendered
   useEffect(() => {
-    const i = scrollTarget.current;
-    if (i == null) return;
-    const el = document.getElementById(`h-${i}`);
+    const id = scrollTarget.current;
+    if (id == null) return;
+    const el = document.getElementById(id);
     if (el) {
       scrollTarget.current = null;
       // After the shell's own scroll-to-top on navigation.
@@ -261,20 +323,20 @@ function Reader({ book }: { book: Book }) {
       );
     }
   } else if (!searching) {
+    // Sections without hadith of their own (a few أبواب) are shown with the next one.
+    const before = start.value > 0 ? hadiths[start.value - 1].sec : -1;
     let prevSec = -1;
     for (let i = start.value; i < end.value; i++) {
       const h = hadiths[i];
       if (multiSection && h.sec !== prevSec) {
-        const s = sections[h.sec];
-        items.push(
-          <h2 key={`s${h.sec}`} class="hadith-section-head">
-            <span>{sectionLabel(slug, s, h.sec)}</span>
-            <small>{rangeLabel(s)}</small>
-          </h2>,
-        );
+        const from = prevSec === -1 ? Math.min(before + 1, h.sec) : prevSec + 1;
+        for (let s = from; s <= h.sec; s++) items.push(<SectionHead key={`s${s}`} book={book} index={s} />);
       }
       prevSec = h.sec;
       items.push(<HadithCard key={i} hadith={h} index={i} info={book.info} flash={flash.value === i} />);
+    }
+    if (multiSection && prevSec >= 0 && end.value >= hadiths.length) {
+      for (let s = prevSec + 1; s < sections.length; s++) items.push(<SectionHead key={`s${s}`} book={book} index={s} />);
     }
   }
 
@@ -304,12 +366,22 @@ function Reader({ book }: { book: Book }) {
           )}
         </label>
         {multiSection && (
-          <button class="btn btn-ghost hd-toolbar-btn" onClick={() => (sheet.value = 'sections')} aria-haspopup="dialog">
+          <button
+            class="btn btn-ghost hd-toolbar-btn"
+            onClick={() => (sheet.value = 'sections')}
+            aria-haspopup="dialog"
+            aria-label="الكتب والأبواب"
+          >
             <Icon name="list" size={18} />
             <span class="hd-toolbar-label">الكتب والأبواب</span>
           </button>
         )}
-        <button class="btn btn-ghost hd-toolbar-btn" onClick={() => (sheet.value = 'jump')} aria-haspopup="dialog">
+        <button
+          class="btn btn-ghost hd-toolbar-btn"
+          onClick={() => (sheet.value = 'jump')}
+          aria-haspopup="dialog"
+          aria-label="انتقال إلى رقم"
+        >
           <Icon name="target" size={18} />
           <span class="hd-toolbar-label">انتقال إلى رقم</span>
         </button>
@@ -383,7 +455,8 @@ function Reader({ book }: { book: Book }) {
           current={currentSection}
           onPick={(i) => {
             sheet.value = null;
-            jumpToIndex(sections[i].start);
+            // To the heading, so a باب's introduction (or a باب without hadith) shows too.
+            jumpToIndex(Math.min(sections[i].start, hadiths.length - 1), `sec-head-${i}`);
           }}
         />
       </Sheet>
@@ -407,11 +480,19 @@ function SectionsList({ book, current, onPick }: { book: Book; current: number; 
   const { sections } = book;
   const slug = book.info.slug;
   const labels = useMemo(() => sections.map((s, i) => sectionLabel(slug, s, i)), [book]);
+  const groups = book.groups;
+  const groupNames = useMemo(() => groups?.map((g) => normalizeArabic(g.title)), [book]);
   const f = normalizeArabic(filter.value);
   const fNum = parseArNum(filter.value.trim());
   const list = sections
     .map((s, i) => ({ s, i }))
-    .filter(({ i }) => !f || normalizeArabic(labels[i]).includes(f) || (Number.isFinite(fNum) && i + 1 === fNum));
+    .filter(
+      ({ s, i }) =>
+        !f ||
+        normalizeArabic(labels[i]).includes(f) ||
+        (s.group != null && !!groupNames?.[s.group].includes(f)) ||
+        (Number.isFinite(fNum) && i + 1 === fNum),
+    );
 
   useEffect(() => {
     document.getElementById(`sec-${current}`)?.scrollIntoView({ block: 'center' });
@@ -428,29 +509,34 @@ function SectionsList({ book, current, onPick }: { book: Book; current: number; 
               value={filter.value}
               onInput={(e) => (filter.value = e.currentTarget.value)}
               placeholder="تصفية بالاسم أو الرقم"
-              aria-label="تصفية الكتب"
+              aria-label={groups ? 'تصفية الكتب والأبواب' : 'تصفية الكتب'}
             />
           </label>
         </div>
       )}
       <ul class="hd-section-list">
-        {list.map(({ s, i }) => (
-          <li key={s.start}>
-            <button
-              id={`sec-${i}`}
-              class={`hd-section-item${i === current ? ' is-current' : ''}`}
-              onClick={() => onPick(i)}
-              aria-current={i === current ? 'true' : undefined}
-            >
-              <span class="hd-section-num">{arNum(i + 1)}</span>
-              <span class="hd-section-text">
-                <span class="hd-section-name">{labels[i]}</span>
-                <span class="hd-section-range">
-                  {rangeLabel(s)} · {hadithCount(s.end - s.start)}
+        {list.map(({ s, i }, k) => (
+          <Fragment key={i}>
+            {groups && s.group != null && (k === 0 || list[k - 1].s.group !== s.group) && (
+              <li class="hd-section-group">{groups[s.group].title}</li>
+            )}
+            <li>
+              <button
+                id={`sec-${i}`}
+                class={`hd-section-item${i === current ? ' is-current' : ''}`}
+                onClick={() => onPick(i)}
+                aria-current={i === current ? 'true' : undefined}
+              >
+                <span class="hd-section-num">{arNum(i + 1)}</span>
+                <span class="hd-section-text">
+                  <span class="hd-section-name">{labels[i]}</span>
+                  <span class="hd-section-range">
+                    {s.end > s.start ? `${rangeLabel(s)} · ${hadithCount(s.end - s.start)}` : rangeLabel(s)}
+                  </span>
                 </span>
-              </span>
-            </button>
-          </li>
+              </button>
+            </li>
+          </Fragment>
         ))}
         {!list.length && <li class="picker-empty">لا توجد نتائج</li>}
       </ul>

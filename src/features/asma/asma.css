@@ -1,0 +1,288 @@
+/* ── أسماء الله الحسنى ─────────────────────────────────────────────────── */
+.asma {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.asma .page-head {
+  margin-bottom: 12px;
+}
+
+/* The hadith and the search field, on the same deep panel as حصن المسلم. */
+.asma-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 20px 20px 18px;
+  border-radius: var(--r-xl);
+  background: var(--deep);
+  color: var(--on-deep);
+  box-shadow: var(--shadow-md);
+}
+
+.asma-hero .lattice {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 80%);
+  mask-image: linear-gradient(to left, #000, transparent 80%);
+}
+
+.asma-hero-kicker {
+  color: var(--saffron);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.asma-hadith {
+  max-width: 34ch;
+  margin-top: 4px;
+  font-family: var(--font-naskh);
+  font-size: calc(1.45rem * var(--font-scale));
+  line-height: 1.95;
+  text-wrap: balance;
+}
+
+@media (min-width: 720px) {
+  .asma-hero {
+    padding: 24px 26px 22px;
+  }
+
+  .asma-hadith {
+    max-width: none;
+    font-size: calc(1.75rem * var(--font-scale));
+  }
+}
+
+.asma-hadith-ref {
+  color: var(--on-deep-2);
+  font-size: 0.82rem;
+}
+
+.asma-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0 16px;
+  min-height: 48px;
+  border-radius: var(--r-full);
+  background: #fffcf5;
+  color: #655f70;
+}
+
+.asma-search:focus-within {
+  box-shadow: 0 0 0 3px rgba(217, 160, 50, 0.5);
+}
+
+.asma-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #1d1b2c;
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.asma-count {
+  margin: 14px 4px 0;
+  color: var(--text-3);
+  font-size: 0.88rem;
+}
+
+/* The names: a grid of small cards, number in a mihrab arch above the name. */
+.asma-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .asma-grid {
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 10px;
+  }
+}
+
+.asma-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 92px;
+  padding: 8px 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  transition:
+    border-color var(--fast),
+    background-color var(--fast),
+    transform var(--fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .asma-card:hover {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+  }
+}
+
+.asma-card:active {
+  transform: scale(0.97);
+}
+
+.asma-card:focus-visible {
+  box-shadow: var(--ring);
+}
+
+.asma-num {
+  display: grid;
+  place-items: end center;
+  width: 28px;
+  height: 32px;
+  padding-bottom: 5px;
+  border-radius: 14px 14px 6px 6px / 17px 17px 6px 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.asma-name {
+  margin-block: auto;
+  font-family: var(--font-naskh);
+  font-size: calc(1.3rem * var(--font-scale));
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--primary-ink);
+}
+
+@media (min-width: 720px) {
+  .asma-name {
+    font-size: calc(1.45rem * var(--font-scale));
+  }
+}
+
+.asma-note {
+  margin-top: 18px;
+  padding: 12px 8px 16px;
+  border-top: 1px dashed var(--border-strong);
+  color: var(--text-3);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.asma-note p + p {
+  margin-top: 4px;
+}
+
+.asma-note a {
+  color: var(--primary);
+}
+
+.asma-note bdi {
+  white-space: nowrap;
+}
+
+/* ── The sheet: the name, his words, previous / next ── */
+.asma-detail {
+  text-align: center;
+}
+
+.asma-detail-name {
+  margin: 4px 0 12px;
+  font-family: var(--font-naskh);
+  font-size: calc(2.3rem * var(--font-scale));
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--primary-ink);
+}
+
+.asma-detail-text {
+  margin: 0;
+  padding: 14px 16px;
+  border-inline-start: 3px solid var(--accent-bright);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  text-align: start;
+}
+
+.asma-detail-text p {
+  font-family: var(--font-naskh);
+  font-size: calc(1.2rem * var(--font-scale));
+  line-height: 2;
+}
+
+.asma-detail-text footer {
+  margin-top: 6px;
+  color: var(--text-3);
+  font-size: 0.8rem;
+}
+
+.asma-detail-with {
+  margin-top: 10px;
+  color: var(--text-3);
+  font-size: 0.82rem;
+}
+
+.asma-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.asma-pager-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+}
+
+.asma-pager-btn.is-next {
+  align-items: flex-end;
+  text-align: end;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .asma-pager-btn:hover {
+    border-color: var(--primary);
+  }
+}
+
+.asma-pager-btn small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.asma-pager-btn span {
+  font-family: var(--font-naskh);
+  font-size: calc(1.1rem * var(--font-scale));
+  font-weight: 700;
+  line-height: 1.6;
+}

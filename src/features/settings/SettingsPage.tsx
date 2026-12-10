@@ -420,11 +420,46 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط)',
+    who: (
+      <span class="set-credit-links">
+        <a href="https://zenodo.org/records/17767721" target="_blank" rel="noopener noreferrer">
+          OpenITI
+        </a>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">
+          <bdi>CC BY-NC-SA 4.0</bdi>
+        </a>
+      </span>
+    ),
+  },
+  {
     what: 'حصن المسلم',
     who: (
       <a href="https://www.hisnmuslim.com" target="_blank" rel="noopener noreferrer">
         hisnmuslim.com
       </a>
+    ),
+  },
+  {
+    what: 'تخريج أذكار حصن المسلم',
+    who: (
+      <a href="https://github.com/muslimpack/HisnElmoslem_App" target="_blank" rel="noopener noreferrer">
+        muslimpack/HisnElmoslem_App (GPL-3.0)
+      </a>
+    ),
+  },
+  {
+    what: 'شرح أسماء الله الحسنى',
+    who: (
+      <span class="set-credit-links">
+        <span>«شأن الدعاء» لأبي سليمان الخطابي</span>
+        <a href="https://github.com/OpenITI/0400AH/blob/master/data/0388AbuSulaymanKhattabi/0388AbuSulaymanKhattabi.ShanDuca/0388AbuSulaymanKhattabi.ShanDuca.Shamela0095700-ara1" target="_blank" rel="noopener noreferrer">
+          OpenITI
+        </a>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">
+          <bdi>CC BY-NC-SA 4.0</bdi>
+        </a>
+      </span>
     ),
   },
   {

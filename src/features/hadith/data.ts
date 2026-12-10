@@ -1,7 +1,8 @@
 import { HttpError } from '../../lib/net';
 import { normalizeArabic, stripDiacritics } from '../../lib/arabic';
-import { HADITH_CACHE, editionUrl, type RawEdition, type RawGrade } from './api';
+import { HADITH_CACHE, bookUrl, type RawEdition, type RawGrade } from './api';
 import { bookBySlug, type BookInfo } from './catalog';
+import { prepareRiyad, type RiyadData } from './riyad';
 
 export interface Hadith {
   /** Number in the edition's own numbering (may be fractional, e.g. 402.2). */
@@ -23,12 +24,26 @@ export interface Section {
   end: number;
   first: number;
   last: number;
+  /** Title from the book itself (رياض الصالحين: the باب). */
+  title?: string;
+  /** Text shown under the title before the first hadith. */
+  intro?: string;
+  /** Index into Book.groups. */
+  group?: number;
+}
+
+/** A group of sections (رياض الصالحين: the كتاب that holds the أبواب). */
+export interface SectionGroup {
+  title: string;
+  intro?: string;
+  introTitle?: string;
 }
 
 export interface Book {
   info: BookInfo;
   hadiths: Hadith[];
   sections: Section[];
+  groups?: SectionGroup[];
 }
 
 // ── Loading ───────────────────────────────────────────────────────────────
@@ -55,11 +70,12 @@ export function loadBook(slug: string, onProgress?: (p: number) => void): Promis
   const listeners = new Set<(p: number) => void>();
   if (onProgress) listeners.add(onProgress);
   const run = (async () => {
-    const raw = await fetchText(editionUrl(slug), info.rawBytes, (p) => listeners.forEach((l) => l(p)));
+    const raw = await fetchText(bookUrl(info), info.rawBytes, (p) => listeners.forEach((l) => l(p)));
     // Give the progress bar a frame to show 100% before the (synchronous) parse.
     await nextFrame();
-    const data = JSON.parse(raw) as RawEdition;
-    const book = prepareBook(info, data);
+    const book = info.local
+      ? prepareRiyad(info, JSON.parse(raw) as RiyadData)
+      : prepareBook(info, JSON.parse(raw) as RawEdition);
     loaded.set(slug, book);
     while (loaded.size > 2) loaded.delete(loaded.keys().next().value as string);
     return book;
@@ -115,8 +131,11 @@ function nextFrame(): Promise<void> {
 export async function isBookCached(slug: string): Promise<boolean> {
   try {
     if (typeof caches === 'undefined') return false;
+    const info = bookBySlug(slug);
+    // Books shipped in /data/ are kept by the service worker's data route.
+    if (info?.local) return !!(await caches.match(info.local));
     const cache = await caches.open(HADITH_CACHE);
-    return !!(await cache.match(editionUrl(slug)));
+    return !!(await cache.match(bookUrl({ slug })));
   } catch {
     return false;
   }

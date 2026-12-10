@@ -41,7 +41,8 @@ async function shareBodyAsync(item: Zekr): Promise<string> {
 
 function shareBody(item: Zekr): string {
   const text = displayText(item.text);
-  return item.ref ? `${text}\n[${arNum(item.ref)}]` : text;
+  if (item.ref) return `${text}\n[${arNum(item.ref)}]`;
+  return item.src ? `${text}\n\n(${arNum(item.src)})` : text;
 }
 
 /**
@@ -89,6 +90,12 @@ export const ZekrCard = memo(function ZekrCard({ item, index, count, title, onTa
           <Icon name="star" size={14} />
           <span>{item.virtue}</span>
         </p>
+      )}
+      {!compact && item.src && (
+        <details class="zekr-src" data-nocount>
+          <summary>التخريج</summary>
+          <p>{arNum(item.src)}</p>
+        </details>
       )}
       {!compact && item.ref && (
         <p class="zekr-ref">

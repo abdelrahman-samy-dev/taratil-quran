@@ -7,6 +7,8 @@ export interface Zekr {
   virtue?: string;
   /** Source, e.g. "البقرة 201". */
   ref?: string;
+  /** The book's takhrij (where it is narrated), shown folded under the text. */
+  src?: string;
   /**
    * Whole Quran passage: "2:255", "2:285-286" or a surah number ("112"). When set, the
    * card shows the exact mushaf text (QPC Hafs) instead of `text` (kept as offline fallback).
