@@ -446,6 +446,11 @@
   max-width: 78ch;
 }
 
+/* Texts that keep the book's paragraphs (رياض الصالحين: hadith, then al-Nawawi's notes). */
+.hadith-text.hd-paras {
+  white-space: pre-line;
+}
+
 .hadith-text mark {
   background: var(--verse-hl-strong);
   color: inherit;
@@ -634,4 +639,129 @@
 .hadith-page .search-field input:focus-visible,
 .hd-sections .search-field input:focus-visible {
   box-shadow: none;
+}
+
+/* ── رياض الصالحين: كتب, أبواب and al-Nawawi's introductions ─────────────── */
+.hd-book-credit {
+  margin: -4px 0 10px;
+}
+
+.hd-book-credit a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Section pick in the sheet scrolls to the heading. */
+.hadith-section-head,
+.hd-bab {
+  scroll-margin-top: calc(var(--topbar-h) + var(--safe-t) + 76px);
+}
+
+@media (min-width: 1024px) {
+  .hadith-section-head,
+  .hd-bab {
+    scroll-margin-top: 84px;
+  }
+}
+
+.hd-group-head {
+  margin: 26px 0 0;
+  padding: 14px 12px 4px;
+  border-top: 2px solid var(--primary-soft);
+  text-align: center;
+}
+
+.hadith-list > .hd-group-head:first-child {
+  margin-top: 4px;
+  border-top: 0;
+}
+
+.hd-group-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--primary-ink);
+}
+
+[data-theme='dark'] .hd-group-title,
+[data-theme='amoled'] .hd-group-title {
+  color: var(--primary);
+}
+
+.hd-intro-more {
+  margin-top: 6px;
+  text-align: start;
+}
+
+.hd-intro-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.hd-intro-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.hd-intro-chev {
+  transition: transform var(--fast);
+}
+
+.hd-intro-more[open] .hd-intro-chev {
+  transform: rotate(180deg);
+}
+
+.hd-intro {
+  max-width: 78ch;
+  font-family: var(--font-naskh);
+  font-size: calc(var(--hadith-size, 1.22rem) * 0.94);
+  line-height: 2;
+  color: var(--text-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.hd-bab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hd-bab-head {
+  font-family: var(--font-naskh);
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+
+.hd-bab .hd-intro {
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--primary-soft);
+}
+
+.hd-section-group {
+  margin-top: 10px;
+  padding: 10px 10px 6px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--primary-ink);
+}
+
+.hd-section-group:first-child {
+  margin-top: 0;
+}
+
+[data-theme='dark'] .hd-section-group,
+[data-theme='amoled'] .hd-section-group {
+  color: var(--primary);
 }
