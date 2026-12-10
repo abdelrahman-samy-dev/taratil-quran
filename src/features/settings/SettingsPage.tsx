@@ -5,7 +5,8 @@ import { BANNERS } from '../../data/banners';
 import { RECITER_PHOTOS } from '../../data/photos';
 import { arNum } from '../../lib/arabic';
 import { hijriDate, timeOfDay } from '../../lib/format';
-import { DEFAULT_PREFS, prefs, setPref, type MushafTone, type Shape, type Theme } from '../../state/prefs';
+import { RIWAYAT } from '../../quran/data';
+import { DEFAULT_PREFS, prefs, setPref, type MushafTone, type Riwaya, type Shape, type Theme } from '../../state/prefs';
 import { Icon, type IconName } from '../../ui/Icon';
 import { PageHeader, Switch } from '../../ui/kit';
 import { Mark } from '../../ui/Logo';
@@ -274,13 +275,29 @@ function ReadingSection() {
         checked={p.mushafSpread}
         onChange={(v) => setPref('mushafSpread', v)}
       />
-      <Switch
-        label="ألوان التجويد"
-        hint="تلوين أحكام التجويد في صفحات المصحف"
-        checked={p.mushafTajweed}
-        onChange={(v) => setPref('mushafTajweed', v)}
-      />
-      {p.mushafTajweed && <TajweedLegend />}
+      <div class="set-block">
+        <ChoiceGroup<Riwaya>
+          name="set-riwaya"
+          legend="رواية المصحف"
+          value={p.mushafRiwaya}
+          onChange={(v) => setPref('mushafRiwaya', v)}
+          options={RIWAYAT.map((r) => ({ value: r.id, label: r.name }))}
+        />
+        {p.mushafRiwaya !== 'hafs' && (
+          <p class="setting-hint">بطبعة مجمع الملك فهد وعدّ الآي المدني الأخير. ألوان التجويد ومتابعة التلاوة متاحة في رواية حفص.</p>
+        )}
+      </div>
+      {p.mushafRiwaya === 'hafs' && (
+        <>
+          <Switch
+            label="ألوان التجويد"
+            hint="تلوين أحكام التجويد في صفحات المصحف"
+            checked={p.mushafTajweed}
+            onChange={(v) => setPref('mushafTajweed', v)}
+          />
+          {p.mushafTajweed && <TajweedLegend />}
+        </>
+      )}
 
       <div class="set-block">
         <ChoiceGroup<MushafTone>
@@ -391,6 +408,19 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
         </a>
         <a href="https://qurancomplex.gov.sa" target="_blank" rel="noopener noreferrer">
           مجمع الملك فهد لطباعة المصحف الشريف
+        </a>
+      </span>
+    ),
+  },
+  {
+    what: 'مصحف ورش وقالون (النص والخطوط)',
+    who: (
+      <span class="set-credit-links">
+        <a href="https://qurancomplex.gov.sa" target="_blank" rel="noopener noreferrer">
+          مجمع الملك فهد لطباعة المصحف الشريف
+        </a>
+        <a href="https://github.com/quran-ws/quran-text" target="_blank" rel="noopener noreferrer">
+          quran-ws/quran-text
         </a>
       </span>
     ),

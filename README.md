@@ -29,6 +29,7 @@
 
 - **خط مصحف المدينة الأصلي** (طبعة مجمع الملك فهد) بدل الصور: حاد في أي حجم، وخفيف، ويتلوّن مع الوضع الليلي.
 - **المصحف الملوّن بالتجويد** بألوان أحكام التلاوة، مع دليل يشرح كل لون.
+- **روايتا ورش وقالون عن نافع** بنص مصحف مجمع الملك فهد وخطّه وعدّ الآي المدني الأخير، على صفحات مصحف حفص نفسها، وتُعرض مع كل آية مقابلتها في رواية حفص وتفسيرها.
 - صفحتان متجاورتان على الشاشات العريضة كالمصحف المطبوع، والسحب لتقليب الصفحات على الجوال بحركة تتبع إصبعك.
 - اضغط على أي آية لتستمع منها، أو تكررها للحفظ، أو تقرأ تفسيرها، أو تنسخها وتشاركها، أو تحفظ عليها علامة.
 - **متابعة التلاوة:** الآية التي يقرؤها القارئ تُظلَّل والصفحات تتقلب معه.
@@ -82,6 +83,7 @@
 ## مصادر البيانات
 
 - نص القرآن وخطوط صفحات المصحف وخطوط التجويد: [Quran.com / Quran Foundation](https://quran.foundation) و[مجمع الملك فهد لطباعة المصحف الشريف](https://qurancomplex.gov.sa).
+- مصحفا ورش وقالون (النص والخط والصفحات): مجمع الملك فهد، عبر [quran-ws/quran-text](https://github.com/quran-ws/quran-text) (عمل المستودع بترخيص [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ar)، والنص والخط بشروط المجمع).
 - التلاوات ومواضع الآيات والإذاعات: [mp3quran.net](https://mp3quran.net).
 - التفاسير والترجمات: [alquran.cloud](https://alquran.cloud) و[spa5k/tafsir_api](https://github.com/spa5k/tafsir_api) (نصوص Quran.com).
 - الأحاديث: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api).
@@ -123,6 +125,7 @@ src/
   ui/                  shared components (sheets, icons, controls, ornaments)
   sw.ts                service worker
 public/data/           static data: Quran text and search index, mushaf page layouts and line weights,
+                       Warsh and Qalun pages (scripts/build-riwayat.mjs),
                        Hisn al-Muslim, Riyad as-Salihin, Asma al-Husna
 push/                  push server (Cloudflare Worker), see push/README.md
 scripts/               data and icon generators (each documents its source)

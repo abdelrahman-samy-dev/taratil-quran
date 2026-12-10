@@ -5,6 +5,8 @@ import { persisted, read } from '../lib/storage';
 export type Theme = 'prayer' | 'system' | 'light' | 'dark' | 'amoled';
 export type Shape = 'rounded' | 'sharp' | 'minimal';
 export type MushafTone = 'paper' | 'white' | 'sepia';
+/** The narration the mushaf is read in: Hafs 'an 'Asim, or Warsh / Qalun 'an Nafi'. */
+export type Riwaya = 'hafs' | 'warsh' | 'qalun';
 
 export interface Prefs {
   theme: Theme;
@@ -28,6 +30,7 @@ export interface Prefs {
   mushafSpread: boolean;
   /** Colour the tajweed rules in the mushaf (QCF v4 colour fonts). */
   mushafTajweed: boolean;
+  mushafRiwaya: Riwaya;
   hijriAdjust: number;
   hour12: boolean;
 }
@@ -46,6 +49,7 @@ export const DEFAULT_PREFS: Prefs = {
   mushafDim: 0,
   mushafSpread: true,
   mushafTajweed: false,
+  mushafRiwaya: 'hafs',
   hijriAdjust: 0,
   hour12: true,
 };

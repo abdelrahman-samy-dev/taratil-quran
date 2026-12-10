@@ -204,6 +204,36 @@ test.describe('المصحف الملوّن بالتجويد', () => {
   });
 });
 
+test.describe('رواية ورش وقالون', () => {
+  test('switches the page to Warsh and opens an ayah with its Hafs counterpart', async ({ page }) => {
+    await page.goto('/mushaf/50');
+    await expect(page.locator('.mp-page[data-page="50"]')).toHaveClass(/ready/, { timeout: 20_000 });
+    await page.getByRole('button', { name: 'إعدادات القراءة' }).click();
+    await page.getByRole('tab', { name: 'ورش' }).click();
+    await expect(page.getByRole('checkbox', { name: /ألوان التجويد/ })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+
+    const warsh = page.locator('.mp-page[data-page="50"][data-riwaya="warsh"]');
+    await expect(warsh).toHaveClass(/ready/, { timeout: 20_000 });
+    await expect(warsh.locator('.mp-lines')).toHaveCSS('font-family', /kfgqpc-warsh/);
+    await expect(page.getByRole('button', { name: 'استمع لهذه الصفحة' })).toHaveCount(0);
+
+    await warsh.locator('.w[data-v="0"]').first().click();
+    await expect(page.getByText('برواية ورش عن نافع')).toBeVisible();
+    await expect(page.getByText(/تقابلها في رواية حفص الآيتان/)).toBeVisible();
+    await expect(page.getByText('استمع من هنا')).toHaveCount(0);
+  });
+
+  test('a link to Ayat al-Kursi lights both of its ayat in Qalun', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('taratil:prefs', JSON.stringify({ mushafRiwaya: 'qalun' })));
+    await page.goto('/mushaf/42?k=2:255');
+    const qalun = page.locator('.mp-page[data-page="42"][data-riwaya="qalun"]');
+    await expect(qalun).toHaveClass(/ready/, { timeout: 20_000 });
+    const lit = await qalun.locator('.w.sel').evaluateAll((els) => [...new Set(els.map((e) => (e as HTMLElement).dataset.v))]);
+    expect(lit).toHaveLength(2);
+  });
+});
+
 test.describe('تقليب الصفحات', () => {
   test('a swipe to the right turns to the next page (RTL)', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'touch only');

@@ -7,11 +7,11 @@ import meta from '../../data/quran-meta.json';
 import { arNum } from '../../lib/arabic';
 import { holdWakeLock } from '../../lib/device';
 import { persisted } from '../../lib/storage';
-import { chapterAtPage, mushafPage, parseKey, surahText, TOTAL_PAGES } from '../../quran/data';
+import { chapterAtPage, mushafPage, parseKey, RIWAYAT, riwayaName, riwayaShort, surahText, TOTAL_PAGES } from '../../quran/data';
 import { prefs, setPref } from '../../state/prefs';
 import { bookmarks, dayLog, lastRead, markPageRead, werdTarget, todayLog } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
-import { Switch } from '../../ui/kit';
+import { Segmented, Switch } from '../../ui/kit';
 import { Sheet, sheetOpen } from '../../ui/Sheet';
 import { toast } from '../../ui/toast';
 import { AyahSheet } from './AyahSheet';
@@ -46,7 +46,12 @@ export default function MushafPage() {
   const { route } = useLocation();
   const initial = params.page ? clampPage(Number(params.page)) : lastRead.value.page || 1;
   const page = useSignal(initial);
-  const selected = useSignal<string | null>(query.k ?? null);
+  // The ayah to highlight: one opened by a link (always a Hafs key), or one tapped on the
+  // page (a key in the narration on screen). Kept apart because the counts differ.
+  const linked = useSignal<string | null>(query.k ?? null);
+  const tapped = useSignal<string | null>(null);
+  const riwaya = prefs.value.mushafRiwaya;
+  const hafs = riwaya === 'hafs';
   const sheetKey = useSignal<string | null>(null);
   const sheetPage = useSignal(initial);
   const indexOpen = useSignal(false);
@@ -68,8 +73,14 @@ export default function MushafPage() {
   // Deep link: /mushaf/12 or ?k=2:255
   useEffect(() => {
     if (params.page) page.value = clampPage(Number(params.page));
-    if (query.k) selected.value = query.k;
+    if (query.k) {
+      linked.value = query.k;
+      tapped.value = null;
+    }
   }, [params.page, query.k]);
+  useEffect(() => {
+    tapped.value = null;
+  }, [riwaya]);
 
   // Keep the URL in sync through the router (replace), so its state and the address bar
   // never disagree. While a sheet owns the top history entry, wait until it closes.
@@ -149,7 +160,8 @@ export default function MushafPage() {
   useSignalEffect(() => {
     const t = track.value;
     const a = currentAyah.value;
-    if (t?.kind !== 'surah' || !a) {
+    // Recitation timings use the Hafs count, so following is for the Hafs mushaf only.
+    if (t?.kind !== 'surah' || !a || prefs.value.mushafRiwaya !== 'hafs') {
       playingKey.value = null;
       return;
     }
@@ -169,7 +181,8 @@ export default function MushafPage() {
     if (target === page.value && !key) return;
     dir.value = target > page.value ? 'next' : 'prev';
     page.value = target;
-    selected.value = key ?? null;
+    linked.value = key ?? null;
+    tapped.value = null;
   };
   const step = () => (spread.value ? 2 : 1);
 
@@ -307,7 +320,8 @@ export default function MushafPage() {
   };
 
   const onAyah = (key: string, p: number) => {
-    selected.value = key;
+    tapped.value = key;
+    linked.value = null;
     sheetPage.value = p;
     sheetKey.value = key;
     if (p !== page.value && !shown.value.includes(p)) page.value = p;
@@ -317,7 +331,9 @@ export default function MushafPage() {
   const c = chapterAtPage(first);
   const juz = meta.juz.filter((j) => j.page <= first).pop()?.juz ?? 1;
   const quarter = meta.quarters.filter((q) => q.page <= first).pop();
-  const hizbLabel = quarter
+  const hizbLabel = !hafs
+    ? `رواية ${riwayaShort(riwaya)}`
+    : quarter
     ? `الحزب ${arNum(quarter.hizb)}${quarter.rub % 4 === 2 ? ' · ربع' : quarter.rub % 4 === 3 ? ' · نصف' : quarter.rub % 4 === 0 ? ' · ثلاثة أرباع' : ''}`
     : '';
   const pageMarked = bookmarks.value.some((b) => !b.key && shown.value.includes(b.page));
@@ -363,14 +379,17 @@ export default function MushafPage() {
           <Icon name="chevronDown" size={18} />
         </button>
         <div class="mushaf-tools">
-          <button
-            class={`icon-btn${audioHere && isPlaying.value ? ' on' : ''}`}
-            onClick={listenFromPage}
-            aria-label={audioHere && isPlaying.value ? 'إيقاف التلاوة' : 'استمع لهذه الصفحة'}
-            title="استمع"
-          >
-            <Icon name={audioHere && isPlaying.value ? 'pause' : 'headphones'} size={20} />
-          </button>
+          {/* The recitations' verse timings use the Hafs count. */}
+          {hafs && (
+            <button
+              class={`icon-btn${audioHere && isPlaying.value ? ' on' : ''}`}
+              onClick={listenFromPage}
+              aria-label={audioHere && isPlaying.value ? 'إيقاف التلاوة' : 'استمع لهذه الصفحة'}
+              title="استمع"
+            >
+              <Icon name={audioHere && isPlaying.value ? 'pause' : 'headphones'} size={20} />
+            </button>
+          )}
           <button
             class={`icon-btn${pageMarked ? ' on' : ''}`}
             onClick={togglePageMark}
@@ -408,7 +427,8 @@ export default function MushafPage() {
               key={p}
               page={p}
               side={shown.value.length === 2 ? (i === 0 ? 'right' : 'left') : 'single'}
-              selected={selected.value}
+              selected={hafs ? (tapped.value ?? linked.value) : tapped.value}
+              hafsSelected={hafs ? null : linked.value}
               playing={playingKey.value}
               onAyah={onAyah}
             />
@@ -450,10 +470,23 @@ export default function MushafPage() {
         </span>
       </footer>
 
-      <AyahSheet ayahKey={sheetKey.value} page={sheetPage.value} onClose={() => (sheetKey.value = null)} />
+      <AyahSheet ayahKey={sheetKey.value} page={sheetPage.value} riwaya={riwaya} onClose={() => (sheetKey.value = null)} />
       <IndexSheet open={indexOpen.value} onClose={() => (indexOpen.value = false)} onGo={go} page={first} />
 
       <Sheet open={settingsOpen.value} onClose={() => (settingsOpen.value = false)} title="إعدادات القراءة">
+        <div class="setting-block">
+          <span class="setting-label">الرواية</span>
+          <Segmented
+            label="رواية المصحف"
+            value={riwaya}
+            options={RIWAYAT.map((r) => ({ value: r.id, label: r.short }))}
+            onChange={(v) => setPref('mushafRiwaya', v)}
+          />
+          <p class="setting-hint">
+            {riwayaName(riwaya)}
+            {hafs ? '' : '، بطبعة مجمع الملك فهد وعدّ الآي المدني الأخير'}
+          </p>
+        </div>
         <div class="setting-block">
           <span class="setting-label">لون الصفحة</span>
           <div class="tone-picker" role="radiogroup" aria-label="لون الصفحة">
@@ -490,19 +523,23 @@ export default function MushafPage() {
             aria-label="درجة التعتيم"
           />
         </div>
-        <Switch
-          label="ألوان التجويد"
-          hint="تلوين أحكام التجويد في صفحات المصحف"
-          checked={prefs.value.mushafTajweed}
-          onChange={(v) => setPref('mushafTajweed', v)}
-        />
-        {prefs.value.mushafTajweed && <TajweedLegend />}
-        <Switch
-          label="متابعة التلاوة"
-          hint="تظليل الآية المتلوّة وتقليب الصفحات معها"
-          checked={followAudio.value}
-          onChange={(v) => (followAudio.value = v)}
-        />
+        {hafs && (
+          <>
+            <Switch
+              label="ألوان التجويد"
+              hint="تلوين أحكام التجويد في صفحات المصحف"
+              checked={prefs.value.mushafTajweed}
+              onChange={(v) => setPref('mushafTajweed', v)}
+            />
+            {prefs.value.mushafTajweed && <TajweedLegend />}
+            <Switch
+              label="متابعة التلاوة"
+              hint="تظليل الآية المتلوّة وتقليب الصفحات معها"
+              checked={followAudio.value}
+              onChange={(v) => (followAudio.value = v)}
+            />
+          </>
+        )}
         <Switch
           label="صفحتان متجاورتان"
           hint="على الشاشات العريضة، كالمصحف المطبوع"

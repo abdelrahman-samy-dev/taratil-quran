@@ -177,6 +177,16 @@
   gap: 0.18em;
 }
 
+/* Warsh and Qalun: Unicode text in the Complex's font, so words need their own spacing. */
+.mp-lines.riwaya .ln-a {
+  gap: 0.3em;
+}
+
+.mp-lines.riwaya .ln-b {
+  font-family: inherit;
+  font-size: 1em;
+}
+
 .mp-page.opening .mp-lines {
   padding-block: 8%;
 }

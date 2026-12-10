@@ -64,6 +64,26 @@ function updatePalettes(family: string): void {
     .join('\n');
 }
 
+/** The Complex's Unicode font for the Warsh or Qalun text, shipped with the app. */
+export const riwayaFontFamily = (r: string) => `kfgqpc-${r}`;
+
+export const isRiwayaFontReady = (r: string) => ready.has(riwayaFontFamily(r));
+
+export function loadRiwayaFont(r: string): Promise<string> {
+  const family = riwayaFontFamily(r);
+  const existing = loading.get(family);
+  if (existing) return existing;
+  const face = new FontFace(family, `url(/fonts/riwayat/${r}.ttf)`, { display: 'block' });
+  const run = face.load().then(() => {
+    document.fonts.add(face);
+    ready.add(family);
+    return family;
+  });
+  loading.set(family, run);
+  run.catch(() => loading.delete(family));
+  return run;
+}
+
 export function loadPageFont(p: number, kind: FontKind = 'v2', look: TajweedLook = 'light'): Promise<string> {
   const v = variant(kind, look);
   const family = familyOf(v, p);

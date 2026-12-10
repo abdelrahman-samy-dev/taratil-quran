@@ -111,6 +111,20 @@ registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), { deny
 
 const ok = new CacheableResponsePlugin({ statuses: [0, 200] });
 
+// Warsh and Qalun pages (604 each) and their font: their own cache, so reading them
+// doesn't push the Hafs pages out of the data cache.
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/data/riwayat/'),
+  new StaleWhileRevalidate({
+    cacheName: 'taratil-riwayat-v1',
+    plugins: [new CacheableResponsePlugin({ statuses: [200] }), new ExpirationPlugin({ maxEntries: 1300, purgeOnQuotaError: true })],
+  }),
+);
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/fonts/riwayat/'),
+  new CacheFirst({ cacheName: 'taratil-riwayat-fonts-v1', plugins: [new CacheableResponsePlugin({ statuses: [200] })] }),
+);
+
 // Static Quran data shipped with the app: instant from cache, refreshed in the
 // background so corrections reach installed apps.
 registerRoute(

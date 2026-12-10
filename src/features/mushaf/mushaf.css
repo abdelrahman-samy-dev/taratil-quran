@@ -264,6 +264,22 @@
   gap: 8px;
 }
 
+.ayah-actions.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ayah-sheet-riwaya {
+  margin: 0 0 -8px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+.ayah-sheet-map {
+  font-size: 0.86rem;
+  color: var(--text-3);
+}
+
 .ayah-action {
   display: flex;
   flex-direction: column;
