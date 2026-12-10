@@ -17,11 +17,12 @@ export interface HisnGroup {
 
 export interface HisnChapter {
   title: string;
-  items: { t: string; n: number }[];
+  /** t = text, n = repetitions, s = the book's takhrij when known. */
+  items: { t: string; n: number; s?: string }[];
 }
 
 export interface HisnData {
-  source: { book: string; author: string; url: string };
+  source: { book: string; author: string; url: string; takhrij?: { name: string; url: string; license: string } };
   groups: HisnGroup[];
   chapters: Record<string, HisnChapter>;
 }
@@ -51,7 +52,7 @@ export function hisnGroupOf(d: HisnData, id: number): HisnGroup | undefined {
 export function hisnCategory(d: HisnData, id: number): AzkarCategory | undefined {
   const c = d.chapters[String(id)];
   if (!c) return undefined;
-  return { id: hisnCategoryId(id), title: c.title, short: c.title, items: c.items.map((i) => ({ text: i.t, count: i.n })) };
+  return { id: hisnCategoryId(id), title: c.title, short: c.title, items: c.items.map((i) => ({ text: i.t, count: i.n, src: i.s })) };
 }
 
 export interface HisnHit {
