@@ -61,6 +61,16 @@ test.describe('حصن المسلم', () => {
     await expect(page.locator('#main h1.azkar-title')).not.toHaveText(title ?? '');
   });
 
+  test('each dhikr shows the book\'s takhrij, folded, without counting the tap', async ({ page }) => {
+    await page.goto('/azkar/hisn/1');
+    const card = page.locator('.zekr').first();
+    const src = card.locator('.zekr-src');
+    await expect(src.locator('summary')).toHaveText('التخريج');
+    await src.locator('summary').click();
+    await expect(src).toContainText('البخاري مع الفتح');
+    await expect(card.locator('.zekr-num')).toHaveText('١');
+  });
+
   test('the quick index opens a daily chapter in one tap', async ({ page }) => {
     await page.goto('/azkar/hisn');
     await page.getByRole('link', { name: 'السفر', exact: true }).click();
