@@ -9,8 +9,7 @@
     {
       "binding": "DB",
       "database_name": "taratil-push",
-      // Filled in after `wrangler d1 create taratil-push`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "54564386-25cf-42eb-8471-d6a1a6868e12",
       "migrations_dir": "migrations"
     }
   ],

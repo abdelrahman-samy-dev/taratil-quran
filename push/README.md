@@ -30,7 +30,7 @@ Then run `npm run build` and `npm run preview` in the app. Settings › الإش
 npx wrangler login
 npx wrangler d1 create taratil-push       # put the database_id into wrangler.jsonc
 npm run db:remote
-npx wrangler secret put VAPID_PRIVATE     # paste the private key (d)
+npx wrangler secret put VAPID_PRIVATE     # the private key (d): exactly 43 chars, no newline or BOM
 npm run deploy                            # prints https://taratil-push.<account>.workers.dev
 ```
 
