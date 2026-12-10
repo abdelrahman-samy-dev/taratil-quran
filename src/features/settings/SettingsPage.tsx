@@ -428,6 +428,14 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'تخريج أذكار حصن المسلم',
+    who: (
+      <a href="https://github.com/muslimpack/HisnElmoslem_App" target="_blank" rel="noopener noreferrer">
+        muslimpack/HisnElmoslem_App (GPL-3.0)
+      </a>
+    ),
+  },
+  {
     what: 'مواقيت الصلاة',
     who: (
       <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener noreferrer">
