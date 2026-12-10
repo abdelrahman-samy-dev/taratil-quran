@@ -882,3 +882,59 @@
     gap: 8px;
   }
 }
+
+/* ── Memorisation plan ───────────────────────────────────────────────────── */
+.hifz-tasks {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .hifz-tasks {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: stretch;
+  }
+}
+
+.hifz-range {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.hifz-task .werd-portion-foot {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.hifz-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-inline-start: -10px;
+}
+
+.hifz-links .btn {
+  min-height: 40px;
+  padding-inline: 10px;
+}
+
+.hifz-custom {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.hifz-select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.hifz-select select {
+  width: 100%;
+}

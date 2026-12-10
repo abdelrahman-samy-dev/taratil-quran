@@ -5,9 +5,20 @@ import { ayahWords, clampScale, nextHidden, paragraphs, preview, quotePieces } f
 describe('editions', () => {
   it('falls back to the Muyassar for unknown ids', () => {
     expect(resolveEdition('ar.qurtubi').id).toBe('ar.qurtubi');
-    expect(resolveEdition('en.sahih').id).toBe('ar.muyassar');
+    expect(resolveEdition('xx.unknown').id).toBe('ar.muyassar');
     expect(resolveEdition(undefined).id).toBe('ar.muyassar');
     expect(new Set(EDITIONS.map((e) => e.id)).size).toBe(EDITIONS.length);
+  });
+
+  it('offers translations of the meanings with their language and direction', () => {
+    const en = resolveEdition('en.sahih');
+    expect(en).toMatchObject({ id: 'en.sahih', lang: 'en', dir: 'ltr', translation: true });
+    expect(resolveEdition('ur.jalandhry').dir).toBe('rtl');
+    expect(resolveEdition('en.ibnkathir')).toMatchObject({ slug: 'en-tafisr-ibn-kathir', long: true });
+    // The Arabic books come first and carry no language tag.
+    const firstTranslation = EDITIONS.findIndex((e) => e.translation);
+    expect(EDITIONS.slice(0, firstTranslation).every((e) => !e.lang && !e.translation)).toBe(true);
+    expect(EDITIONS.slice(firstTranslation).every((e) => e.translation && e.lang && e.dir)).toBe(true);
   });
 
   it('offers Ibn Kathir, al-Tabari and al-Sa\'di from tafsir_api', () => {

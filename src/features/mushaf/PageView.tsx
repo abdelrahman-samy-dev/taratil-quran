@@ -2,7 +2,8 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
 import { chapter, mushafPage, type MushafPageData } from '../../quran/data';
-import { fontFamily, isFontReady, loadPageFont } from './fonts';
+import { prefs, resolvedTheme } from '../../state/prefs';
+import { type FontKind, type TajweedLook, fontFamily, isFontReady, loadPageFont, tajweedPalette } from './fonts';
 import './page.css';
 
 interface Props {
@@ -21,11 +22,20 @@ const FULL_LINE_RATIO = 15.6;
 const BASMALA_TEXT = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 const BASMALA_GLYPHS = ['\uFC41', '\uFC42', '\uFC43', '\uFC44'];
 
-/** One mushaf page rendered with its own QCF v2 font, fitted to the available width. */
+/** Plain or tajweed font, and which of the tajweed palettes suits the page colour. */
+export function mushafFont(): { kind: FontKind; look: TajweedLook } {
+  const p = prefs.value;
+  const kind: FontKind = p.mushafTajweed ? 'tajweed' : 'v2';
+  const look: TajweedLook = resolvedTheme.value !== 'light' ? 'dark' : p.mushafTone === 'sepia' ? 'sepia' : 'light';
+  return { kind, look };
+}
+
+/** One mushaf page rendered with its own QCF font, fitted to the available width. */
 export function PageView({ page, selected, playing, onAyah, side = 'single' }: Props) {
+  const { kind, look } = mushafFont();
   const data = useSignal<MushafPageData | null>(null);
-  const fontReady = useSignal(isFontReady(page));
-  const basmalaReady = useSignal(isFontReady(1));
+  const fontReady = useSignal(isFontReady(page, kind, look));
+  const basmalaReady = useSignal(isFontReady(1, kind, look));
   const failed = useSignal(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -33,31 +43,32 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
     let alive = true;
     failed.value = false;
     data.value = null;
-    fontReady.value = isFontReady(page);
+    fontReady.value = isFontReady(page, kind, look);
     mushafPage(page)
       .then((d) => alive && (data.value = d))
       .catch(() => alive && (failed.value = true));
-    loadPageFont(page)
+    loadPageFont(page, kind, look)
       .then(() => alive && (fontReady.value = true))
       .catch(() => alive && (failed.value = true));
     return () => {
       alive = false;
     };
-  }, [page]);
+  }, [page, kind, look]);
 
   const ready = !!data.value && fontReady.value;
   const hasBasmala = !!data.value?.l.some((l) => l.t === 'b');
 
   useEffect(() => {
+    basmalaReady.value = isFontReady(1, kind, look);
     if (!hasBasmala || basmalaReady.value) return;
     let alive = true;
-    loadPageFont(1)
+    loadPageFont(1, kind, look)
       .then(() => alive && (basmalaReady.value = true))
       .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [hasBasmala]);
+  }, [hasBasmala, kind, look]);
 
   // Fit: measure natural line widths at 100px, then scale so the widest line fills the page.
   useLayoutEffect(() => {
@@ -85,10 +96,11 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
     const ro = new ResizeObserver(() => fit());
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ready, page]);
+  }, [ready, page, kind, look]);
 
   const d = data.value;
-  const family = fontFamily(page);
+  const family = fontFamily(page, kind, look);
+  const palette = tajweedPalette(kind, look);
 
   const onClick = (e: MouseEvent) => {
     const w = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
@@ -110,7 +122,12 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
           </>
         )}
       </header>
-      <div class="mp-lines" ref={box} onClick={onClick} style={{ fontFamily: `${family}, var(--font-quran)` }}>
+      <div
+        class={`mp-lines${kind === 'tajweed' ? ' tajweed' : ''}`}
+        ref={box}
+        onClick={onClick}
+        style={{ fontFamily: `${family}, var(--font-quran)`, fontPalette: palette }}
+      >
         {failed.value ? (
           <div class="mp-failed">
             <p>تعذر تحميل الصفحة. تحقق من الاتصال بالإنترنت.</p>
@@ -133,7 +150,7 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
             if (line.t !== 'a') {
               // Until the page-1 font is here, the Uthmanic text stands in.
               return basmalaReady.value ? (
-                <div key={line.n} class="ln ln-b qcf" role="img" aria-label={BASMALA_TEXT} style={{ fontFamily: fontFamily(1) }}>
+                <div key={line.n} class="ln ln-b qcf" role="img" aria-label={BASMALA_TEXT} style={{ fontFamily: fontFamily(1, kind, look), fontPalette: palette }}>
                   {BASMALA_GLYPHS.map((g) => (
                     <span key={g} aria-hidden="true">
                       {g}
@@ -173,5 +190,6 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
 export function prefetchPage(p: number): void {
   if (p < 1 || p > 604) return;
   void mushafPage(p).catch(() => {});
-  void loadPageFont(p).catch(() => {});
+  const { kind, look } = mushafFont();
+  void loadPageFont(p, kind, look).catch(() => {});
 }

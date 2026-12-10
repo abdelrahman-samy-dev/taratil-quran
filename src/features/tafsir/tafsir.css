@@ -362,6 +362,16 @@ a.tf-nav:hover {
   margin-top: 0.7em;
 }
 
+/* Translations: the UI font, the language's own direction, tighter lines. */
+.tf-foreign [lang]:not([lang='ur']) {
+  font-family: var(--font-ui);
+  line-height: 1.75;
+}
+
+.tf-foreign .tf-more {
+  direction: rtl;
+}
+
 .tf-body .skeleton-block {
   padding: 4px 0;
 }
@@ -666,4 +676,21 @@ a.tf-nav:hover {
     border: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
   }
+}
+
+.tf-editions-title {
+  margin: 14px 4px 6px;
+  font-size: calc(0.95rem * var(--font-scale));
+  color: var(--text-2);
+}
+
+.tf-editions-title:first-child {
+  margin-top: 0;
+}
+
+.tf-edition-native {
+  margin-inline-start: 8px;
+  font-weight: 400;
+  color: var(--text-3, var(--text-2));
+  font-size: 0.9em;
 }

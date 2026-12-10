@@ -15,6 +15,7 @@ import { ChoiceGroup, Slider, useConfirm } from './controls';
 import { DataSection } from './DataSection';
 import { ListeningSection } from './ListeningSection';
 import './settings.css';
+import { TajweedLegend } from '../mushaf/TajweedLegend';
 
 const SECTIONS: { id: string; label: string; icon: IconName }[] = [
   { id: 'set-notify', label: 'الإشعارات', icon: 'bell' },
@@ -273,6 +274,13 @@ function ReadingSection() {
         checked={p.mushafSpread}
         onChange={(v) => setPref('mushafSpread', v)}
       />
+      <Switch
+        label="ألوان التجويد"
+        hint="تلوين أحكام التجويد في صفحات المصحف"
+        checked={p.mushafTajweed}
+        onChange={(v) => setPref('mushafTajweed', v)}
+      />
+      {p.mushafTajweed && <TajweedLegend />}
 
       <div class="set-block">
         <ChoiceGroup<MushafTone>

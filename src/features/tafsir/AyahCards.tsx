@@ -19,6 +19,9 @@ interface ReadProps {
   onExpand: (n: number) => void;
   playing: boolean;
   flash: boolean;
+  /** Language and direction of the tafsir text, when it is a translation. */
+  lang?: string;
+  dir?: 'ltr' | 'rtl';
 }
 
 function TafsirBody({ text, expanded, onToggle }: { text: string; expanded: boolean; onToggle: () => void }) {
@@ -62,6 +65,8 @@ export const ReadCard = memo(function ReadCard({
   onExpand,
   playing,
   flash,
+  lang,
+  dir,
 }: ReadProps) {
   const cite = () => ayahCitation(verse, surah, n);
   return (
@@ -102,7 +107,7 @@ export const ReadCard = memo(function ReadCard({
         {verse} <span class="ayah-num">{arNum(n)}</span>
       </p>
 
-      <div class="tf-body">
+      <div class={`tf-body${lang ? ' tf-foreign' : ''}`}>
         {tafsir === undefined ? (
           <Skeleton lines={3} />
         ) : tafsir === null ? (
@@ -110,7 +115,9 @@ export const ReadCard = memo(function ReadCard({
         ) : tafsir === '' ? (
           <p class="tf-missing">لم يرد في هذا الكتاب تفسير مستقل لهذه الآية، وقد يكون ضمن تفسير آية مجاورة.</p>
         ) : (
-          <TafsirBody text={tafsir} expanded={expanded} onToggle={() => onExpand(n)} />
+          <div lang={lang} dir={dir}>
+            <TafsirBody text={tafsir} expanded={expanded} onToggle={() => onExpand(n)} />
+          </div>
         )}
       </div>
     </article>

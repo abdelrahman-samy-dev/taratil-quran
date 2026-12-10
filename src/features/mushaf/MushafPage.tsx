@@ -17,6 +17,7 @@ import { toast } from '../../ui/toast';
 import { AyahSheet } from './AyahSheet';
 import { IndexSheet } from './IndexSheet';
 import { PageView, prefetchPage } from './PageView';
+import { TajweedLegend } from './TajweedLegend';
 import './mushaf.css';
 
 const followAudio = persisted('mushaf:follow', true);
@@ -33,6 +34,11 @@ function useWide() {
     return () => mq.removeEventListener('change', on);
   }, []);
   return wide;
+}
+
+/** The page fades a little as it is dragged away. */
+function dragOpacity(dx: number, width: number): number {
+  return 1 - Math.min(Math.abs(dx) / (width || 400), 1) * 0.35;
 }
 
 export default function MushafPage() {
@@ -166,13 +172,56 @@ export default function MushafPage() {
     selected.value = key ?? null;
   };
   const step = () => (spread.value ? 2 : 1);
-  const next = () => {
-    const last = shown.value[shown.value.length - 1];
-    if (last < TOTAL_PAGES) go(last + 1);
+
+  // Page turn: the page(s) on screen keep sliding the way they were going (in an RTL
+  // mushaf the next page arrives from the left, so the old one leaves to the right),
+  // then the new page slides in (CSS .turn-next / .turn-prev).
+  const turning = useRef<{ anim: Animation; target: number } | null>(null);
+  /** Lands a turn that is still sliding out; true if there was one. */
+  const flushTurn = () => {
+    const t = turning.current;
+    if (!t) return false;
+    turning.current = null;
+    t.anim.onfinish = null;
+    go(t.target);
+    requestAnimationFrame(() => t.anim.cancel());
+    return true;
   };
-  const prev = () => {
+  const turn = (target: number, fromDx = 0) => {
+    const el = stage.current;
+    if (!el || typeof el.animate !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (el) el.style.transform = '';
+      go(target);
+      return;
+    }
+    const way = target > page.value ? 1 : -1;
+    const w = el.getBoundingClientRect().width || 400;
+    const anim = el.animate(
+      [
+        { transform: `translateX(${fromDx}px)`, opacity: dragOpacity(fromDx, w) },
+        // Always travel on from where the finger let go.
+        { transform: `translateX(${way * (Math.abs(fromDx) + w * 0.35)}px)`, opacity: 0 },
+      ],
+      { duration: fromDx ? 150 : 120, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' },
+    );
+    el.style.transform = '';
+    el.style.opacity = '';
+    turning.current = { anim, target };
+    anim.onfinish = () => void flushTurn();
+  };
+  const next = (fromDx = 0) => {
+    const busy = flushTurn();
+    const last = shown.value[shown.value.length - 1];
+    if (last >= TOTAL_PAGES) return;
+    if (busy) go(last + 1);
+    else turn(last + 1, fromDx);
+  };
+  const prev = (fromDx = 0) => {
+    const busy = flushTurn();
     const first = shown.value[0];
-    if (first > 1) go(first - step());
+    if (first <= 1) return;
+    if (busy) go(first - step());
+    else turn(first - step(), fromDx);
   };
 
   // Keyboard: in an RTL mushaf the next page is to the left.
@@ -192,11 +241,21 @@ export default function MushafPage() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Swipe: drag right → next page (RTL), drag left → previous.
-  const drag = useRef<{ x: number; y: number; dx: number; active: boolean; moved: boolean } | null>(null);
+  // Swipe: drag right → next page (RTL), drag left → previous. The page follows the
+  // finger 1:1; a long drag or a quick flick turns it, anything else springs back.
+  const drag = useRef<{
+    x: number;
+    y: number;
+    dx: number;
+    active: boolean;
+    moved: boolean;
+    /** Smoothed horizontal speed, px/ms. */
+    v: number;
+    t: number;
+  } | null>(null);
   const onPointerDown = (e: PointerEvent) => {
     if (e.pointerType === 'mouse') return;
-    drag.current = { x: e.clientX, y: e.clientY, dx: 0, active: false, moved: false };
+    drag.current = { x: e.clientX, y: e.clientY, dx: 0, active: false, moved: false, v: 0, t: e.timeStamp };
   };
   const onPointerMove = (e: PointerEvent) => {
     const d = drag.current;
@@ -206,9 +265,14 @@ export default function MushafPage() {
     if (!d.active && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) d.active = true;
     if (Math.abs(dx) > 8 || Math.abs(dy) > 8) d.moved = true;
     if (d.active && stage.current) {
+      const dt = Math.max(1, e.timeStamp - d.t);
+      d.v = d.v * 0.6 + ((dx - d.dx) / dt) * 0.4;
+      d.t = e.timeStamp;
       d.dx = dx;
       const atEdge = (dx > 0 && shown.value[shown.value.length - 1] >= TOTAL_PAGES) || (dx < 0 && shown.value[0] <= 1);
-      stage.current.style.transform = `translateX(${atEdge ? dx * 0.25 : dx}px)`;
+      const x = atEdge ? dx * 0.25 : dx;
+      stage.current.style.transform = `translateX(${x}px)`;
+      stage.current.style.opacity = String(dragOpacity(x, stage.current.offsetWidth));
     }
   };
   const lastSwipe = useRef(0);
@@ -217,10 +281,24 @@ export default function MushafPage() {
     drag.current = null;
     if (!d || !stage.current) return;
     if (d.moved) lastSwipe.current = Date.now();
-    stage.current.style.transform = '';
-    if (d.active && Math.abs(d.dx) > 70) {
-      if (d.dx > 0) next();
-      else prev();
+    if (!d.active) return;
+    const el = stage.current;
+    const flick = Math.abs(d.v) > 0.35 && Math.abs(d.dx) > 30 && Math.sign(d.v) === Math.sign(d.dx);
+    const canTurn = d.dx > 0 ? shown.value[shown.value.length - 1] < TOTAL_PAGES : shown.value[0] > 1;
+    if ((Math.abs(d.dx) > 70 || flick) && canTurn) {
+      if (d.dx > 0) next(d.dx);
+      else prev(d.dx);
+      return;
+    }
+    // Spring back to rest.
+    const x = el.style.transform;
+    el.style.transform = '';
+    el.style.opacity = '';
+    if (x && typeof el.animate === 'function') {
+      el.animate([{ transform: x, opacity: dragOpacity(d.dx, el.offsetWidth) }, { transform: 'translateX(0)', opacity: 1 }], {
+        duration: 220,
+        easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+      });
     }
   };
   const swallowClick = (e: MouseEvent) => {
@@ -308,7 +386,7 @@ export default function MushafPage() {
       </header>
 
       <div class="mushaf-stage-wrap">
-        <button class="mushaf-nav mushaf-nav-prev" onClick={prev} disabled={first <= 1} aria-label="الصفحة السابقة">
+        <button class="mushaf-nav mushaf-nav-prev" onClick={() => prev()} disabled={first <= 1} aria-label="الصفحة السابقة">
           <Icon name="chevronRight" size={26} />
         </button>
         <div
@@ -338,7 +416,7 @@ export default function MushafPage() {
         </div>
         <button
           class="mushaf-nav mushaf-nav-next"
-          onClick={next}
+          onClick={() => next()}
           disabled={shown.value[shown.value.length - 1] >= TOTAL_PAGES}
           aria-label="الصفحة التالية"
         >
@@ -412,6 +490,13 @@ export default function MushafPage() {
             aria-label="درجة التعتيم"
           />
         </div>
+        <Switch
+          label="ألوان التجويد"
+          hint="تلوين أحكام التجويد في صفحات المصحف"
+          checked={prefs.value.mushafTajweed}
+          onChange={(v) => setPref('mushafTajweed', v)}
+        />
+        {prefs.value.mushafTajweed && <TajweedLegend />}
         <Switch
           label="متابعة التلاوة"
           hint="تظليل الآية المتلوّة وتقليب الصفحات معها"

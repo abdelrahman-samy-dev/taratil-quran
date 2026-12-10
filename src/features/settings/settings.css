@@ -777,6 +777,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
+  margin-top: 10px;
   margin-bottom: 12px;
   border-radius: var(--r-lg);
   background: var(--primary-soft);

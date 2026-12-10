@@ -47,7 +47,7 @@ export const NAV: NavItem[] = [
   { path: '/prayer', label: 'مواقيت الصلاة', short: 'المواقيت', icon: 'clock', group: 'worship', blurb: 'حسب مدينتك' },
   { path: '/qibla', label: 'اتجاه القبلة', short: 'القبلة', icon: 'compass', group: 'worship', blurb: 'بالبوصلة أو الخريطة' },
   { path: '/tasbeeh', label: 'السبحة', icon: 'beads', group: 'worship', blurb: 'عدّاد بلمسة' },
-  { path: '/werd', label: 'الورد والإنجازات', short: 'الورد', icon: 'target', group: 'worship', blurb: 'خطة الختمة' },
+  { path: '/werd', label: 'الورد والإنجازات', short: 'الورد', icon: 'target', group: 'worship', blurb: 'خطة الختمة وخطة الحفظ' },
   { path: '/radio', label: 'إذاعات القرآن', short: 'الإذاعة', icon: 'radio', group: 'more', blurb: 'بث مباشر' },
   { path: '/library', label: 'المكتبة المرئية', short: 'المرئيات', icon: 'play', group: 'more', blurb: 'تلاوات ودروس وخطب' },
   { path: '/hadith', label: 'الأحاديث', icon: 'library', group: 'more', blurb: 'كتب السنة' },
