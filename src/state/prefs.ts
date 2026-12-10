@@ -26,6 +26,8 @@ export interface Prefs {
   mushafDim: number;
   /** Show two pages side by side on wide screens. */
   mushafSpread: boolean;
+  /** Colour the tajweed rules in the mushaf (QCF v4 colour fonts). */
+  mushafTajweed: boolean;
   hijriAdjust: number;
   hour12: boolean;
 }
@@ -43,6 +45,7 @@ export const DEFAULT_PREFS: Prefs = {
   mushafTone: 'paper',
   mushafDim: 0,
   mushafSpread: true,
+  mushafTajweed: false,
   hijriAdjust: 0,
   hour12: true,
 };

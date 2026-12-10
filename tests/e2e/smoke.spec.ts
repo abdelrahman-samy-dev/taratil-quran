@@ -132,3 +132,61 @@ test.describe('الإشعارات', () => {
     await expect(page.locator('#set-notify')).toBeInViewport();
   });
 });
+test.describe('خطة الحفظ', () => {
+  test('starts a plan, marks today and opens the portion in memorisation mode', async ({ page }) => {
+    await page.goto('/werd');
+    const card = page.locator('section.hifz');
+    await card.getByRole('button', { name: 'ابدأ خطة الحفظ' }).click();
+    // Juz Amma from An-Nas, half a page a day: the first day is An-Nas and Al-Falaq.
+    await expect(card.getByText('الناس، الفلق')).toBeVisible();
+    await card.getByRole('button', { name: 'حفظته' }).click();
+    await expect(card.getByText('تمّ اليوم')).toBeVisible();
+    await page.reload();
+    await expect(page.locator('section.hifz').getByText('تمّ اليوم')).toBeVisible();
+    await page.locator('section.hifz').getByRole('link', { name: 'سمّع' }).click();
+    await expect(page).toHaveURL(/\/tafsir\/114\?a=1&mode=hifz/);
+    await expect(page.locator('.tf-list.hifz')).toBeVisible();
+  });
+});
+
+test.describe('ترجمة معاني القرآن', () => {
+  test('the tafsir sheet lists translations and shows one left to right', async ({ page }) => {
+    await page.goto('/tafsir/1');
+    await page.getByRole('button', { name: /كتاب التفسير:/ }).click();
+    await expect(page.getByRole('heading', { name: 'ترجمة معاني القرآن' })).toBeVisible();
+    await page.getByRole('radio', { name: /الإنجليزية/ }).first().click();
+    const english = page.locator('.tf-foreign [lang="en"]').first();
+    await expect(english).toBeVisible({ timeout: 20_000 });
+    await expect(english).toHaveAttribute('dir', 'ltr');
+  });
+});
+
+test.describe('المصحف الملوّن بالتجويد', () => {
+  test('the reading settings switch loads the tajweed font for the page', async ({ page }) => {
+    await page.goto('/mushaf/50');
+    await expect(page.locator('.mp-page[data-page="50"]')).toHaveClass(/ready/, { timeout: 20_000 });
+    await page.getByRole('button', { name: 'إعدادات القراءة' }).click();
+    await page.getByRole('checkbox', { name: /ألوان التجويد/ }).check();
+    await expect(page.locator('.tj-legend')).toBeVisible();
+    await page.keyboard.press('Escape');
+    const lines = page.locator('.mp-page[data-page="50"] .mp-lines.tajweed');
+    await expect(lines).toBeVisible({ timeout: 20_000 });
+    await expect(lines).toHaveCSS('font-family', /qcf4/);
+  });
+});
+
+test.describe('تقليب الصفحات', () => {
+  test('a swipe to the right turns to the next page (RTL)', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'touch only');
+    await page.goto('/mushaf/50');
+    await expect(page.locator('.mp-page[data-page="50"]')).toHaveClass(/ready/, { timeout: 20_000 });
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x = 0) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 420 }] });
+    await touch('touchStart', 150);
+    for (let i = 1; i <= 10; i++) await touch('touchMove', 150 + i * 15);
+    await touch('touchEnd');
+    await expect(page.locator('.mp-page[data-page="51"]')).toBeVisible();
+    await expect(page).toHaveURL(/\/mushaf\/51/);
+  });
+});

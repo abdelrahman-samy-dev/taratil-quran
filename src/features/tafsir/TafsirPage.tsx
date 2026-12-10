@@ -39,6 +39,11 @@ export default function TafsirPage() {
   const asked = parseArNum(query.a ?? '');
   const target = asked >= 1 && asked <= c.verses ? asked : 0;
   const edition = resolveEdition(prefs.value.tafsir);
+  // A link can open memorisation mode (?mode=hifz, e.g. from the memorisation plan).
+  // Applied once per link, so the mode switch still works afterwards.
+  useMemo(() => {
+    if (query.mode === 'hifz') mode.value = 'hifz';
+  }, [query.mode, surah, target]);
   const hifz = mode.value === 'hifz';
 
   const pickerOpen = useSignal(false);
@@ -444,6 +449,8 @@ function SurahView(props: ViewProps) {
                   onExpand={onExpand}
                   playing={playing === n}
                   flash={flash.value === n}
+                  lang={edition.lang}
+                  dir={edition.dir}
                 />
               ),
             )}

@@ -22,6 +22,7 @@ import { BadgesCard } from './BadgesCard';
 import { BarChart } from './BarChart';
 import { BookmarksCard } from './BookmarksCard';
 import { GOAL_PRESETS, arDecimal, clampInt, countDays, countPages, dayWord, totals } from './logic';
+import { HifzCard } from './HifzCard';
 import { PlanCard } from './PlanCard';
 import './werd.css';
 
@@ -32,7 +33,7 @@ export default function WerdPage() {
 
   return (
     <div class="werd">
-      <PageHeader banner="rahl" title="الورد والإنجازات" subtitle="قراءتك اليومية، خطة الختمة، وما حققته حتى الآن" />
+      <PageHeader banner="rahl" title="الورد والإنجازات" subtitle="قراءتك اليومية، خطة الختمة وخطة الحفظ، وما حققته حتى الآن" />
 
       <div class="werd-top">
         <TodayCard />
@@ -47,6 +48,7 @@ export default function WerdPage() {
         </div>
       </div>
 
+      <HifzCard ask={ask} />
       <BadgesCard />
       <BookmarksCard />
       {confirmSheet}

@@ -139,12 +139,12 @@ registerRoute(
   }),
 );
 
-// QCF v2 per-page mushaf fonts.
+// QCF per-page mushaf fonts (v2 plain, v4 tajweed).
 registerRoute(
   ({ url }) => /(^|\.)qurancdn\.com$|quran\.foundation$/.test(url.hostname) && url.pathname.includes('/fonts/'),
   new CacheFirst({
     cacheName: 'taratil-mushaf-fonts-v1',
-    plugins: [ok, new ExpirationPlugin({ maxEntries: 640, purgeOnQuotaError: true })],
+    plugins: [ok, new ExpirationPlugin({ maxEntries: 1300, purgeOnQuotaError: true })],
   }),
 );
 
