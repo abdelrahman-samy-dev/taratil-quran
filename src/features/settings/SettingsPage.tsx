@@ -9,6 +9,7 @@ import { DEFAULT_PREFS, prefs, setPref, type MushafTone, type Shape, type Theme 
 import { Icon, type IconName } from '../../ui/Icon';
 import { PageHeader, Switch } from '../../ui/kit';
 import { Mark } from '../../ui/Logo';
+import { NotifySection } from '../notify/NotifySection';
 import { APP_VERSION } from './backup';
 import { ChoiceGroup, Slider, useConfirm } from './controls';
 import { DataSection } from './DataSection';
@@ -16,6 +17,7 @@ import { ListeningSection } from './ListeningSection';
 import './settings.css';
 
 const SECTIONS: { id: string; label: string; icon: IconName }[] = [
+  { id: 'set-notify', label: 'الإشعارات', icon: 'bell' },
   { id: 'set-appearance', label: 'المظهر', icon: 'sliders' },
   { id: 'set-reading', label: 'القراءة', icon: 'book' },
   { id: 'set-listening', label: 'الاستماع', icon: 'headphones' },
@@ -35,6 +37,12 @@ export default function SettingsPage() {
   const [ask, confirmSheet] = useConfirm();
   const sec = (id: string) => SECTIONS.find((s) => s.id === id)!;
   const active = useSignal(SECTIONS[0].id);
+
+  // Links such as /settings#set-notify open at that section.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (id && SECTIONS.some((s) => s.id === id)) document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }, []);
 
   // Highlight the section being read in the index.
   useEffect(() => {
@@ -74,6 +82,9 @@ export default function SettingsPage() {
         </nav>
 
         <div class="set-main">
+          <Section {...sec('set-notify')}>
+            <NotifySection />
+          </Section>
           <Section {...sec('set-appearance')}>
             <AppearanceSection />
           </Section>

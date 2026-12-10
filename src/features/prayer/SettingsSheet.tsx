@@ -3,11 +3,11 @@ import { arNum } from '../../lib/arabic';
 import { hijriDate } from '../../lib/format';
 import { prefs, setPref } from '../../state/prefs';
 import { Icon } from '../../ui/Icon';
-import { Segmented, Switch } from '../../ui/kit';
+import { Segmented } from '../../ui/kit';
 import { Sheet } from '../../ui/Sheet';
+import { notifyChoices } from '../notify/state';
 import { HIGH_LAT_RULES, type MethodKey, METHODS, PRAYER_NAMES, type PrayerKey, TIME_KEYS, ZERO_ADJUSTMENTS, methodForCountry, methodInfo } from './calc';
 import { DEFAULT_SETTINGS, type PrayerSettings, effectiveMethod, prayerLocation, prayerSettings, setPrayerSetting } from './prayer-state';
-import { notificationPermission, setReminders } from './reminders';
 
 /** "+٢ د" with the sign kept beside the number inside RTL text. */
 function Signed({ n, unit }: { n: number; unit: string }) {
@@ -56,7 +56,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   const auto = methodForCountry(loc.countryCode, loc.tz);
   const method = methodInfo(effectiveMethod.value);
   const adjusted = TIME_KEYS.some((k) => s.adjustments[k]);
-  const perm = notificationPermission();
+  const pushOn = notifyChoices.value.on;
 
   const setAdj = (k: PrayerKey, v: number) => setPrayerSetting('adjustments', { ...ZERO_ADJUSTMENTS, ...s.adjustments, [k]: v });
 
@@ -180,16 +180,17 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
       </section>
 
       <section class="pr-set-section">
-        <Switch
-          label="تنبيه عند دخول وقت الصلاة"
-          hint={
-            perm === 'denied' && s.notify
-              ? 'الإشعارات محظورة في المتصفح، فسيظهر التنبيه داخل التطبيق فقط. يعمل أثناء فتح التطبيق فقط.'
-              : 'يعمل أثناء فتح التطبيق فقط، ولا يصل إذا كان التطبيق مغلقًا.'
-          }
-          checked={s.notify}
-          onChange={(v) => void setReminders(v)}
-        />
+        <a class="setting-row pr-notify-link" href="/settings#set-notify">
+          <span class="setting-text">
+            <span class="setting-label">إشعارات الصلاة</span>
+            <span class="setting-hint">
+              {pushOn
+                ? `مفعّلة: ${notifyChoices.value.prayers.length ? 'تصلك عند دخول الوقت حتى والتطبيق مغلق.' : 'المواقيت غير مختارة.'}`
+                : 'فعّلها لتصلك عند دخول الوقت حتى والتطبيق مغلق، مع الصلاة على النبي ﷺ وحديث اليوم.'}
+            </span>
+          </span>
+          <Icon name="chevronLeft" size={20} />
+        </a>
       </section>
 
       <button

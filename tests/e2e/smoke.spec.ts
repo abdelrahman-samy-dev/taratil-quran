@@ -88,3 +88,26 @@ test.describe('upgrade from v3', () => {
     expect(stored).toEqual({ lastRead: 250, marks: [100], log: ['2026-11-10'], azkar: 120, done: true });
   });
 });
+
+test.describe('الإشعارات', () => {
+  test('settings opens at the notifications section, and choices are kept before enabling', async ({ page }) => {
+    await page.goto('/settings#set-notify');
+    const sec = page.locator('#set-notify');
+    await expect(sec.getByRole('heading', { name: 'الإشعارات' })).toBeVisible();
+    await expect(sec.getByRole('button', { name: 'تفعيل الإشعارات' })).toBeVisible();
+    await sec.getByRole('radio', { name: 'كل ساعة', exact: true }).check();
+    await sec.getByRole('checkbox', { name: 'العصر', exact: true }).uncheck();
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('taratil:notify') || '{}'));
+    expect(saved.salawat).toBe(1);
+    expect(saved.prayers).toEqual(['fajr', 'dhuhr', 'maghrib', 'isha']);
+    expect(saved.on).toBe(false);
+  });
+
+  test('the prayer settings sheet links to it', async ({ page }) => {
+    await page.goto('/prayer');
+    await page.getByRole('button', { name: 'الإعدادات', exact: true }).click();
+    await page.getByRole('link', { name: /إشعارات الصلاة/ }).click();
+    await expect(page).toHaveURL(/\/settings#set-notify$/);
+    await expect(page.locator('#set-notify')).toBeInViewport();
+  });
+});
