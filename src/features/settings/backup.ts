@@ -6,7 +6,7 @@ import { AUDIO_CACHE } from '../../audio/offline';
 import { dayKey, keys, readRaw, remove, write } from '../../lib/storage';
 
 export const APP_ID = 'taratil';
-export const APP_VERSION = '4.0.0';
+export const APP_VERSION = '5.0.0';
 
 /** Keys tied to this device (e.g. the list of cached audio files): never exported or overwritten. */
 const DEVICE_ONLY = new Set(['downloads']);

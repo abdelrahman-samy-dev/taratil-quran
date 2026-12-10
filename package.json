@@ -1,7 +1,7 @@
 {
   "name": "taratil",
   "private": true,
-  "version": "4.0.0",
+  "version": "5.0.0",
   "description": "تراتيل — تطبيق إسلامي شامل: المصحف، الاستماع بتظليل الآيات، التفسير، الأذكار، المواقيت والقبلة",
   "type": "module",
   "scripts": {

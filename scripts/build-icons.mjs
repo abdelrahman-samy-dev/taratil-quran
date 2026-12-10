@@ -34,13 +34,15 @@ const font = (pkg, file) =>
 const RUQAA = font('@fontsource/aref-ruqaa', 'aref-ruqaa-arabic-700-normal.woff2');
 const READEX = font('@fontsource-variable/readex-pro', 'readex-pro-arabic-wght-normal.woff2');
 
-// A faint field of eight-point stars behind the tile.
 const star = (cx, cy, r) => {
   const k = r * Math.cos(Math.PI / 4);
   return `M${cx - k} ${cy - k}H${cx + k}V${cy + k}H${cx - k}Z M${cx} ${cy - r}L${cx + r} ${cy}L${cx} ${cy + r}L${cx - r} ${cy}Z`;
 };
-const field = [];
-for (let y = 0; y <= 700; y += 84) for (let x = 0; x <= 620; x += 84) field.push(star(x + ((y / 84) % 2) * 42, y, 26));
+// The background is the app's own arch scales (ARCH_SCALES in src/ui/art/Ornaments.tsx, a 40×28 tile),
+// drawn larger; the star stays a single motif in the divider, as in the mark.
+const ARCH_SCALES =
+  'M0 28C0 14 10 6 20 0C30 6 40 14 40 28M-20 14C-20 0 -10 -8 0 -14C10 -8 20 0 20 14M20 14C20 0 30 -8 40 -14C50 -8 60 0 60 14M-20 42C-20 28 -10 20 0 14C10 20 20 28 20 42M20 42C20 28 30 20 40 14C50 20 60 28 60 42';
+const FIELD_SCALE = 1.6;
 
 const og = `<!doctype html><html dir="rtl"><head><style>
 @font-face{font-family:Ruqaa;src:url(${RUQAA}) format('woff2');font-weight:700}
@@ -56,7 +58,7 @@ p{font-size:27px;font-weight:500;margin:0;line-height:1.5;white-space:nowrap}
 small{display:block;margin-top:18px;font-size:24px;font-weight:400;color:#4a4760}
 .tile{position:absolute;left:96px;top:150px;width:330px;height:330px;filter:drop-shadow(0 30px 40px rgba(31,55,134,.28))}
 </style></head><body>
-<svg class="field" viewBox="0 0 640 630"><path d="${field.join(' ')}" fill="none" stroke="#26429b" stroke-opacity=".09" stroke-width="1.6"/></svg>
+<svg class="field" viewBox="0 0 640 630"><defs><pattern id="arches" width="${40 * FIELD_SCALE}" height="${28 * FIELD_SCALE}" patternUnits="userSpaceOnUse"><path d="${ARCH_SCALES}" transform="scale(${FIELD_SCALE})" fill="none" stroke="#26429b" stroke-width="${1.5 / FIELD_SCALE}"/></pattern></defs><rect width="640" height="630" fill="url(#arches)" opacity=".11"/></svg>
 <div class="copy">
   <h1>تراتيل</h1>
   <div class="rule"><i></i><svg width="26" height="26" viewBox="-13 -13 26 26"><path d="${star(0, 0, 12)}" fill="#d9a032"/></svg><i></i></div>
