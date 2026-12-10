@@ -9,11 +9,12 @@ import { Sheet } from '../../ui/Sheet';
 import { PEOPLE, SITES, VIDEOS, channelUrl, embedUrl, thumb, watchUrl, type LibPerson, type LibVideo } from './library-data';
 import './library.css';
 
-type Tab = 'all' | 'recitation' | 'talks' | 'khutba' | 'sites';
+type Tab = 'all' | 'recitation' | 'tajweed' | 'talks' | 'khutba' | 'sites';
 
 const TABS: { value: Tab; label: string }[] = [
   { value: 'all', label: 'الكل' },
   { value: 'recitation', label: 'تلاوات' },
+  { value: 'tajweed', label: 'تعلّم التجويد' },
   { value: 'talks', label: 'دروس وبودكاست' },
   { value: 'khutba', label: 'خطب' },
   { value: 'sites', label: 'مواقع مفيدة' },
@@ -100,10 +101,27 @@ function Recitations({ onPlay }: { onPlay: (v: LibVideo) => void }) {
   );
 }
 
+/** One rail per presenter, in the order of `people` (beginners' courses first). */
+function Tajweed({ onPlay }: { onPlay: (v: LibVideo) => void }) {
+  return (
+    <>
+      {PEOPLE.filter((p) => p.kind === 'tajweed').map((p) => {
+        const list = VIDEOS.filter((v) => v.person === p.key && v.category === 'tajweed');
+        if (!list.length) return null;
+        return (
+          <Section key={p.key} title={personTitle(p)} note={p.note} link={{ href: channelUrl(p), label: 'القناة' }}>
+            <Rail videos={list} onPlay={onPlay} />
+          </Section>
+        );
+      })}
+    </>
+  );
+}
+
 function Talks({ onPlay }: { onPlay: (v: LibVideo) => void }) {
   return (
     <>
-      {PEOPLE.filter((p) => p.kind !== 'recitation' && p.kind !== 'khutba').map((p) => {
+      {PEOPLE.filter((p) => p.kind !== 'recitation' && p.kind !== 'khutba' && p.kind !== 'tajweed').map((p) => {
         const list = VIDEOS.filter((v) => v.person === p.key && isTalk(v));
         if (!list.length) return null;
         return (
@@ -176,7 +194,7 @@ export default function LibraryPage() {
         banner="reading"
         kicker="جديد"
         title="المكتبة المرئية"
-        subtitle="تلاوات مصورة، ودروس ومحاضرات، وبودكاست، وخطب مختارة من يوتيوب"
+        subtitle="تلاوات مصورة، ودروس في التجويد، ومحاضرات، وبودكاست، وخطب مختارة من يوتيوب"
       />
 
       <div class="lib-tabs">
@@ -190,6 +208,7 @@ export default function LibraryPage() {
       )}
 
       {(t === 'all' || t === 'recitation') && <Recitations onPlay={play} />}
+      {(t === 'all' || t === 'tajweed') && <Tajweed onPlay={play} />}
       {(t === 'all' || t === 'talks') && <Talks onPlay={play} />}
       {(t === 'all' || t === 'khutba') && <Khutbas onPlay={play} />}
       {(t === 'all' || t === 'sites') && <Sites />}

@@ -41,13 +41,33 @@
    "note": "داعيةٌ مصري من المنصورة، له محاضرات وخطب في الرقائق وحسن الظن بالله."
   },
   {
+   "key": "othman-alkhamees",
+   "name": "عثمان الخميس",
+   "honorific": "الشيخ د.",
+   "channelId": "UCWjCSGhmSGu0VLf2mPFS0Kg",
+   "handle": "@othmanalkamees",
+   "channelTitle": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "kind": "tajweed",
+   "note": "شرحٌ لمتن «تحفة الأطفال» في عشرة مقاطع قصيرة، ضمن برنامج «مفاتح الطلب» في الكويت."
+  },
+  {
+   "key": "abdulmohsen-alqasim",
+   "name": "عبد المحسن القاسم",
+   "honorific": "الشيخ د.",
+   "channelId": "UCUsUvtEnN2BYPt8vGcbyidA",
+   "handle": "@FawaidAlQasim",
+   "channelTitle": "فوائد علمية للشيخ د. عبد المحسن القاسم",
+   "kind": "tajweed",
+   "note": "إمام المسجد النبوي وخطيبه، وهذه دورته في شرح «تحفة الأطفال» في خمسة دروس."
+  },
+  {
    "key": "ayman-swaid",
    "name": "أيمن سويد",
    "honorific": "د.",
    "channelId": "UCKtLDrh3IgxwcZtxiTvOQAA",
    "handle": "@Dr.AymanSwaid",
    "channelTitle": "د. أيمن سويد Dr. Ayman Swaid",
-   "kind": "lessons",
+   "kind": "tajweed",
    "note": "عضو المجلس العالمي لشيوخ الإقراء، وله شرح كتاب «التجويد المصوَّر»."
   },
   {
@@ -405,6 +425,438 @@
    "duration": "34:59"
   },
   {
+   "id": "STXWcU6eGCI",
+   "title": "الشيخ سعد الغامدي - سورة الكهف (مرتل)",
+   "author": "Sheikh Saad Al Ghamdi | الشيخ سعد الغامدي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 30,
+   "duration": "29:22"
+  },
+  {
+   "id": "na90sxxUKc0",
+   "title": "الشيخ سعد الغامدي - سورة غافر (مرتل)",
+   "author": "Sheikh Saad Al Ghamdi | الشيخ سعد الغامدي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 30,
+   "duration": "22:23"
+  },
+  {
+   "id": "6xwC6Vpz47U",
+   "title": "الشيخ ناصر القطامي - سورة يوسف (رمضان ١٤٣٨هـ)",
+   "author": "القناة الرسمية للشيخ ناصر القطامي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 86,
+   "duration": "44:29"
+  },
+  {
+   "id": "p31ltIX486I",
+   "title": "الشيخ ناصر القطامي - سورة الشعراء (رمضان ١٤٣٨هـ)",
+   "author": "القناة الرسمية للشيخ ناصر القطامي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 86,
+   "duration": "30:58"
+  },
+  {
+   "id": "yqcVmcLV9IA",
+   "title": "الشيخ أحمد العجمي - سورة ص",
+   "author": "القناة الرسمية للشيخ أحمد بن علي العجمي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 5,
+   "duration": "18:01"
+  },
+  {
+   "id": "uhhpd0l8pC8",
+   "title": "الشيخ أحمد العجمي - جزء عمّ",
+   "author": "القناة الرسمية للشيخ أحمد بن علي العجمي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 5,
+   "duration": "46:33"
+  },
+  {
+   "id": "tnLx7mif5Vc",
+   "title": "القارئ هزاع البلوشي - سورة مريم",
+   "author": "Hazza Alblushi l هزاع البلوشي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 231,
+   "duration": "18:08"
+  },
+  {
+   "id": "gMasNoUHdjY",
+   "title": "القارئ هزاع البلوشي - سورة الحجر",
+   "author": "Hazza Alblushi l هزاع البلوشي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 231,
+   "duration": "13:21"
+  },
+  {
+   "id": "l5to18XwxPw",
+   "title": "القارئ منصور السالمي - سورة الإسراء (١٤٤٤هـ)",
+   "author": "الشيخ منصور السالمي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 245,
+   "duration": "32:39"
+  },
+  {
+   "id": "q279Ol0y0nA",
+   "title": "القارئ منصور السالمي - سورة يس (١٤٤٤هـ)",
+   "author": "الشيخ منصور السالمي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 245,
+   "duration": "18:09"
+  },
+  {
+   "id": "lYOdYf8NYxg",
+   "title": "القارئ عبدالله الموسى - سورة طه (تراويح رمضان ١٤٤٠هـ)",
+   "author": "القناة الرسمية للقارئ عبدالله الموسى",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 243,
+   "duration": "23:42"
+  },
+  {
+   "id": "oYTXn2sgZJ4",
+   "title": "القارئ عبدالله الموسى - سورة يس",
+   "author": "القناة الرسمية للقارئ عبدالله الموسى",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 243,
+   "duration": "16:00"
+  },
+  {
+   "id": "cETd3buXjhk",
+   "title": "الشيخ خالد المهنا - سورة إبراهيم (من تلاوات المسجد النبوي)",
+   "author": "الشيخ د.خالد بن سليمان المهنا - إمام المسجد النبوي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 159,
+   "duration": "16:45"
+  },
+  {
+   "id": "5ck-ifH636Y",
+   "title": "الشيخ خالد المهنا - سورة العنكبوت",
+   "author": "قناة القران الكريم",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 159,
+   "duration": "25:10"
+  },
+  {
+   "id": "2KLLH0zu1ww",
+   "title": "الشيخ محمد أيوب - سورة هود (تهجد المسجد النبوي ١٤١٦هـ)",
+   "author": "قناة الشيخ محمد أيوب",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 109,
+   "duration": "27:35"
+  },
+  {
+   "id": "HZm_zGiU1DY",
+   "title": "القارئ سلمان العتيبي - سورة يس",
+   "author": "سلمان العتيبي Salman Alotaibi",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 240,
+   "duration": "15:11"
+  },
+  {
+   "id": "oeSe49jsJno",
+   "title": "الشيخ سعود الشريم - سورتا السجدة والإنسان (صلاة الفجر بالمسجد الحرام ١٤٤٠هـ)",
+   "author": "شؤون الأئمة والمؤذنين",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 31,
+   "duration": "9:11"
+  },
+  {
+   "id": "_zW9cH3NJGs",
+   "title": "الشيخ علي الحذيفي - سورة الكهف",
+   "author": "قناة القران الكريم",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 74,
+   "duration": "31:26"
+  },
+  {
+   "id": "jFxkN7bVJEw",
+   "title": "الشيخ علي الحذيفي - سورة الأنفال",
+   "author": "قناة القران الكريم",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 74,
+   "duration": "28:35"
+  },
+  {
+   "id": "JgaxQS0TXko",
+   "title": "الشيخ أحمد بن طالب بن حميد - سورة الغاشية",
+   "author": "الهيئة العامة للعناية بشؤون الحرمين-المسجد النبوي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 137,
+   "duration": "1:52"
+  },
+  {
+   "id": "VOQtD348jjQ",
+   "title": "الشيخ أحمد بن طالب بن حميد - سورة الأعلى",
+   "author": "الهيئة العامة للعناية بشؤون الحرمين-المسجد النبوي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 137,
+   "duration": "1:29"
+  },
+  {
+   "id": "0-hMYt2MVyY",
+   "title": "الشيخ محمد المحيسني - سورة يوسف (تراويح رمضان ١٤٣٨هـ)",
+   "author": "شركة المنارة المتقدمة - مكة المكرمة",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 108,
+   "duration": "38:07"
+  },
+  {
+   "id": "Chc1pbwk6f8",
+   "title": "الشيخ نورين محمد صديق - سورة النمل",
+   "author": "Naqaa Studio",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 138,
+   "duration": "28:15"
+  },
+  {
+   "id": "77khcjqq0Bc",
+   "title": "الشيخ العيون الكوشي - سورة طه (برواية ورش عن نافع)",
+   "author": "Laayoune Al Kouchi | العيون الكوشي",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 16,
+   "duration": "24:14"
+  },
+  {
+   "id": "nbK6EkVueoM",
+   "title": "القارئ عبدالرحمن الماجد - سورة غافر (رمضان ١٤٣٧هـ)",
+   "author": "عبدالرحمن الماجد - Abdulrahman Almajed",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 236,
+   "duration": "22:00"
+  },
+  {
+   "id": "npzhvMA3vdo",
+   "title": "الشيخ محمد خليل القارئ - سورة يوسف (المسجد النبوي، رمضان ١٤٣٨هـ)",
+   "author": "محمد خليل القارئ | Mohammed Khalil AlQari",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 229,
+   "duration": "34:34"
+  },
+  {
+   "id": "rQ2zkpdUpaA",
+   "title": "الشيخ مصطفى اللاهوني - سورة فاطر",
+   "author": "الشيخ مصطفى اللاهوني",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 126,
+   "duration": "22:29"
+  },
+  {
+   "id": "vnhzgzHVJMc",
+   "title": "الشيخ ياسر سلامة - سورة الرحمن",
+   "author": "ياسر سلامة - Yasser Salama",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 152,
+   "duration": "9:42"
+  },
+  {
+   "id": "YMRVzB2-4bM",
+   "title": "القارئ خليفة الطنيجي - سورة الصافات",
+   "author": "قناة القران الكريم",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 24,
+   "duration": "21:17"
+  },
+  {
+   "id": "a8bAms37TVc",
+   "title": "الشيخ الزين محمد أحمد - سورة الكهف",
+   "author": "Naqaa Studio",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 13,
+   "duration": "30:38"
+  },
+  {
+   "id": "V7NiyslaBjo",
+   "title": "الشيخ إبراهيم الأخضر - سورة محمد",
+   "author": "قناة القران الكريم",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 1,
+   "duration": "13:22"
+  },
+  {
+   "id": "LzNdR4Qz7cQ",
+   "title": "القارئ محمد سايد - سورة الكهف",
+   "author": "وزارة الأوقاف و الشؤون الإسلامية",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 134,
+   "duration": "29:45"
+  },
+  {
+   "id": "RA84D6k_co4",
+   "title": "الشيخ محمد المنشد - سورة النجم بالقراءات العشر (مجوّد)",
+   "author": "الشيخ محمد المنشد",
+   "category": "recitation",
+   "person": null,
+   "reciterId": 150,
+   "duration": "39:25"
+  },
+  {
+   "id": "N_fOpCtLN-I",
+   "title": "شرح تحفة الأطفال (١) - مقدمة الكتاب",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "6:31"
+  },
+  {
+   "id": "ie-lYQhotfM",
+   "title": "شرح تحفة الأطفال (٢) - النون الساكنة والتنوين",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "10:30"
+  },
+  {
+   "id": "-o7Fqgedo3g",
+   "title": "شرح تحفة الأطفال (٣) - النون والميم المشددتان",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "4:22"
+  },
+  {
+   "id": "JfCddtnLCRM",
+   "title": "شرح تحفة الأطفال (٤) - الميم الساكنة",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "5:03"
+  },
+  {
+   "id": "mWRsqi_F8iw",
+   "title": "شرح تحفة الأطفال (٥) - لام «أل» ولام الفعل",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "3:13"
+  },
+  {
+   "id": "ocmcrw4Lgvs",
+   "title": "شرح تحفة الأطفال (٦) - المثلان والمتقاربان والمتجانسان",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "4:33"
+  },
+  {
+   "id": "uWGk5e4klIY",
+   "title": "شرح تحفة الأطفال (٧) - أقسام المد",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "6:28"
+  },
+  {
+   "id": "_t_CvdWfMzI",
+   "title": "شرح تحفة الأطفال (٨) - أحكام المد",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "5:06"
+  },
+  {
+   "id": "EjHPACMsBGs",
+   "title": "شرح تحفة الأطفال (٩) - أقسام المد اللازم",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "6:59"
+  },
+  {
+   "id": "IIPvX5wUZ7A",
+   "title": "شرح تحفة الأطفال (١٠) - الخاتمة",
+   "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+   "category": "tajweed",
+   "person": "othman-alkhamees",
+   "reciterId": null,
+   "duration": "1:59"
+  },
+  {
+   "id": "FkLok3ODgXM",
+   "title": "شرح تحفة الأطفال - الدرس الأول",
+   "author": "فوائد علمية للشيخ د. عبد المحسن القاسم",
+   "category": "tajweed",
+   "person": "abdulmohsen-alqasim",
+   "reciterId": null,
+   "duration": "12:34"
+  },
+  {
+   "id": "8k90C4h8cn4",
+   "title": "شرح تحفة الأطفال - الدرس الثاني",
+   "author": "فوائد علمية للشيخ د. عبد المحسن القاسم",
+   "category": "tajweed",
+   "person": "abdulmohsen-alqasim",
+   "reciterId": null,
+   "duration": "21:36"
+  },
+  {
+   "id": "lkpeVjHO3r0",
+   "title": "شرح تحفة الأطفال - الدرس الثالث",
+   "author": "فوائد علمية للشيخ د. عبد المحسن القاسم",
+   "category": "tajweed",
+   "person": "abdulmohsen-alqasim",
+   "reciterId": null,
+   "duration": "17:34"
+  },
+  {
+   "id": "hw8cUiKVzTk",
+   "title": "شرح تحفة الأطفال - الدرس الرابع",
+   "author": "فوائد علمية للشيخ د. عبد المحسن القاسم",
+   "category": "tajweed",
+   "person": "abdulmohsen-alqasim",
+   "reciterId": null,
+   "duration": "6:28"
+  },
+  {
+   "id": "wdbgQEiyeD4",
+   "title": "شرح تحفة الأطفال - الدرس الخامس",
+   "author": "فوائد علمية للشيخ د. عبد المحسن القاسم",
+   "category": "tajweed",
+   "person": "abdulmohsen-alqasim",
+   "reciterId": null,
+   "duration": "13:18"
+  },
+  {
    "id": "63_AOCldyXo",
    "title": "فاهم 36 | سلسلة تذوق العبادات - (1) الصلاة | مع د. أحمد العربي",
    "author": "فاهم بودكاست",
@@ -561,7 +1013,7 @@
    "id": "H6WTnSZ6G-0",
    "title": "شرح كتاب التجويد المصور || الحلقة ( 1 ) || مقدمة في علم التجويد || د. أيمن سويد",
    "author": "د. أيمن سويد Dr. Ayman Swaid",
-   "category": "lesson",
+   "category": "tajweed",
    "person": "ayman-swaid",
    "reciterId": null,
    "duration": "22:39"
@@ -570,7 +1022,7 @@
    "id": "Es_a0IGHofc",
    "title": "شرح كتاب التجويد المصور || الحلقة ( 3 ) || باب مخارج الحروف ـ الجوف ـ || د. أيمن سويد",
    "author": "د. أيمن سويد Dr. Ayman Swaid",
-   "category": "lesson",
+   "category": "tajweed",
    "person": "ayman-swaid",
    "reciterId": null,
    "duration": "16:10"
@@ -579,7 +1031,7 @@
    "id": "LYOO-6f3s0U",
    "title": "شرح كتاب التجويد المصور || الحلقة ( 25 ) || أحكام النون الساكنة والتنوين || د. أيمن سويد",
    "author": "د. أيمن سويد Dr. Ayman Swaid",
-   "category": "lesson",
+   "category": "tajweed",
    "person": "ayman-swaid",
    "reciterId": null,
    "duration": "27:52"
@@ -664,6 +1116,141 @@
    "person": "abdulmohsen-alahmad",
    "reciterId": null,
    "duration": "56:01"
+  },
+  {
+   "id": "dOQ6T7voZS0",
+   "title": "٢- مقاصد الفاتحة | اهدنا | تدبّر سورة الفاتحة",
+   "author": "أمجد سمير",
+   "category": "lesson",
+   "person": "amgad-samir",
+   "reciterId": null,
+   "duration": "1:19:29"
+  },
+  {
+   "id": "LESo_X3j5II",
+   "title": "أعظم آية | تأملات في آية الكرسي",
+   "author": "أمجد سمير",
+   "category": "lesson",
+   "person": "amgad-samir",
+   "reciterId": null,
+   "duration": "1:05:58"
+  },
+  {
+   "id": "jw_xri2wuWo",
+   "title": "إني أحبها | تأملات في سورة الإخلاص",
+   "author": "أمجد سمير",
+   "category": "lesson",
+   "person": "amgad-samir",
+   "reciterId": null,
+   "duration": "1:10:20"
+  },
+  {
+   "id": "DH0vF7DsiE8",
+   "title": "عشرون سببًا لدراسة السيرة النبوية | السيرة النبوية (١)",
+   "author": "Alaa Hamed - علاء حامد",
+   "category": "lesson",
+   "person": "alaa-hamed",
+   "reciterId": null,
+   "duration": "1:11:04"
+  },
+  {
+   "id": "KkMt_SM9gYY",
+   "title": "وُلد الهدى: كيف هيّأ الله العالم لمولد النبي ﷺ | السيرة النبوية (٥)",
+   "author": "Alaa Hamed - علاء حامد",
+   "category": "lesson",
+   "person": "alaa-hamed",
+   "reciterId": null,
+   "duration": "1:13:21"
+  },
+  {
+   "id": "t0xXsBy2jaM",
+   "title": "إسلام حمزة وعمر رضي الله عنهما | السيرة النبوية (١٣)",
+   "author": "Alaa Hamed - علاء حامد",
+   "category": "lesson",
+   "person": "alaa-hamed",
+   "reciterId": null,
+   "duration": "1:25:50"
+  },
+  {
+   "id": "2YwYdkKsCWs",
+   "title": "﴿أَلَمْ أَنْهَكُمَا﴾ قصة الهبوط | أبي آدم (٢)",
+   "author": "د . حازم شومان - Dr . Hazem Shouman",
+   "category": "lesson",
+   "person": "hazem-shouman",
+   "reciterId": null,
+   "duration": "1:15:02"
+  },
+  {
+   "id": "Ts8Pl7tUbi0",
+   "title": "حفظ القرآن غيّرني | محاضرة",
+   "author": "د . حازم شومان - Dr . Hazem Shouman",
+   "category": "lesson",
+   "person": "hazem-shouman",
+   "reciterId": null,
+   "duration": "1:08:34"
+  },
+  {
+   "id": "wcroQmXWtGM",
+   "title": "عجائب الصلاة على رسول الله ﷺ - الجزء الثاني",
+   "author": "د . حازم شومان - Dr . Hazem Shouman",
+   "category": "lesson",
+   "person": "hazem-shouman",
+   "reciterId": null,
+   "duration": "1:18:19"
+  },
+  {
+   "id": "wlGLDma5Ezk",
+   "title": "تلذّذ بالقرآن | محاضرة",
+   "author": "عبدالمحسن الأحمد",
+   "category": "lesson",
+   "person": "abdulmohsen-alahmad",
+   "reciterId": null,
+   "duration": "1:12:32"
+  },
+  {
+   "id": "nmgsfnIZ6kI",
+   "title": "إنه الله | محاضرة",
+   "author": "عبدالمحسن الأحمد",
+   "category": "lesson",
+   "person": "abdulmohsen-alahmad",
+   "reciterId": null,
+   "duration": "58:13"
+  },
+  {
+   "id": "JE6ZYwM41gs",
+   "title": "أسعد إنسان | محاضرة",
+   "author": "عبدالمحسن الأحمد",
+   "category": "lesson",
+   "person": "abdulmohsen-alahmad",
+   "reciterId": null,
+   "duration": "1:04:53"
+  },
+  {
+   "id": "qO_DGVtUsnE",
+   "title": "يا ليت قومي يعلمون | محاضرة مع الشيخ أحمد النفيس",
+   "author": "د. أحمد العربي",
+   "category": "lesson",
+   "person": "ahmed-elaraby",
+   "reciterId": null,
+   "duration": "49:58"
+  },
+  {
+   "id": "6yQ2ifaqTto",
+   "title": "كيف كانوا مع القرآن؟ | محاضرة",
+   "author": "Ahmad alnufais | أحمد النفيس",
+   "category": "lesson",
+   "person": "ahmad-alnufais",
+   "reciterId": null,
+   "duration": "37:31"
+  },
+  {
+   "id": "NAq8rGg7DyY",
+   "title": "أسرار الفتوح الربانية بـ«لا حول ولا قوة إلا بالله»",
+   "author": "Ahmad alnufais | أحمد النفيس",
+   "category": "lesson",
+   "person": "ahmad-alnufais",
+   "reciterId": null,
+   "duration": "21:44"
   },
   {
    "id": "U_6cKCUizOA",

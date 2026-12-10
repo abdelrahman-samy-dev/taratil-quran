@@ -2,11 +2,12 @@
  * The video library: recitations, lessons, podcasts and khutbas embedded from
  * YouTube, plus a few reference websites. Every channel and video id in
  * data/library.json was checked to exist and allow embedding when it was added.
- * No fatwas or rulings: lessons, talks, recitations and khutbas only.
+ * No fatwas or rulings: lessons, talks, tajweed lessons, recitations and
+ * khutbas only.
  */
 import data from '../../data/library.json';
 
-export type LibCategory = 'recitation' | 'podcast' | 'lesson' | 'khutba';
+export type LibCategory = 'recitation' | 'tajweed' | 'podcast' | 'lesson' | 'khutba';
 
 export interface LibPerson {
   key: string;
