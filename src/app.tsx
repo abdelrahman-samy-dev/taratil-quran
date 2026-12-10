@@ -11,6 +11,7 @@ const Azkar = lazy(() => import('./features/azkar/AzkarPage'));
 const Prayer = lazy(() => import('./features/prayer/PrayerPage'));
 const Qibla = lazy(() => import('./features/prayer/QiblaPage'));
 const Tasbeeh = lazy(() => import('./features/tasbeeh/TasbeehPage'));
+const Asma = lazy(() => import('./features/asma/AsmaPage'));
 const Radio = lazy(() => import('./features/radio/RadioPage'));
 const Hadith = lazy(() => import('./features/hadith/HadithPage'));
 const Werd = lazy(() => import('./features/werd/WerdPage'));
@@ -46,6 +47,7 @@ export function App() {
             <Route path="/prayer" component={Prayer} />
             <Route path="/qibla" component={Qibla} />
             <Route path="/tasbeeh" component={Tasbeeh} />
+            <Route path="/asma" component={Asma} />
             <Route path="/radio" component={Radio} />
             <Route path="/hadith" component={Hadith} />
             <Route path="/hadith/:book" component={Hadith} />
