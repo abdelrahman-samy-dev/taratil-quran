@@ -11,6 +11,7 @@ import './styles/art.css';
 
 import { render } from 'preact';
 import { App } from './app';
+import { startPrayerNight } from './features/prayer/night';
 import { initAchievements } from './features/werd/achievements';
 import { updateReady } from './layout/UpdateBanner';
 import './state/prefs';
@@ -21,6 +22,7 @@ render(<App />, document.getElementById('app')!);
 (window as Window & { taratilReady?: () => void }).taratilReady?.();
 
 initAchievements();
+startPrayerNight();
 
 // Prayer reminders run app-wide once the user has turned them on.
 if (localStorage.getItem('taratil:prayer:settings')?.includes('"notify":true')) {

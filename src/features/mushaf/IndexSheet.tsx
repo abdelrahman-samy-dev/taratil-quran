@@ -1,7 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import meta from '../../data/quran-meta.json';
-import { arNum, normalizeArabic, parseArNum } from '../../lib/arabic';
+import { arNum, normalizeArabic, parseArNum, plural } from '../../lib/arabic';
 import { chapter, chapterAtPage, chapters, parseKey, placeLabel } from '../../quran/data';
 import { bookmarks } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
@@ -104,7 +104,7 @@ export function IndexSheet({ open, onClose, onGo, page }: Props) {
                   <span class="surah-option-text">
                     <span class="picker-name display">سورة {c.ar}</span>
                     <span class="picker-meta">
-                      {placeLabel(c)} · {arNum(c.verses)} آية
+                      {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
                     </span>
                   </span>
                   <span class="ix-page">{arNum(c.pages[0])}</span>

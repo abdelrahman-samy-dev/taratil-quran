@@ -128,9 +128,10 @@ registerRoute(
   new StaleWhileRevalidate({ cacheName: 'taratil-api-v1', plugins: [ok] }),
 );
 
-// Tafsir texts.
+// Tafsir texts (alquran.cloud, and the pinned tafsir_api books on jsDelivr).
 registerRoute(
-  ({ url }) => url.hostname === 'api.alquran.cloud',
+  ({ url }) =>
+    url.hostname === 'api.alquran.cloud' || (url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/gh/spa5k/tafsir_api@')),
   new CacheFirst({
     cacheName: 'taratil-tafsir-v1',
     plugins: [ok, new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90, purgeOnQuotaError: true })],

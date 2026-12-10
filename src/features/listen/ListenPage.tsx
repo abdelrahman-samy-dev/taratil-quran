@@ -24,7 +24,7 @@ import {
   styleLabel,
   surahUrl,
 } from '../../audio/reciters';
-import { arNum, normalizeArabic, parseArNum } from '../../lib/arabic';
+import { arNum, normalizeArabic, parseArNum, plural } from '../../lib/arabic';
 import { clock } from '../../lib/format';
 import { chapter, chapters, placeLabel } from '../../quran/data';
 import { prefs } from '../../state/prefs';
@@ -173,7 +173,7 @@ export default function ListenPage() {
                     <span class="surah-meta">
                       {available ? (
                         <>
-                          {placeLabel(c)} · {arNum(c.verses)} آية
+                          {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
                           {active && currentAyah.value > 0 && <> · الآية {arNum(currentAyah.value)}</>}
                         </>
                       ) : (

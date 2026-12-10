@@ -60,6 +60,27 @@ test.describe('حصن المسلم', () => {
     await page.locator('.hisn-pager-link.is-next').click();
     await expect(page.locator('#main h1.azkar-title')).not.toHaveText(title ?? '');
   });
+
+  test('the quick index opens a daily chapter in one tap', async ({ page }) => {
+    await page.goto('/azkar/hisn');
+    await page.getByRole('link', { name: 'السفر', exact: true }).click();
+    await expect(page.locator('#main h1.azkar-title')).toHaveText('دعاء السفر');
+  });
+});
+
+test.describe('theme with the prayer times', () => {
+  // Cairo (the default place on a device in Cairo's zone): Maghrib is before 17:00 in December.
+  for (const [time, theme] of [
+    ['2026-12-10T12:00:00+02:00', 'light'],
+    ['2026-12-10T19:00:00+02:00', 'dark'],
+    ['2026-12-11T03:30:00+02:00', 'dark'],
+  ] as const) {
+    test(`is ${theme} at ${time.slice(11, 16)}`, async ({ page }) => {
+      await page.clock.install({ time: new Date(time) });
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    });
+  }
 });
 
 test.describe('upgrade from v3', () => {

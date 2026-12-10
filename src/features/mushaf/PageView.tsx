@@ -17,10 +17,15 @@ interface Props {
 // Natural line width ÷ font-size for a full line, used to size pages 1–2 which have short lines.
 const FULL_LINE_RATIO = 15.6;
 
+// The basmala in the mushaf's own script: the four words of 1:1 from the page-1 QCF font.
+const BASMALA_TEXT = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+const BASMALA_GLYPHS = ['\uFC41', '\uFC42', '\uFC43', '\uFC44'];
+
 /** One mushaf page rendered with its own QCF v2 font, fitted to the available width. */
 export function PageView({ page, selected, playing, onAyah, side = 'single' }: Props) {
   const data = useSignal<MushafPageData | null>(null);
   const fontReady = useSignal(isFontReady(page));
+  const basmalaReady = useSignal(isFontReady(1));
   const failed = useSignal(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -41,6 +46,18 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
   }, [page]);
 
   const ready = !!data.value && fontReady.value;
+  const hasBasmala = !!data.value?.l.some((l) => l.t === 'b');
+
+  useEffect(() => {
+    if (!hasBasmala || basmalaReady.value) return;
+    let alive = true;
+    loadPageFont(1)
+      .then(() => alive && (basmalaReady.value = true))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [hasBasmala]);
 
   // Fit: measure natural line widths at 100px, then scale so the widest line fills the page.
   useLayoutEffect(() => {
@@ -114,9 +131,18 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
               );
             }
             if (line.t !== 'a') {
-              return (
+              // Until the page-1 font is here, the Uthmanic text stands in.
+              return basmalaReady.value ? (
+                <div key={line.n} class="ln ln-b qcf" role="img" aria-label={BASMALA_TEXT} style={{ fontFamily: fontFamily(1) }}>
+                  {BASMALA_GLYPHS.map((g) => (
+                    <span key={g} aria-hidden="true">
+                      {g}
+                    </span>
+                  ))}
+                </div>
+              ) : (
                 <div key={line.n} class="ln ln-b">
-                  بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ
+                  {BASMALA_TEXT}
                 </div>
               );
             }

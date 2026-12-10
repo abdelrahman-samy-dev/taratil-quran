@@ -54,6 +54,34 @@ function ChapterRow({ d, id, num }: { d: HisnData; id: number; num?: number }) {
   );
 }
 
+/** Quick index: the everyday occasions, one tap to the chapter (book chapter ids). */
+const QUICK: { label: string; id: number }[] = [
+  { label: 'الاستيقاظ', id: 1 },
+  { label: 'النوم', id: 28 },
+  { label: 'قبل الطعام', id: 69 },
+  { label: 'بعد الطعام', id: 70 },
+  { label: 'لبس الثوب', id: 2 },
+  { label: 'الخروج من المنزل', id: 10 },
+  { label: 'دخول المنزل', id: 11 },
+  { label: 'دخول الخلاء', id: 6 },
+  { label: 'بعد الوضوء', id: 9 },
+  { label: 'الذهاب إلى المسجد', id: 12 },
+  { label: 'دخول المسجد', id: 13 },
+  { label: 'الأذان', id: 15 },
+  { label: 'بعد الصلاة', id: 25 },
+  { label: 'الاستخارة', id: 26 },
+  { label: 'الركوب', id: 95 },
+  { label: 'السفر', id: 96 },
+  { label: 'المطر', id: 64 },
+  { label: 'الهم والحزن', id: 34 },
+  { label: 'الكرب', id: 35 },
+  { label: 'الغضب', id: 82 },
+  { label: 'عيادة المريض', id: 49 },
+  { label: 'العطاس', id: 77 },
+  { label: 'كفارة المجلس', id: 85 },
+  { label: 'الاستغفار', id: 129 },
+];
+
 export function HisnIndexPage() {
   const { data, retry } = useHisn();
   const query = useSignal('');
@@ -107,6 +135,32 @@ export function HisnIndexPage() {
             <p class="hisn-empty">جرّب كلمة أخرى، مثل: النوم أو الطعام أو المريض.</p>
           )}
         </section>
+      )}
+
+      {data && !hits && (
+        <nav class="hisn-quick" aria-labelledby="hisn-quick-title">
+          <h2 class="hisn-group-title" id="hisn-quick-title">
+            فهرس سريع
+          </h2>
+          <ul class="hisn-chips">
+            {QUICK.filter((q) => data.chapters[String(q.id)]).map((q) => (
+              <li key={q.id}>
+                <a class="hisn-chip" href={`/azkar/hisn/${q.id}`}>
+                  {q.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul class="hisn-chips hisn-jumps" aria-label="أقسام الكتاب">
+            {data.groups.map((g) => (
+              <li key={g.id}>
+                <a class="hisn-chip is-group" href={`#hisn-${g.id}`}>
+                  {g.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
 
       {data &&

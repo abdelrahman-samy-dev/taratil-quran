@@ -74,8 +74,5 @@ export function skyPhase(next: PrayerKey, minsLeft: number): SkyPhase {
   }
 }
 
-export function greetingFor(phase: SkyPhase): string {
-  if (phase === 'dawn' || phase === 'morning') return 'صباح الخير';
-  if (phase === 'noon' || phase === 'golden') return 'طاب يومك';
-  return 'مساء الخير';
-}
+/** The greeting on the home screen: the Islamic greeting at any hour. */
+export const GREETING = 'السلام عليكم ورحمة الله وبركاته';

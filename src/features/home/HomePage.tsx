@@ -10,7 +10,7 @@ import { chapter, chapterAtPage, juzAtPage, parseKey, surahText } from '../../qu
 import { prefs } from '../../state/prefs';
 import { lastRead, streak, todayLog, werdTarget } from '../../state/progress';
 import { ArchLattice, Khatam, StarRule } from '../../ui/art/Ornaments';
-import { greetingFor, skyPhase, type SkyPhase } from '../../ui/art/sky';
+import { GREETING, skyPhase, type SkyPhase } from '../../ui/art/sky';
 import { Skyline, skyStyle } from '../../ui/art/Skyline';
 import { SHELVES } from '../../audio/featured';
 import { Timeline } from '../../audio/Timeline';
@@ -158,7 +158,7 @@ function HomeHero({ season }: { season?: Season }) {
     >
       {season && <SeasonDecor season={season} />}
       <div class="hero-copy">
-        <p class="hero-greet hand">{greetingFor(phase)}</p>
+        <p class="hero-greet hand">{GREETING}</p>
         <h1 class="hero-date">{hijriDate(date, prefs.value.hijriAdjust).replace(/ (هـ)$/, '\u00a0$1')}</h1>
         <p class="hero-sub">{gregorianDate(date)}</p>
         <a href="/prayer" class="hero-prayer">

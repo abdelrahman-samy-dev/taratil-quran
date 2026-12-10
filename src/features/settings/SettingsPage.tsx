@@ -175,7 +175,8 @@ function AppearanceSection() {
           value={p.theme}
           onChange={(v) => setPref('theme', v)}
           options={[
-            { value: 'system', label: 'تلقائي', hint: 'حسب الجهاز', art: <ThemeArt t="system" /> },
+            { value: 'prayer', label: 'مع الصلاة', hint: 'داكن من المغرب إلى الفجر', art: <ThemeArt t="prayer" /> },
+            { value: 'system', label: 'الجهاز', hint: 'يتبع إعداد الجهاز', art: <ThemeArt t="system" /> },
             { value: 'light', label: 'فاتح', hint: 'للنهار', art: <ThemeArt t="light" /> },
             { value: 'dark', label: 'داكن', hint: 'مريح ليلاً', art: <ThemeArt t="dark" /> },
             { value: 'amoled', label: 'أسود', hint: 'يوفّر البطارية', art: <ThemeArt t="amoled" /> },
