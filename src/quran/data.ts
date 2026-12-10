@@ -64,6 +64,55 @@ export interface MushafPageData {
 
 export const mushafPage = (p: number) => fetchJSON<MushafPageData>(`/data/mushaf/${p}.json`);
 
+/** Warsh and Qalun (both from Nafi'), printed by the King Fahd Complex. */
+export type OtherRiwaya = 'warsh' | 'qalun';
+
+export const RIWAYAT: { id: 'hafs' | OtherRiwaya; name: string; short: string }[] = [
+  { id: 'hafs', name: 'حفص عن عاصم', short: 'حفص' },
+  { id: 'warsh', name: 'ورش عن نافع', short: 'ورش' },
+  { id: 'qalun', name: 'قالون عن نافع', short: 'قالون' },
+];
+
+const riwayaOf = (id: string) => RIWAYAT.find((r) => r.id === id) ?? RIWAYAT[0];
+export const riwayaName = (id: string) => riwayaOf(id).name;
+export const riwayaShort = (id: string) => riwayaOf(id).short;
+
+/**
+ * A page of the Warsh or Qalun mushaf (scripts/build-riwayat.mjs). Same page numbers,
+ * juz and surah starts as the Hafs mushaf; ayah numbers follow the later Madani count.
+ * Words are Unicode text for the Complex's font of that narration.
+ */
+export interface RiwayaPageData {
+  p: number;
+  juz: number;
+  hizb: number;
+  /** Ayah keys on this page, in this narration's count. */
+  k: string[];
+  /** The Hafs keys each ayah covers (for tafsir, bookmarks and links). */
+  h: string[][];
+  /** Full text of the ayat that run on from or onto another page, by index. */
+  x: Record<number, string>;
+  l: (
+    | { n: number; t: 'a'; w: [text: string, verseIndex: number, isEnd: 0 | 1][] }
+    | { n: number; t: 's'; s: number }
+    | { n: number; t: 'b'; s: number; x: string }
+  )[];
+}
+
+export const riwayaPage = (r: OtherRiwaya, p: number) => fetchJSON<RiwayaPageData>(`/data/riwayat/${r}/${p}.json`);
+
+/** The text of one ayah of a narration page, as printed (pause signs included, no number). */
+export function riwayaAyahText(d: RiwayaPageData, index: number): string {
+  if (d.x[index]) return d.x[index];
+  const words: string[] = [];
+  for (const l of d.l) if (l.t === 'a') for (const [w, v, end] of l.w) if (v === index && !end) words.push(w);
+  return words.join(' ');
+}
+
+/** Indexes of the ayat on this page that cover a Hafs key (Ayat al-Kursi is two ayat in the Madani count). */
+export const riwayaIndexesOfHafs = (d: RiwayaPageData, hafsKey: string) =>
+  d.h.flatMap((h, i) => (h.includes(hafsKey) ? [i] : []));
+
 /** Parse "2:255" */
 export function parseKey(key: string): [surah: number, ayah: number] {
   const [s, a] = key.split(':').map(Number);

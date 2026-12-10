@@ -1,9 +1,19 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
-import { chapter, mushafPage, type MushafPageData } from '../../quran/data';
+import { chapter, mushafPage, type MushafPageData, type OtherRiwaya, type RiwayaPageData, riwayaIndexesOfHafs, riwayaName, riwayaPage } from '../../quran/data';
 import { prefs, resolvedTheme } from '../../state/prefs';
-import { type FontKind, type TajweedLook, fontFamily, isFontReady, loadPageFont, tajweedPalette } from './fonts';
+import {
+  type FontKind,
+  type TajweedLook,
+  fontFamily,
+  isFontReady,
+  isRiwayaFontReady,
+  loadPageFont,
+  loadRiwayaFont,
+  riwayaFontFamily,
+  tajweedPalette,
+} from './fonts';
 import './page.css';
 
 interface Props {
@@ -11,6 +21,8 @@ interface Props {
   /** Verse keys to highlight as selected (tapped) / being recited. */
   selected?: string | null;
   playing?: string | null;
+  /** A Hafs key to highlight (from a link) when the page is in another narration. */
+  hafsSelected?: string | null;
   onAyah?: (key: string, page: number) => void;
   side?: 'right' | 'left' | 'single';
 }
@@ -30,8 +42,47 @@ export function mushafFont(): { kind: FontKind; look: TajweedLook } {
   return { kind, look };
 }
 
+/** One page of the mushaf, in the narration chosen in the settings. */
+export function PageView(props: Props) {
+  const r = prefs.value.mushafRiwaya;
+  return r === 'hafs' ? <HafsPageView {...props} /> : <RiwayaPageView {...props} riwaya={r} />;
+}
+
+/**
+ * Fit: measure natural line widths at 100px, then scale so the widest line fills the page.
+ * Lines close to the widest are justified; short ones (a surah's last line) stay centred.
+ */
+function useFitLines(box: { current: HTMLDivElement | null }, ready: boolean, page: number, deps: unknown[]) {
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!ready || !el) return;
+    const fit = () => {
+      const lines = [...el.querySelectorAll<HTMLElement>('.ln-a')];
+      if (!lines.length) return;
+      el.style.setProperty('--fs', '100px');
+      el.classList.add('measuring');
+      const widths = lines.map((l) => {
+        let w = (parseFloat(getComputedStyle(l).columnGap) || 0) * (l.children.length - 1);
+        for (const c of l.children) w += (c as HTMLElement).getBoundingClientRect().width;
+        return w;
+      });
+      el.classList.remove('measuring');
+      const avail = el.clientWidth - parseFloat(getComputedStyle(el).paddingInlineStart) * 2;
+      const max = Math.max(...widths);
+      const ratio = page <= 2 ? FULL_LINE_RATIO : max / 100;
+      const fs = Math.max(10, Math.min(64, (avail / ratio) * 0.985));
+      el.style.setProperty('--fs', `${fs}px`);
+      lines.forEach((l, i) => l.classList.toggle('j', page > 2 && widths[i] / max > 0.8));
+    };
+    fit();
+    const ro = new ResizeObserver(() => fit());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ready, page, ...deps]);
+}
+
 /** One mushaf page rendered with its own QCF font, fitted to the available width. */
-export function PageView({ page, selected, playing, onAyah, side = 'single' }: Props) {
+function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Props) {
   const { kind, look } = mushafFont();
   const data = useSignal<MushafPageData | null>(null);
   const fontReady = useSignal(isFontReady(page, kind, look));
@@ -70,33 +121,7 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
     };
   }, [hasBasmala, kind, look]);
 
-  // Fit: measure natural line widths at 100px, then scale so the widest line fills the page.
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!ready || !el) return;
-    const fit = () => {
-      const lines = [...el.querySelectorAll<HTMLElement>('.ln-a')];
-      if (!lines.length) return;
-      el.style.setProperty('--fs', '100px');
-      el.classList.add('measuring');
-      const widths = lines.map((l) => {
-        let w = 0;
-        for (const c of l.children) w += (c as HTMLElement).getBoundingClientRect().width;
-        return w;
-      });
-      el.classList.remove('measuring');
-      const avail = el.clientWidth - parseFloat(getComputedStyle(el).paddingInlineStart) * 2;
-      const max = Math.max(...widths);
-      const ratio = page <= 2 ? FULL_LINE_RATIO : max / 100;
-      const fs = Math.max(10, Math.min(64, (avail / ratio) * 0.985));
-      el.style.setProperty('--fs', `${fs}px`);
-      lines.forEach((l, i) => l.classList.toggle('j', page > 2 && widths[i] / max > 0.8));
-    };
-    fit();
-    const ro = new ResizeObserver(() => fit());
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ready, page, kind, look]);
+  useFitLines(box, ready, page, [kind, look]);
 
   const d = data.value;
   const family = fontFamily(page, kind, look);
@@ -186,9 +211,114 @@ export function PageView({ page, selected, playing, onAyah, side = 'single' }: P
   );
 }
 
+/** One page of the Warsh or Qalun mushaf, in the Complex's Unicode font for that narration. */
+function RiwayaPageView({ page, selected, hafsSelected, onAyah, side = 'single', riwaya }: Props & { riwaya: OtherRiwaya }) {
+  const data = useSignal<RiwayaPageData | null>(null);
+  const fontReady = useSignal(isRiwayaFontReady(riwaya));
+  const failed = useSignal(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let alive = true;
+    failed.value = false;
+    data.value = null;
+    riwayaPage(riwaya, page)
+      .then((d) => alive && (data.value = d))
+      .catch(() => alive && (failed.value = true));
+    loadRiwayaFont(riwaya)
+      .then(() => alive && (fontReady.value = true))
+      .catch(() => alive && (failed.value = true));
+    return () => {
+      alive = false;
+    };
+  }, [page, riwaya]);
+
+  const d = data.value;
+  const ready = !!d && fontReady.value;
+  useFitLines(box, ready, page, [riwaya]);
+
+  // A Hafs key from a link highlights the ayat of this narration that cover it.
+  const fromLink = d && hafsSelected ? riwayaIndexesOfHafs(d, hafsSelected) : [];
+
+  const onClick = (e: MouseEvent) => {
+    const w = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
+    if (!w || !d || !onAyah) return;
+    onAyah(d.k[Number(w.dataset.v)], page);
+  };
+
+  return (
+    <article
+      class={`mp-page mp-${side}${ready ? ' ready' : ''}${page <= 2 ? ' opening' : ''}`}
+      aria-label={`صفحة ${arNum(page)} برواية ${riwayaName(riwaya)}`}
+      data-page={page}
+      data-riwaya={riwaya}
+    >
+      <header class="mp-page-head" aria-hidden="true">
+        {d && (
+          <>
+            <span>سورة {chapter(Number(d.k[0]?.split(':')[0] ?? 1)).ar}</span>
+            <span>الجزء {arNum(d.juz)}</span>
+          </>
+        )}
+      </header>
+      <div class="mp-lines riwaya" ref={box} onClick={onClick} style={{ fontFamily: `${riwayaFontFamily(riwaya)}, var(--font-quran)` }}>
+        {failed.value ? (
+          <div class="mp-failed">
+            <p>تعذر تحميل الصفحة. تحقق من الاتصال بالإنترنت.</p>
+          </div>
+        ) : !ready || !d ? (
+          <div class="mp-skeleton" aria-busy="true" aria-label="جارٍ تحميل الصفحة">
+            {Array.from({ length: page <= 2 ? 8 : 15 }, (_, i) => (
+              <div key={i} class="skeleton-line" />
+            ))}
+          </div>
+        ) : (
+          d.l.map((line) => {
+            if (line.t === 's') {
+              return (
+                <div key={line.n} class="ln ln-s" role="heading" aria-level={2}>
+                  <span class="surah-frame">سورة {chapter(line.s).ar}</span>
+                </div>
+              );
+            }
+            if (line.t === 'b') {
+              return (
+                <div key={line.n} class="ln ln-b">
+                  {line.x}
+                </div>
+              );
+            }
+            return (
+              <div key={line.n} class="ln ln-a">
+                {line.w.map(([text, vi, end], i) => {
+                  const key = d.k[vi];
+                  const cls = `w${end ? ' end' : ''}${key === selected || fromLink.includes(vi) ? ' sel' : ''}`;
+                  return (
+                    <span key={i} class={cls} data-v={vi}>
+                      {text}
+                    </span>
+                  );
+                })}
+              </div>
+            );
+          })
+        )}
+      </div>
+      <footer class="mp-page-foot">
+        <span class="mp-page-num">{arNum(page)}</span>
+      </footer>
+    </article>
+  );
+}
+
 /** Warm the cache for a page we are likely to open next. */
 export function prefetchPage(p: number): void {
   if (p < 1 || p > 604) return;
+  const r = prefs.value.mushafRiwaya;
+  if (r !== 'hafs') {
+    void riwayaPage(r, p).catch(() => {});
+    return;
+  }
   void mushafPage(p).catch(() => {});
   const { kind, look } = mushafFont();
   void loadPageFont(p, kind, look).catch(() => {});

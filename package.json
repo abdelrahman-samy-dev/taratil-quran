@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "data:quran": "node scripts/build-quran-data.mjs",
+    "data:riwayat": "node scripts/build-riwayat.mjs",
     "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
