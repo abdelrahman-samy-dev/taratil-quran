@@ -1,7 +1,8 @@
 /**
  * The Arabic hadith books offered by hadith-api, with metadata the API does not
- * provide in Arabic. Counts follow each edition's own numbering (last hadith
- * number); sizes were measured from the jsDelivr files (gzip / decoded).
+ * provide in Arabic, plus «رياض الصالحين», which ships with the app. Counts
+ * follow each edition's own numbering (last hadith number); sizes were
+ * measured from the served files (gzip / decoded).
  */
 export interface BookInfo {
   slug: string;
@@ -21,6 +22,10 @@ export interface BookInfo {
   altNumbering?: string;
   /** Text uses Persian forms of yeh/kaf that need converting. */
   persianLetters?: boolean;
+  /** Shipped with the app instead of hadith-api: path of its JSON under /data/. */
+  local?: string;
+  /** Edition and licence, shown under the title (books not from hadith-api). */
+  credit?: { edition: string; source: string; sourceUrl: string; license: string; licenseUrl: string };
 }
 
 export const BOOKS: BookInfo[] = [
@@ -101,6 +106,26 @@ export const BOOKS: BookInfo[] = [
     gzBytes: 298_589,
     rawBytes: 2_008_602,
     group: 'other',
+  },
+  {
+    // scripts/build-riyad.mjs → public/data/riyad.json (al-Arnaʾūṭ's numbering).
+    slug: 'riyad',
+    name: 'رياض الصالحين',
+    short: 'رياض الصالحين',
+    compiler: 'الإمام النووي',
+    died: 676,
+    count: 1896,
+    gzBytes: 268_386,
+    rawBytes: 1_164_624,
+    group: 'other',
+    local: '/data/riyad.json',
+    credit: {
+      edition: 'بتحقيق شعيب الأرنؤوط، الطبعة الثالثة (١٤١٩هـ)',
+      source: 'OpenITI',
+      sourceUrl: 'https://zenodo.org/records/17767721',
+      license: 'CC BY-NC-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar',
+    },
   },
   {
     slug: 'nawawi',

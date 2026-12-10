@@ -61,6 +61,16 @@ test.describe('حصن المسلم', () => {
     await expect(page.locator('#main h1.azkar-title')).not.toHaveText(title ?? '');
   });
 
+  test('each dhikr shows the book\'s takhrij, folded, without counting the tap', async ({ page }) => {
+    await page.goto('/azkar/hisn/1');
+    const card = page.locator('.zekr').first();
+    const src = card.locator('.zekr-src');
+    await expect(src.locator('summary')).toHaveText('التخريج');
+    await src.locator('summary').click();
+    await expect(src).toContainText('البخاري مع الفتح');
+    await expect(card.locator('.zekr-num')).toHaveText('١');
+  });
+
   test('the quick index opens a daily chapter in one tap', async ({ page }) => {
     await page.goto('/azkar/hisn');
     await page.getByRole('link', { name: 'السفر', exact: true }).click();
@@ -207,5 +217,30 @@ test.describe('تقليب الصفحات', () => {
     await touch('touchEnd');
     await expect(page.locator('.mp-page[data-page="51"]')).toBeVisible();
     await expect(page).toHaveURL(/\/mushaf\/51/);
+  });
+});
+
+test.describe('رياض الصالحين', () => {
+  test('opens the book, jumps to a hadith number and searches a word', async ({ page }) => {
+    await page.goto('/hadith');
+    await page.getByRole('link', { name: /رياض الصالحين/ }).click();
+    await expect(page).toHaveURL(/\/hadith\/riyad$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'رياض الصالحين' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /باب الإخلاص وإحضار النية/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.hadith-card').first()).toContainText('إنما الأعمال بالنيات');
+
+    await page.getByRole('button', { name: 'انتقال إلى رقم' }).click();
+    await page.getByLabel(/رقم الحديث/).fill('681');
+    await page.getByRole('button', { name: 'انتقال', exact: true }).click();
+    const card = page.locator('#h-680');
+    await expect(card).toHaveAttribute('aria-label', 'رياض الصالحين، الحديث ٦٨١');
+    await expect(card).toContainText('دعه فإن الحياء من الإيمان');
+    await expect(card).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'كتاب الأدب' })).toBeVisible();
+
+    // The text has no tashkeel; a query with it still matches.
+    await page.getByRole('searchbox', { name: 'البحث في رياض الصالحين' }).fill('الْحَيَاءُ');
+    await expect(page.getByRole('status').filter({ hasText: /^[٠-٩]+ نتيجة لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.hadith-card mark').first()).toHaveText('الحياء');
   });
 });

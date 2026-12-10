@@ -68,7 +68,7 @@ export const HadithCard = memo(function HadithCard({ hadith: h, index, info, sec
           </button>
         </span>
       </header>
-      <p class="hadith-text" lang="ar">
+      <p class={`hadith-text${info.local ? ' hd-paras' : ''}`} lang="ar">
         {parts ? parts.map((p, i) => (p.hit ? <mark key={i}>{p.t}</mark> : p.t)) : text}
       </p>
       {grades.length > 0 && (
