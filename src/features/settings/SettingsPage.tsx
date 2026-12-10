@@ -449,6 +449,20 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'شرح أسماء الله الحسنى',
+    who: (
+      <span class="set-credit-links">
+        <span>«شأن الدعاء» لأبي سليمان الخطابي</span>
+        <a href="https://github.com/OpenITI/0400AH/blob/master/data/0388AbuSulaymanKhattabi/0388AbuSulaymanKhattabi.ShanDuca/0388AbuSulaymanKhattabi.ShanDuca.Shamela0095700-ara1" target="_blank" rel="noopener noreferrer">
+          OpenITI
+        </a>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">
+          <bdi>CC BY-NC-SA 4.0</bdi>
+        </a>
+      </span>
+    ),
+  },
+  {
     what: 'مواقيت الصلاة',
     who: (
       <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener noreferrer">

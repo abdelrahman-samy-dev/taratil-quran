@@ -37,7 +37,7 @@ test.describe('core screens', () => {
   test('every route renders without errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    for (const path of ['/', '/mushaf', '/listen', '/tafsir', '/azkar', '/azkar/hisn', '/azkar/hisn/68', '/prayer', '/qibla', '/tasbeeh', '/radio', '/hadith', '/werd', '/search', '/settings']) {
+    for (const path of ['/', '/mushaf', '/listen', '/tafsir', '/azkar', '/azkar/hisn', '/azkar/hisn/68', '/prayer', '/qibla', '/tasbeeh', '/asma', '/radio', '/hadith', '/werd', '/search', '/settings']) {
       await page.goto(path);
       await expect(page.locator('#main')).toBeVisible();
       await expect(page.locator('#main h1, #main .mushaf-bar').first()).toBeVisible({ timeout: 15_000 });
@@ -75,6 +75,25 @@ test.describe('حصن المسلم', () => {
     await page.goto('/azkar/hisn');
     await page.getByRole('link', { name: 'السفر', exact: true }).click();
     await expect(page.locator('#main h1.azkar-title')).toHaveText('دعاء السفر');
+  });
+});
+
+test.describe('أسماء الله الحسنى', () => {
+  test('finds a name, opens its explanation and moves to the next name', async ({ page }) => {
+    await page.goto('/asma');
+    await expect(page.getByRole('heading', { level: 1, name: 'أسماء الله الحسنى' })).toBeVisible();
+    await expect(page.locator('.asma-card')).toHaveCount(100);
+    await page.getByRole('searchbox', { name: 'ابحث في الأسماء' }).fill('الرحمن');
+    const first = page.locator('.asma-card').first();
+    await expect(first).toContainText('الرَّحْمَنُ');
+    await first.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('.asma-detail-name')).toHaveText('الرَّحْمَنُ');
+    await expect(dialog).toContainText('ذو الرحمة الشاملة التي وسعت الخلق');
+    await dialog.locator('.asma-pager-btn.is-next').click();
+    await expect(dialog.locator('.asma-detail-name')).toHaveText('الرَّحِيمُ');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
 
