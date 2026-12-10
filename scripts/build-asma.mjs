@@ -264,10 +264,21 @@ const normalize = (s) =>
  * «[16]» and Qur'an references «[الأعراف/ 180]», and the square brackets the
  * editor puts around words supplied from other manuscripts (the words stay).
  * The old print convention of an undotted ya before hamza («شىء») and in «فى»
- * is written with the dotted ya. Nothing else is changed.
+ * is written with the dotted ya. Apart from the misprints in MISPRINTS,
+ * nothing else is changed.
  */
+
+/**
+ * Misprints in the digitised edition, corrected only with evidence from
+ * another copy of the same words.
+ * - 68 الأحد: «المنفرد بالمغنى» → «بالمعنى». al-Khattabi's sentence is quoted
+ *   with «المنفرد بالمعنى لا يشاركه فيه أحد» in الموسوعة العقدية (dorar.net/aqeeda/877),
+ *   and the pair «بالذات … بالمعنى» needs it.
+ */
+const MISPRINTS = [['المنفرد بالمغنى لا يشاركه', 'المنفرد بالمعنى لا يشاركه']];
+
 function cleanBlock(lines) {
-  return lines
+  const text = lines
     .map((l) => l.replace(/^(#|~~)\s?/, ''))
     .join(' ')
     .replace(/PageV\d+P\d+/g, ' ')
@@ -287,6 +298,7 @@ function cleanBlock(lines) {
     .replace(/ ([،؛:!؟])/g, '$1')
     .replace(/ \.(?!\.)/g, '.')
     .trim();
+  return MISPRINTS.reduce((t, [from, to]) => t.replace(from, to), text);
 }
 
 /** The chapter «تفسير هذه الأسماء» as cleaned entries: { nums: [2, 3], text }. */

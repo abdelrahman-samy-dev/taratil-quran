@@ -85,3 +85,11 @@ describe('searchAsma', () => {
     expect(searchAsma(names, 'شيء لا يوجد')).toEqual([]);
   });
 });
+
+describe('misprints', () => {
+  it('reads «المنفرد بالمعنى» in الأحد, as the sentence is quoted elsewhere', () => {
+    const ahad = names.find((x) => x.n === 68)!;
+    expect(ahad.text).toContain('والأحد: هو المنفرد بالمعنى لا يشاركه فيه أحد');
+    expect(source).not.toContain('بالمغنى');
+  });
+});
