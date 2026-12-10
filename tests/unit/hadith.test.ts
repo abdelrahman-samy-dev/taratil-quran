@@ -174,8 +174,8 @@ describe('grades', () => {
 });
 
 describe('catalog', () => {
-  it('lists the ten Arabic books with unique slugs', () => {
-    expect(BOOKS).toHaveLength(10);
-    expect(new Set(BOOKS.map((b) => b.slug)).size).toBe(10);
+  it('lists the eleven Arabic books with unique slugs', () => {
+    expect(BOOKS).toHaveLength(11);
+    expect(new Set(BOOKS.map((b) => b.slug)).size).toBe(11);
   });
 });

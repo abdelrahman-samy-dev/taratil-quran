@@ -200,3 +200,28 @@ test.describe('تقليب الصفحات', () => {
     await expect(page).toHaveURL(/\/mushaf\/51/);
   });
 });
+
+test.describe('رياض الصالحين', () => {
+  test('opens the book, jumps to a hadith number and searches a word', async ({ page }) => {
+    await page.goto('/hadith');
+    await page.getByRole('link', { name: /رياض الصالحين/ }).click();
+    await expect(page).toHaveURL(/\/hadith\/riyad$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'رياض الصالحين' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /باب الإخلاص وإحضار النية/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.hadith-card').first()).toContainText('إنما الأعمال بالنيات');
+
+    await page.getByRole('button', { name: 'انتقال إلى رقم' }).click();
+    await page.getByLabel(/رقم الحديث/).fill('681');
+    await page.getByRole('button', { name: 'انتقال', exact: true }).click();
+    const card = page.locator('#h-680');
+    await expect(card).toHaveAttribute('aria-label', 'رياض الصالحين، الحديث ٦٨١');
+    await expect(card).toContainText('دعه فإن الحياء من الإيمان');
+    await expect(card).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'كتاب الأدب' })).toBeVisible();
+
+    // The text has no tashkeel; a query with it still matches.
+    await page.getByRole('searchbox', { name: 'البحث في رياض الصالحين' }).fill('الْحَيَاءُ');
+    await expect(page.getByRole('status').filter({ hasText: /^[٠-٩]+ نتيجة لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.hadith-card mark').first()).toHaveText('الحياء');
+  });
+});

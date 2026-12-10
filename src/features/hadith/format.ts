@@ -19,12 +19,13 @@ export function compilerLine(b: BookInfo): string {
   return b.died ? `${b.compiler} (ت ${arNum(b.died)}هـ)` : b.compiler;
 }
 
-/** «كتاب الإيمان» for books with verified titles, otherwise «الكتاب ٣». */
+/** The book's own title (a باب), «كتاب الإيمان» for books with verified titles, otherwise «الكتاب ٣». */
 export function sectionLabel(slug: string, s: Section, index: number): string {
-  return sectionTitle(slug, s.id) ?? `الكتاب ${arNum(index + 1)}`;
+  return s.title ?? sectionTitle(slug, s.id) ?? `الكتاب ${arNum(index + 1)}`;
 }
 
 export function rangeLabel(s: Section): string {
+  if (s.end === s.start) return 'دون أحاديث مرقّمة';
   return s.first === s.last ? `الحديث ${num(s.first)}` : `الأحاديث ${num(s.first)}–${num(s.last)}`;
 }
 

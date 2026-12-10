@@ -420,6 +420,19 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط)',
+    who: (
+      <span class="set-credit-links">
+        <a href="https://zenodo.org/records/17767721" target="_blank" rel="noopener noreferrer">
+          OpenITI
+        </a>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">
+          <bdi>CC BY-NC-SA 4.0</bdi>
+        </a>
+      </span>
+    ),
+  },
+  {
     what: 'حصن المسلم',
     who: (
       <a href="https://www.hisnmuslim.com" target="_blank" rel="noopener noreferrer">
