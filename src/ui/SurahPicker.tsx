@@ -1,6 +1,6 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useMemo, useRef } from 'preact/hooks';
-import { arNum, normalizeArabic, parseArNum } from '../lib/arabic';
+import { arNum, normalizeArabic, parseArNum, plural } from '../lib/arabic';
 import { chapters, placeLabel, type Chapter } from '../quran/data';
 import { Icon } from './Icon';
 import { Sheet } from './Sheet';
@@ -59,7 +59,7 @@ export function SurahPicker({ open, onClose, onPick, current, title = 'اختر 
               <span class="surah-option-text">
                 <span class="picker-name display">سورة {c.ar}</span>
                 <span class="picker-meta">
-                  {placeLabel(c)} · {arNum(c.verses)} آية · صفحة {arNum(c.pages[0])}
+                  {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')} · صفحة {arNum(c.pages[0])}
                 </span>
               </span>
             </button>

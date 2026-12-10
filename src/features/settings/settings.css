@@ -192,9 +192,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.set-swatches:not(.set-shapes):not(.set-tones) .choice-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 @media (min-width: 720px) {
-  .set-swatches .choice-row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .set-swatches:not(.set-shapes):not(.set-tones) .choice-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .set-shapes .choice-row,
   .set-tones .choice-row {
@@ -268,6 +272,16 @@
   --sw-card: #0b0b0f;
   --sw-line: #2f2f39;
   --sw-pill: #f0c46a;
+}
+
+.sw-theme.t-prayer {
+  --sw-line: #94a3b8;
+  --sw-pill: #f0c46a;
+  background: linear-gradient(115deg, #fbeac2 50%, #171a45 50%);
+}
+
+.sw-theme.t-prayer .sw-card {
+  background: linear-gradient(115deg, #fffcf5 50%, #1a1925 50%);
 }
 
 .sw-theme.t-system {

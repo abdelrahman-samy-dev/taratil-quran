@@ -1,7 +1,8 @@
 import { computed, effect, signal } from '@preact/signals';
-import { persisted } from '../lib/storage';
+import { persisted, read } from '../lib/storage';
 
-export type Theme = 'system' | 'light' | 'dark' | 'amoled';
+/** 'prayer' = dark from Maghrib until Fajr at the prayer location, light otherwise. */
+export type Theme = 'prayer' | 'system' | 'light' | 'dark' | 'amoled';
 export type Shape = 'rounded' | 'sharp' | 'minimal';
 export type MushafTone = 'paper' | 'white' | 'sepia';
 
@@ -30,7 +31,7 @@ export interface Prefs {
 }
 
 export const DEFAULT_PREFS: Prefs = {
-  theme: 'system',
+  theme: 'prayer',
   shape: 'rounded',
   fontScale: 1,
   quranScale: 1,
@@ -57,8 +58,24 @@ if (typeof matchMedia !== 'undefined') {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => (systemDark.value = e.matches));
 }
 
+/** Last night/day answer for the 'prayer' theme; index.html reads the same cache before first paint. */
+export interface NightCache {
+  dark: boolean;
+  /** Valid until the next prayer time (ms). */
+  until: number;
+}
+
+const cached = read<NightCache | null>('night', null);
+
+/** Set by features/prayer/night.ts; null = no usable location yet (follow the device). */
+export const prayerNight = signal<boolean | null>(cached && Date.now() < cached.until ? cached.dark : null);
+
 export const resolvedTheme = computed<'light' | 'dark' | 'amoled'>(() => {
   const t = prefs.value.theme;
+  if (t === 'prayer') {
+    const night = prayerNight.value;
+    return (night ?? systemDark.value) ? 'dark' : 'light';
+  }
   if (t === 'system') return systemDark.value ? 'dark' : 'light';
   return t;
 });

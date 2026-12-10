@@ -11,6 +11,7 @@ import './styles/art.css';
 
 import { render } from 'preact';
 import { App } from './app';
+import { startPrayerNight } from './features/prayer/night';
 import { initAchievements } from './features/werd/achievements';
 import { updateReady } from './layout/UpdateBanner';
 import './state/prefs';
@@ -21,6 +22,7 @@ render(<App />, document.getElementById('app')!);
 (window as Window & { taratilReady?: () => void }).taratilReady?.();
 
 initAchievements();
+startPrayerNight();
 
 // Push notifications: keep the server in step with the settings (e.g. a new city).
 if (localStorage.getItem('taratil:notify')?.includes('"on":true')) {

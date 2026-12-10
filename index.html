@@ -205,7 +205,12 @@
       (function () {
         try {
           var p = JSON.parse(localStorage.getItem('taratil:prefs') || '{}');
-          var t = p.theme || 'system';
+          var t = p.theme || 'prayer';
+          if (t === 'prayer') {
+            // Dark from Maghrib until Fajr: the app caches the answer until the next prayer time.
+            var n = JSON.parse(localStorage.getItem('taratil:night') || 'null');
+            t = n && Date.now() < n.until ? (n.dark ? 'dark' : 'light') : 'system';
+          }
           if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           var d = document.documentElement;
           d.dataset.theme = t;

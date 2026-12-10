@@ -593,6 +593,60 @@
   outline: none;
 }
 
+.hisn-quick {
+  margin-top: 14px;
+}
+
+.hisn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hisn-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: calc(0.95rem * var(--font-scale));
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.hisn-chip:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.hisn-chip:active {
+  transform: scale(0.97);
+}
+
+.hisn-jumps {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.hisn-chip.is-group {
+  background: transparent;
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+
+.hisn-group {
+  scroll-margin-top: 80px;
+}
+
 .hisn-group-title {
   display: flex;
   align-items: baseline;

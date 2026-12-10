@@ -172,6 +172,11 @@
   font-size: 0.86em;
 }
 
+.ln-b.qcf {
+  font-size: 1em;
+  gap: 0.18em;
+}
+
 .mp-page.opening .mp-lines {
   padding-block: 8%;
 }

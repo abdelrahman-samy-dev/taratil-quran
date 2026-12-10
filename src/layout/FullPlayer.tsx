@@ -31,7 +31,7 @@ import {
 import { ReciterPicker } from '../audio/ReciterPicker';
 import { styleLabel } from '../audio/reciters';
 import { downloadState, downloadSurah, removeDownload } from '../audio/offline';
-import { arNum } from '../lib/arabic';
+import { arNum, plural } from '../lib/arabic';
 import { clock } from '../lib/format';
 import { chapter, parseKey, placeLabel, surahText, type SurahText } from '../quran/data';
 import { prefs } from '../state/prefs';
@@ -107,7 +107,7 @@ export function FullPlayer() {
             <div class="fp-title">
               <h2>سورة {c.ar}</h2>
               <p>
-                {placeLabel(c)} · {arNum(c.verses)} آية
+                {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
                 {timings.value && (
                   <span class={`tag ${exact ? 'tag-accent' : ''}`} title={exact ? 'مواضع الآيات من التسجيل نفسه' : 'تقدير حسب طول الآيات — اضغط على أي آية للانتقال إليها'}>
                     <Icon name={exact ? 'zap' : 'waveform'} size={11} /> {exact ? 'تظليل دقيق' : 'تظليل تقريبي'}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EDITIONS, resolveEdition } from '../../src/features/tafsir/editions';
+import { EDITIONS, cleanBookText, keepFirstOfRuns, resolveEdition } from '../../src/features/tafsir/editions';
 import { ayahWords, clampScale, nextHidden, paragraphs, preview, quotePieces } from '../../src/features/tafsir/text';
 
 describe('editions', () => {
@@ -8,6 +8,22 @@ describe('editions', () => {
     expect(resolveEdition('en.sahih').id).toBe('ar.muyassar');
     expect(resolveEdition(undefined).id).toBe('ar.muyassar');
     expect(new Set(EDITIONS.map((e) => e.id)).size).toBe(EDITIONS.length);
+  });
+
+  it('offers Ibn Kathir, al-Tabari and al-Sa\'di from tafsir_api', () => {
+    for (const id of ['ar.ibnkathir', 'ar.tabari', 'ar.saddi']) expect(resolveEdition(id).slug).toBeTruthy();
+  });
+
+  it('drops manuscript notes and placeholders from tafsir_api texts', () => {
+    expect(cleanBookText('وَبِهَا تُفْتَحُ [[في أ: "يفتتح".]] الْقِرَاءَةُ')).toBe('وَبِهَا تُفْتَحُ الْقِرَاءَةُ');
+    expect(cleanBookText('×')).toBe('');
+    expect(cleanBookText(' * ')).toBe('');
+    expect(cleanBookText(undefined)).toBe('');
+    expect(cleanBookText('سطر  \nسطر')).toBe('سطر\nسطر');
+  });
+
+  it('shows a passage that covers several ayat once', () => {
+    expect(keepFirstOfRuns(['أ', 'أ', 'أ', 'ب', '', 'ب', 'ج'])).toEqual(['أ', '', '', 'ب', '', '', 'ج']);
   });
 });
 
