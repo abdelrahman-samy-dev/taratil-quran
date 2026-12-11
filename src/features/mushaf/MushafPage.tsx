@@ -7,7 +7,7 @@ import meta from '../../data/quran-meta.json';
 import { arNum } from '../../lib/arabic';
 import { holdWakeLock } from '../../lib/device';
 import { persisted } from '../../lib/storage';
-import { chapterAtPage, mushafPage, parseKey, RIWAYAT, riwayaName, riwayaShort, surahText, TOTAL_PAGES } from '../../quran/data';
+import { chapterAtPage, mushafPage, parseKey, RIWAYAT, riwayaEdition, riwayaShort, surahText, TOTAL_PAGES } from '../../quran/data';
 import { prefs, setPref } from '../../state/prefs';
 import { bookmarks, dayLog, lastRead, markPageRead, werdTarget, todayLog } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
@@ -477,15 +477,13 @@ export default function MushafPage() {
         <div class="setting-block">
           <span class="setting-label">الرواية</span>
           <Segmented
+            scroll
             label="رواية المصحف"
             value={riwaya}
             options={RIWAYAT.map((r) => ({ value: r.id, label: r.short }))}
             onChange={(v) => setPref('mushafRiwaya', v)}
           />
-          <p class="setting-hint">
-            {riwayaName(riwaya)}
-            {hafs ? '' : '، بطبعة مجمع الملك فهد وعدّ الآي المدني الأخير'}
-          </p>
+          <p class="setting-hint">{riwayaEdition(riwaya)}</p>
         </div>
         <div class="setting-block">
           <span class="setting-label">لون الصفحة</span>

@@ -1,27 +1,33 @@
 #!/usr/bin/env node
 /**
- * Builds the Warsh and Qalun mushaf pages (both narrations of Nafi' al-Madani):
- *   public/data/riwayat/{warsh,qalun}/{1..604}.json
- *   public/fonts/riwayat/{warsh,qalun}.ttf
+ * Builds the mushaf pages of the six other narrations the King Fahd Complex publishes:
+ * Qalun and Warsh (Nafi'), al-Bazzi (Ibn Kathir), al-Duri and al-Susi (Abu 'Amr)
+ * and Shu'bah ('Asim):
+ *   public/data/riwayat/<key>/{1..604}.json
+ *   public/fonts/riwayat/<key>.ttf
  *   node scripts/build-riwayat.mjs
  *
  * Source: quran-ws/quran-text, pinned to one commit. It repackages the King Fahd
- * Complex's own Unicode releases (UthmanicWarsh / UthmanicQaloun v3.0, 2026) word
+ * Complex's own Unicode releases (v3.0, 2026; Duri V20, 2022) word
  * by word, with the line and page breaks of the Complex's Madinah printing, and maps
  * every ayah to the other narrations' counts. The text is the Complex's (used under
  * its terms: free, unmodified, credited); quran-ws's own work is CC BY 4.0.
  * The fonts are the Complex's, the exact files the text was checked against
  * (their SHA-256 is verified below).
  *
- * Both narrations use the later Madani count (6214 ayat, the basmala not counted).
+ * Each edition keeps its printed ayah count: later Madani for Qalun and Warsh (6214),
+ * Makki for al-Bazzi (6220, the Fatiha's basmala counted), first Madani for al-Duri
+ * (6217) and al-Susi (6218), Kufi for Shu'bah (6236, as Hafs). The count is pinned
+ * below so a change upstream fails the build.
  * Pages, juz and surah starts match our Hafs mushaf (checked below), so the app
  * keeps one page numbering; only ayah numbers differ, mapped through `h`.
  *
  * Page file: { p, juz, hizb, k: ayah keys in this narration's count,
  *   h: the Hafs keys each one covers, x: full text of the ayat the page cuts (by index), l: lines }.
  * Lines: 's' surah header, 'b' basmala (text in `x`), 'a' words [text, ayah index, isEnd].
- * The ayah-end sign is its own word: ۝ + the number, which the Complex's font draws
- * as the numbered ornament.
+ * The ayah-end sign is its own word: ۝ + the number, which the Complex's v3.0 fonts draw
+ * as the numbered ornament. al-Duri's older font (V20) draws the digits alone as the
+ * ornament and ۝ as a second, empty one, so its sign is the number only.
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -32,9 +38,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const COMMIT = 'c3b19838f0c46adc09be0b6a2c7db337052993a5';
 const BASE = `https://raw.githubusercontent.com/quran-ws/quran-text/${COMMIT}/data`;
 const RIWAYAT = [
-  { key: 'warsh', font: 'UthmanicWarsh-v-3.0.ttf' },
-  { key: 'qalun', font: 'UthmanicQaloun-v-3.0.ttf' },
+  { key: 'qalun', font: 'UthmanicQaloun-v-3.0.ttf', count: 6214, basmala: false },
+  { key: 'warsh', font: 'UthmanicWarsh-v-3.0.ttf', count: 6214, basmala: false },
+  { key: 'bazzi', font: 'UthmanicBazzi-v-3.0.ttf', count: 6220, basmala: true },
+  { key: 'duri', font: 'UthmanicDouri-V20.ttf', count: 6217, basmala: false, sign: '' },
+  { key: 'susi', font: 'UthmanicSousi-v-3.0.ttf', count: 6218, basmala: false },
+  { key: 'shubah', font: 'UthmanicShubah-v-3.0.ttf', count: 6236, basmala: true },
 ];
+const only = process.argv.slice(2);
 const PAGES = 604;
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const arNum = (n) => String(n).replace(/\d/g, (d) => AR[d]);
@@ -59,10 +70,14 @@ const JUZ_PAGES = [
 const mapCsv = (await get('ayah-map.csv', 'text')).trim().split(/\r?\n/);
 const head = mapCsv[0].split(',');
 
-for (const { key, font } of RIWAYAT) {
+for (const { key, font, count, basmala: basmalaCounted, sign = '۝' } of RIWAYAT) {
+  if (only.length && !only.includes(key)) continue;
   const m = await get(`mushaf/${key}.json`);
   check(m.mushaf.key === key, `${key}: wrong file`);
-  check(m.counting.ayah_count === 6214 && m.counting.basmalah_counted === false, `${key}: unexpected count`);
+  check(
+    m.counting.ayah_count === count && m.counting.basmalah_counted === basmalaCounted,
+    `${key}: count ${m.counting.ayah_count}, basmala counted ${m.counting.basmalah_counted}`,
+  );
   check(m.page_starts.length === PAGES, `${key}: ${m.page_starts.length} pages`);
 
   const fontBytes = await get(`fonts/${font}`, 'bin');
@@ -94,7 +109,7 @@ for (const { key, font } of RIWAYAT) {
       });
     }
   });
-  check(ayat.length === 6214, `${key}: ${ayat.length} ayat`);
+  check(ayat.length === count, `${key}: ${ayat.length} ayat`);
   const keyIndex = new Map(ayat.map((x, k) => [`${x.s}:${x.a}`, k]));
   const ayahOfWord = new Int32Array(W).fill(-1);
   ayat.forEach((x, k) => {
@@ -109,7 +124,7 @@ for (const { key, font } of RIWAYAT) {
     const c = row.split(',');
     const hafs = `${c[0]}:${c[1]}`;
     const [s, range] = c[col].split(':');
-    if (!range || range === '0') continue; // unnumbered here (the Fatiha's basmala)
+    if (!range || range === '0') continue; // unnumbered in this edition (the Fatiha's basmala)
     const [a, b = a] = range.split('-').map(Number);
     for (let n = a; n <= b; n++) {
       const k = `${s}:${n}`;
@@ -119,12 +134,17 @@ for (const { key, font } of RIWAYAT) {
   for (const x of ayat) check(toHafs.has(`${x.s}:${x.a}`), `${key}: ${x.s}:${x.a} has no Hafs counterpart`);
 
   const basmala = [0, 1, 2, 3].map(word).join(' ');
-  check(ayahOfWord[0] === -1 && ayahOfWord[4] === 0, `${key}: the Fatiha's basmala is not words 0-3`);
+  // The Fatiha's basmala is words 0-3: ayah 1 where it is counted, an unnumbered line where not.
+  check(
+    basmalaCounted ? ayahOfWord[0] === 0 && ayahOfWord[3] === 0 && ayahOfWord[4] === 1 : ayahOfWord[0] === -1 && ayahOfWord[4] === 0,
+    `${key}: the Fatiha's basmala is not words 0-3`,
+  );
   const surahStart = new Map(m.surahs.map((s) => [s.number === 1 ? 0 : m.ayah_starts[s.first_ayah], s]));
   const countBefore = (arr, w) => arr.filter((x) => x <= w).length;
   const pageOf = (w) => countBefore(m.page_starts, w);
-  const juzPages = m.juz_starts.map(pageOf);
-  const hizbPages = m.hizb_starts.map(pageOf);
+  // al-Bazzi's release marks no juz or hizb; its pages are the same, so the juz come from Hafs.
+  const juzPages = m.juz_starts ? m.juz_starts.map(pageOf) : JUZ_PAGES;
+  const hizbPages = m.hizb_starts?.map(pageOf);
   check(juzPages.join() === JUZ_PAGES.join(), `${key}: juz start pages differ from Hafs`);
 
   const out = join(ROOT, 'public', 'data', 'riwayat', key);
@@ -165,7 +185,7 @@ for (const { key, font } of RIWAYAT) {
         }
         const vi = index.get(ak);
         w.push([word(i), vi, 0]);
-        if (i === x.to) w.push([`۝${arNum(x.a)}`, vi, 1]);
+        if (i === x.to) w.push([sign + arNum(x.a), vi, 1]);
       }
       add({ t: 'a', w });
     });
@@ -184,7 +204,7 @@ for (const { key, font } of RIWAYAT) {
       p,
       // As printed in the margin: the juz and hizb that start on or before this page.
       juz: countBefore(juzPages, p),
-      hizb: countBefore(hizbPages, p),
+      ...(hizbPages && { hizb: countBefore(hizbPages, p) }),
       k: keys,
       h: keys.map((k) => toHafs.get(k)),
       x: cut,

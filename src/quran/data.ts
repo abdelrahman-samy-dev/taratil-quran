@@ -64,28 +64,39 @@ export interface MushafPageData {
 
 export const mushafPage = (p: number) => fetchJSON<MushafPageData>(`/data/mushaf/${p}.json`);
 
-/** Warsh and Qalun (both from Nafi'), printed by the King Fahd Complex. */
-export type OtherRiwaya = 'warsh' | 'qalun';
+/** The other narrations the King Fahd Complex prints, in the order of their readers. */
+export type OtherRiwaya = 'qalun' | 'warsh' | 'bazzi' | 'duri' | 'susi' | 'shubah';
 
-export const RIWAYAT: { id: 'hafs' | OtherRiwaya; name: string; short: string }[] = [
-  { id: 'hafs', name: 'حفص عن عاصم', short: 'حفص' },
-  { id: 'warsh', name: 'ورش عن نافع', short: 'ورش' },
-  { id: 'qalun', name: 'قالون عن نافع', short: 'قالون' },
+/** `count`: the ayah count the Complex's edition of that narration follows. */
+export const RIWAYAT: { id: 'hafs' | OtherRiwaya; name: string; short: string; count: string }[] = [
+  { id: 'hafs', name: 'حفص عن عاصم', short: 'حفص', count: 'الكوفي' },
+  { id: 'qalun', name: 'قالون عن نافع', short: 'قالون', count: 'المدني الأخير' },
+  { id: 'warsh', name: 'ورش عن نافع', short: 'ورش', count: 'المدني الأخير' },
+  { id: 'bazzi', name: 'البزي عن ابن كثير', short: 'البزي', count: 'المكي' },
+  { id: 'duri', name: 'الدوري عن أبي عمرو', short: 'الدوري', count: 'المدني الأول' },
+  { id: 'susi', name: 'السوسي عن أبي عمرو', short: 'السوسي', count: 'المدني الأول' },
+  { id: 'shubah', name: 'شعبة عن عاصم', short: 'شعبة', count: 'الكوفي' },
 ];
 
 const riwayaOf = (id: string) => RIWAYAT.find((r) => r.id === id) ?? RIWAYAT[0];
 export const riwayaName = (id: string) => riwayaOf(id).name;
 export const riwayaShort = (id: string) => riwayaOf(id).short;
+/** «حفص عن عاصم» or «ورش عن نافع، بطبعة مجمع الملك فهد وعدّ الآي المدني الأخير». */
+export const riwayaEdition = (id: string) => {
+  const r = riwayaOf(id);
+  return r.id === 'hafs' ? r.name : `${r.name}، بطبعة مجمع الملك فهد وعدّ الآي ${r.count}`;
+};
 
 /**
- * A page of the Warsh or Qalun mushaf (scripts/build-riwayat.mjs). Same page numbers,
- * juz and surah starts as the Hafs mushaf; ayah numbers follow the later Madani count.
+ * A page of another narration's mushaf (scripts/build-riwayat.mjs). Same page numbers,
+ * juz and surah starts as the Hafs mushaf; ayah numbers follow that edition's count.
  * Words are Unicode text for the Complex's font of that narration.
  */
 export interface RiwayaPageData {
   p: number;
   juz: number;
-  hizb: number;
+  /** Absent for al-Bazzi, whose release marks no hizb. */
+  hizb?: number;
   /** Ayah keys on this page, in this narration's count. */
   k: string[];
   /** The Hafs keys each ayah covers (for tafsir, bookmarks and links). */

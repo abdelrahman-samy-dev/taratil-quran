@@ -5,7 +5,7 @@ import { BANNERS } from '../../data/banners';
 import { RECITER_PHOTOS } from '../../data/photos';
 import { arNum } from '../../lib/arabic';
 import { hijriDate, timeOfDay } from '../../lib/format';
-import { RIWAYAT } from '../../quran/data';
+import { RIWAYAT, riwayaEdition } from '../../quran/data';
 import { DEFAULT_PREFS, prefs, setPref, type MushafTone, type Riwaya, type Shape, type Theme } from '../../state/prefs';
 import { Icon, type IconName } from '../../ui/Icon';
 import { PageHeader, Switch } from '../../ui/kit';
@@ -284,7 +284,7 @@ function ReadingSection() {
           options={RIWAYAT.map((r) => ({ value: r.id, label: r.name }))}
         />
         {p.mushafRiwaya !== 'hafs' && (
-          <p class="setting-hint">بطبعة مجمع الملك فهد وعدّ الآي المدني الأخير. ألوان التجويد ومتابعة التلاوة متاحة في رواية حفص.</p>
+          <p class="setting-hint">{riwayaEdition(p.mushafRiwaya)}. ألوان التجويد ومتابعة التلاوة متاحة في رواية حفص.</p>
         )}
       </div>
       {p.mushafRiwaya === 'hafs' && (
@@ -413,7 +413,7 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
-    what: 'مصحف ورش وقالون (النص والخطوط)',
+    what: 'مصاحف الروايات: قالون وورش والبزي والدوري والسوسي وشعبة (النص والخطوط)',
     who: (
       <span class="set-credit-links">
         <a href="https://qurancomplex.gov.sa" target="_blank" rel="noopener noreferrer">
