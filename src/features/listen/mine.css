@@ -1,0 +1,297 @@
+/* «تلاواتي»: downloads, playlists and recent plays */
+.mine-section {
+  margin-bottom: 26px;
+}
+
+.mine-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.mine .section-title {
+  margin: 0 0 12px;
+}
+
+.mine .mine-head .section-title {
+  margin-bottom: 2px;
+}
+
+.mine-sub {
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+.mine-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Recent: a shelf of small cards */
+.mine-recent {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 2px 8px;
+  margin-inline: -2px;
+  scroll-snap-type: x proximity;
+}
+
+.mine-recent::-webkit-scrollbar {
+  display: none;
+}
+
+.mine-recent li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.mine-recent-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 128px;
+  padding: 12px 8px 10px;
+  text-align: center;
+  color: inherit;
+}
+
+.mine-recent-card.on {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--saffron) 70%, transparent);
+}
+
+.mine-recent-name {
+  margin-top: 4px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.mine-recent-voice {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+/* Rows: one reciter's downloads, or one playlist */
+.mine-rows {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .mine-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mine-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+}
+
+.mine-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-align: start;
+}
+
+.mine-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+}
+
+.mine-row-text strong {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mine-row-text span {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.mine-chev {
+  color: var(--text-3);
+  flex: none;
+}
+
+.mine-tile {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+.mine-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+.mine-empty > .icon {
+  color: var(--primary);
+}
+
+.mine-empty p .icon {
+  vertical-align: -2px;
+}
+
+/* A running batch download */
+.mine-batch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.mine-detail .mine-batch {
+  margin: 0;
+}
+
+.mine-batch-text {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.mine-batch-text span {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.mine-batch-bar {
+  order: 3;
+  flex-basis: 100%;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.mine-batch-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width var(--fast);
+}
+
+/* Sheets: one reciter's downloads, one playlist */
+.mine-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mine-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mine-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 4px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.mine-item.on {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--saffron) 70%, transparent);
+}
+
+.mine-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  color: inherit;
+  text-align: start;
+}
+
+.mine-item-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong, var(--border));
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.mine-item-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.mine-item-text strong {
+  font-weight: 600;
+}
+
+.mine-item-text span {
+  font-size: 0.78rem;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mine-saved {
+  color: var(--primary);
+  flex: none;
+}
+
+.mine-item-edit {
+  display: flex;
+  flex: none;
+}
+
+.mine-add,
+.mine-danger {
+  align-self: flex-start;
+}

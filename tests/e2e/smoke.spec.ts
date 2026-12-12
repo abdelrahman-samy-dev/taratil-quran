@@ -303,3 +303,57 @@ test.describe('تعلّم القرآن', () => {
     await expect(page.getByRole('button', { name: 'تابع: الدرس ٣' })).toBeVisible();
   });
 });
+
+test.describe('تلاواتي', () => {
+  const MINSHAWI = 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/';
+
+  test.beforeEach(async ({ page }) => {
+    // The test checks the lists, not the sound: keep the recordings out of it.
+    await page.route(/\.mp3(\?|$)/, (r) => r.abort());
+    await page.addInitScript((server) => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', '1');
+      const entry = (surah: number) => ({
+        url: `${server}${String(surah).padStart(3, '0')}.mp3`,
+        title: 'x',
+        size: 1_000_000,
+        at: 1,
+        rec: 112,
+        surah,
+        name: 'محمد صديق المنشاوي',
+        style: 'حفص عن عاصم - مرتل',
+      });
+      localStorage.setItem('taratil:downloads', JSON.stringify([entry(1), entry(18)]));
+    }, MINSHAWI);
+  });
+
+  test('plays all downloads as one list, and builds a playlist from the surah list', async ({ page }) => {
+    await page.goto('/listen/mine');
+    await expect(page.locator('.mine-row', { hasText: 'المنشاوي' })).toContainText('سورتان');
+    await page.getByRole('button', { name: 'شغّل الكل' }).click();
+    await expect
+      .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('taratil:player:queue') ?? 'null')))
+      .toMatchObject({ title: 'كل المحمّل', index: 0, items: [{ rec: 112, surah: 1 }, { rec: 112, surah: 18 }] });
+
+    await page.getByRole('link', { name: 'القرّاء والسور' }).click();
+    await page.getByRole('button', { name: 'أضف سورة الكهف إلى قائمة' }).click();
+    const sheet = page.getByRole('dialog');
+    await sheet.getByLabel('اسم القائمة الجديدة').fill('ليلة الجمعة');
+    await sheet.getByRole('button', { name: 'قائمة جديدة' }).click();
+    await expect(page.getByText('أُنشئت قائمة «ليلة الجمعة»')).toBeVisible();
+
+    await page.getByRole('link', { name: /تلاواتي/ }).click();
+    await page.locator('.mine-row-main', { hasText: 'ليلة الجمعة' }).click();
+    await expect(page.getByRole('dialog').locator('.mine-item')).toHaveCount(1);
+    await expect(page.getByRole('dialog')).toContainText('سورة الكهف');
+  });
+
+  test('offline, a surah that was not downloaded does not try to play', async ({ page, context }) => {
+    await page.goto('/listen');
+    await expect(page.getByRole('button', { name: 'أضف سورة البقرة إلى قائمة' })).toBeVisible({ timeout: 20_000 });
+    await context.setOffline(true);
+    await page.getByRole('button', { name: 'تشغيل سورة البقرة' }).click();
+    await expect(page.getByText(/غير محمّلة، والجهاز غير متصل بالإنترنت/)).toBeVisible();
+    await context.setOffline(false);
+  });
+});

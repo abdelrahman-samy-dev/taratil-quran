@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import {
   RATES,
   playSurah,
+  queue,
   ayahLoop,
   changeRecitation,
   currentAyah,
@@ -30,7 +31,9 @@ import {
 } from '../audio/player';
 import { ReciterPicker } from '../audio/ReciterPicker';
 import { styleLabel } from '../audio/reciters';
-import { downloadState, downloadSurah, removeDownload } from '../audio/offline';
+import { AddToListSheet } from '../audio/AddToList';
+import type { QueueItem } from '../audio/library';
+import { downloadRecitation, downloadState, removeDownload } from '../audio/offline';
 import { arNum, plural } from '../lib/arabic';
 import { clock } from '../lib/format';
 import { chapter, parseKey, placeLabel, surahText, type SurahText } from '../quran/data';
@@ -46,6 +49,7 @@ export function FullPlayer() {
   const open = fullPlayerOpen.value && t?.kind === 'surah';
   const text = useSignal<SurahText | null>(null);
   const pickReciter = useSignal(false);
+  const adding = useSignal<QueueItem | null>(null);
   const sleepMenu = useSignal(false);
   const loopMenu = useSignal<number | null>(null);
   const viewPage = useSignal(0);
@@ -114,10 +118,15 @@ export function FullPlayer() {
                   </span>
                 )}
               </p>
+              {queue.value && (
+                <p class="fp-queue">
+                  <Icon name="list" size={13} /> {queue.value.title}، السورة {arNum(queue.value.index + 1)} من {arNum(queue.value.items.length)}
+                </p>
+              )}
             </div>
             <button
               class="icon-btn"
-              onClick={() => (dl === 'done' ? removeDownload(t.url) : downloadSurah(t.url, `سورة ${c.ar} - ${t.recitation.name}`))}
+              onClick={() => (dl === 'done' ? removeDownload(t.url) : downloadRecitation(t.recitation, t.surah))}
               aria-label={dl === 'done' ? 'حذف التحميل' : 'تحميل للاستماع بدون إنترنت'}
               title={dl === 'done' ? 'محمّلة — اضغط للحذف' : 'تحميل للاستماع بدون إنترنت'}
               disabled={typeof dl === 'number'}
@@ -271,6 +280,9 @@ export function FullPlayer() {
                   <Icon name="repeatOne" size={14} /> كرر الآية
                 </button>
               )}
+              <button class="chip" onClick={() => (adding.value = { rec: t.recitation.id, surah: t.surah })}>
+                <Icon name="listPlus" size={14} /> أضف إلى قائمة
+              </button>
             </div>
           </footer>
         </div>
@@ -345,6 +357,7 @@ export function FullPlayer() {
           ))}
         </div>
       </Sheet>
+      <AddToListSheet item={adding.value} onClose={() => (adding.value = null)} />
     </>
   );
 }

@@ -1,7 +1,9 @@
 import { photoFor } from '../../data/photos';
 import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
-import { downloadState, downloadSurah, removeDownload } from '../../audio/offline';
+import { AddToListSheet } from '../../audio/AddToList';
+import type { QueueItem } from '../../audio/library';
+import { downloadRecitation, downloadState, removeDownload } from '../../audio/offline';
 import {
   currentAyah,
   fullPlayerOpen,
@@ -32,6 +34,7 @@ import { CoverBadge } from '../../ui/art/Cover';
 import { starOutline } from '../../ui/art/Ornaments';
 import { Icon } from '../../ui/Icon';
 import { ErrorState, PageHeader, Segmented } from '../../ui/kit';
+import { ListenTabs } from './ListenTabs';
 import './listen.css';
 
 const STAR = starOutline(20, 20, 18.5, 0.8);
@@ -42,6 +45,7 @@ export default function ListenPage() {
   const pick = useSignal(false);
   const q = useSignal('');
   const filter = useSignal<Filter>('all');
+  const adding = useSignal<QueueItem | null>(null);
 
   useEffect(() => {
     void loadRecitations().catch(() => {});
@@ -74,6 +78,7 @@ export default function ListenPage() {
         title="الاستماع للقرآن"
         subtitle="أكثر من مئتي قارئ بتسجيلاتهم الكاملة، والآية تتظلل أمامك مع التلاوة"
       />
+      <ListenTabs current="all" />
 
       <div class="listen-top">
         <button class="reciter-card" onClick={() => (pick.value = true)} aria-haspopup="dialog">
@@ -184,8 +189,18 @@ export default function ListenPage() {
                 </button>
                 {available && rec && (
                   <button
+                    class="icon-btn"
+                    onClick={() => (adding.value = { rec: rec.id, surah: c.id })}
+                    aria-label={`أضف سورة ${c.ar} إلى قائمة`}
+                    title="أضف إلى قائمة"
+                  >
+                    <Icon name="listPlus" size={18} />
+                  </button>
+                )}
+                {available && rec && (
+                  <button
                     class={`icon-btn dl-btn${dl === 'done' ? ' on' : ''}`}
-                    onClick={() => (dl === 'done' ? removeDownload(url) : downloadSurah(url, `سورة ${c.ar} - ${rec.name}`))}
+                    onClick={() => (dl === 'done' ? removeDownload(url) : downloadRecitation(rec, c.id))}
                     disabled={typeof dl === 'number'}
                     aria-label={dl === 'done' ? `حذف تحميل سورة ${c.ar}` : `تحميل سورة ${c.ar} للاستماع بدون إنترنت`}
                     title={dl === 'done' ? 'محمّلة — اضغط للحذف' : 'تحميل للاستماع بدون إنترنت'}
@@ -212,6 +227,8 @@ export default function ListenPage() {
           )}
         </ul>
       )}
+
+      <AddToListSheet item={adding.value} onClose={() => (adding.value = null)} />
 
       <ReciterPicker
         open={pick.value}
