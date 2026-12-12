@@ -274,3 +274,32 @@ test.describe('رياض الصالحين', () => {
     await expect(page.locator('.hadith-card mark').first()).toHaveText('الحياء');
   });
 });
+
+test.describe('تعلّم القرآن', () => {
+  test.beforeEach(async ({ page }) => {
+    // Only the embed address is checked: keep YouTube itself out of the test.
+    await page.route(/youtube-nocookie\.com|ytimg\.com/, (r) => r.abort());
+  });
+
+  test('opens a course, plays the first lesson and remembers where to continue', async ({ page }) => {
+    await page.goto('/learn');
+    await page.getByRole('tab', { name: 'المتون' }).click();
+    await expect(page.locator('.learn-matn')).toHaveCount(5);
+    await page.getByRole('tab', { name: 'تجويد رواية حفص' }).click();
+    await page.locator('a.learn-card[href="/learn/jazariyya-swaid"]').click();
+    await expect(page).toHaveURL(/\/learn\/jazariyya-swaid$/);
+
+    await page.getByRole('button', { name: 'ابدأ الدرس الأول' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/);
+    await expect(dialog).toContainText('الدرس ١ من');
+    await dialog.getByRole('button', { name: 'الدرس التالي' }).click();
+    await expect(dialog).toContainText('الدرس ٢ من');
+    await page.keyboard.press('Escape');
+
+    await expect(page.getByRole('button', { name: 'تابع: الدرس ٣' })).toBeVisible();
+    await expect(page.locator('.learn-lesson.seen')).toHaveCount(2);
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'تابع: الدرس ٣' })).toBeVisible();
+  });
+});

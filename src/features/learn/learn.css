@@ -1,0 +1,261 @@
+/* «تعلّم القرآن»: courses, a course's lessons, and the mutun recordings.
+   The tabs, video sheet, offline note and fine print come from library.css. */
+
+.learn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.learn .page-head {
+  margin-bottom: 0;
+}
+
+.learn-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  min-height: 44px;
+  padding-inline-end: 8px;
+  margin-bottom: -10px;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.learn-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.learn-intro,
+.learn-course-note {
+  color: var(--text-2);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* ── Course cards ────────────────────────────────────────────────────── */
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .learn-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1180px) {
+  .learn-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.learn-card,
+.learn-matn {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-align: start;
+}
+
+.learn-card-thumb,
+.learn-matn-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+/* YouTube's hqdefault is 4:3 with black bars baked in; cover crops them away. */
+.learn-card-thumb img,
+.learn-matn-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.learn-card-count {
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-start: 8px;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--deep) 82%, transparent);
+  color: var(--on-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.learn-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
+}
+
+.learn-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.learn-card-teacher {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.learn-card-note {
+  color: var(--text-2);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.learn-card-meta {
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: 0.84rem;
+}
+
+.learn-card-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--text-3);
+  font-size: 0.84rem;
+}
+
+/* ── Mutun ───────────────────────────────────────────────────────────── */
+.learn-mutun {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .learn-mutun {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.learn-matn {
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+}
+
+.learn-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--deep) 78%, transparent);
+  color: var(--on-deep);
+}
+
+/* ── A course ────────────────────────────────────────────────────────── */
+.learn-course-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 16px;
+}
+
+.learn-course-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 220px;
+  color: var(--text-3);
+  font-size: 0.86rem;
+}
+
+.learn-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-lesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--fast);
+}
+
+@media (hover: hover) {
+  .learn-lesson:hover {
+    background: var(--surface-2);
+  }
+}
+
+.learn-lesson.last {
+  background: var(--primary-soft);
+}
+
+.learn-lesson-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-2);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.learn-lesson.seen .learn-lesson-num {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.learn-lesson-label {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.6;
+}
+
+.learn-lesson-dur {
+  flex: none;
+  color: var(--text-3);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.learn-player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
