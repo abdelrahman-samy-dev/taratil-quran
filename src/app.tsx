@@ -18,6 +18,7 @@ const Werd = lazy(() => import('./features/werd/WerdPage'));
 const Search = lazy(() => import('./features/search/SearchPage'));
 const Settings = lazy(() => import('./features/settings/SettingsPage'));
 const Library = lazy(() => import('./features/library/LibraryPage'));
+const Learn = lazy(() => import('./features/learn/LearnPage'));
 
 function NotFound() {
   return (
@@ -54,6 +55,8 @@ export function App() {
             <Route path="/werd" component={Werd} />
             <Route path="/search" component={Search} />
             <Route path="/library" component={Library} />
+            <Route path="/learn" component={Learn} />
+            <Route path="/learn/:course" component={Learn} />
             <Route path="/settings" component={Settings} />
             <Route default component={NotFound} />
           </Router>

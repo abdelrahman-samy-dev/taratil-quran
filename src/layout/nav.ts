@@ -33,6 +33,7 @@ export const NAV: NavItem[] = [
     blurb: 'أكثر من مئتي قارئ',
   },
   { path: '/tafsir', label: 'التفسير والتسميع', short: 'التفسير', icon: 'scroll', group: 'quran', blurb: 'التفسير ووضع الحفظ' },
+  { path: '/learn', label: 'تعلّم القرآن', short: 'تعلّم', icon: 'award', group: 'quran', blurb: 'التجويد والروايات والمتون' },
   { path: '/search', label: 'البحث في القرآن', short: 'البحث', icon: 'search', group: 'quran', blurb: 'ابحث بكلمة من آية' },
   { path: '/azkar', label: 'الأذكار', short: 'أذكار', icon: 'sun', group: 'worship', primary: true, blurb: 'الصباح والمساء وغيرها' },
   { path: '/azkar/hisn', label: 'حصن المسلم', icon: 'fortress', group: 'worship', blurb: 'أذكار كل الأحوال' },

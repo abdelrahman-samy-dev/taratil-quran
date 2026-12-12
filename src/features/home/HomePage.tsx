@@ -96,7 +96,8 @@ function HomeAyah() {
 
 /** Photo banners into the main sections. The first one is the large tile on wide screens. */
 const HIGHLIGHTS: { href: string; banner: BannerKey; kicker?: string; title: string; sub: string }[] = [
-  { href: '/library', banner: 'reading', kicker: 'جديد', title: 'المكتبة المرئية', sub: 'تلاوات مصورة ودروس وبودكاست وخطب مختارة' },
+  { href: '/learn', banner: 'rahl', kicker: 'جديد', title: 'تعلّم القرآن', sub: 'تجويد رواية حفص مع د. أيمن سويد، وأصول الروايات، والمتون' },
+  { href: '/library', banner: 'reading', title: 'المكتبة المرئية', sub: 'تلاوات مصورة ودروس وبودكاست وخطب مختارة' },
   { href: '/listen', banner: 'azhar', title: 'دولة التلاوة المصرية', sub: 'رفعت والحصري والمنشاوي وعبد الباسط' },
   { href: '/azkar/ruqyah', banner: 'blue-quran', title: 'الرقية الشرعية', sub: 'آيات وأدعية الشفاء الثابتة' },
   { href: '/radio', banner: 'cairo', title: 'إذاعات القرآن', sub: 'بث مباشر على مدار الساعة' },
