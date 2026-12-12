@@ -5,6 +5,7 @@
  * and Shu'bah ('Asim):
  *   public/data/riwayat/<key>/{1..604}.json
  *   public/fonts/riwayat/<key>.ttf
+ *   public/data/riwayat/<key>/index.json  (per surah: ayah count, start pages, ayah lengths)
  *   node scripts/build-riwayat.mjs
  *
  * Source: quran-ws/quran-text, pinned to one commit. It repackages the King Fahd
@@ -216,6 +217,25 @@ for (const { key, font, count, basmala: basmalaCounted, sign = '۝' } of RIWAYAT
   for (const c of chapters) {
     check(surahPage.get(c.id) === c.pages[0], `${key}: surah ${c.id} starts on page ${surahPage.get(c.id)}, Hafs on ${c.pages[0]}`);
   }
+
+  // index.json, for following a recitation in this narration: per surah, the ayah count,
+  // the page each ayah starts on (as an offset from the surah's first page) and each
+  // ayah's length in letters (to estimate timings when a recording has none).
+  const letters = (k) => {
+    let n = 0;
+    for (let i = ayat[k].from; i <= ayat[k].to; i++) n += (words[i].normalize('NFD').match(/\p{L}/gu) ?? []).length;
+    return n;
+  };
+  const index = { c: [], p: [], w: [] };
+  for (const c of chapters) {
+    const ks = ayat.flatMap((x, k) => (x.s === c.id ? [k] : []));
+    index.c.push(ks.length);
+    index.p.push(ks.map((k) => pageOf(ayat[k].from) - c.pages[0]));
+    index.w.push(ks.map(letters));
+  }
+  check(index.c.reduce((t, n) => t + n, 0) === count, `${key}: index counts`);
+  check(index.p.every((ps) => ps.every((d, i) => d >= 0 && (i === 0 || d >= ps[i - 1]))), `${key}: index pages`);
+  writeFileSync(join(out, 'index.json'), JSON.stringify(index));
 
   mkdirSync(join(ROOT, 'public', 'fonts', 'riwayat'), { recursive: true });
   writeFileSync(join(ROOT, 'public', 'fonts', 'riwayat', `${key}.ttf`), fontBytes);

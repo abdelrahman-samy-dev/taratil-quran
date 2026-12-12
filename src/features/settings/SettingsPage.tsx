@@ -284,7 +284,7 @@ function ReadingSection() {
           options={RIWAYAT.map((r) => ({ value: r.id, label: r.name }))}
         />
         {p.mushafRiwaya !== 'hafs' && (
-          <p class="setting-hint">{riwayaEdition(p.mushafRiwaya)}. ألوان التجويد ومتابعة التلاوة متاحة في رواية حفص.</p>
+          <p class="setting-hint">{riwayaEdition(p.mushafRiwaya)}. ألوان التجويد متاحة في رواية حفص، والاستماع ومتابعة التلاوة في كل الروايات.</p>
         )}
       </div>
       {p.mushafRiwaya === 'hafs' && (

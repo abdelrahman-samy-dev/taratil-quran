@@ -216,12 +216,29 @@ test.describe('رواية ورش وقالون', () => {
     const warsh = page.locator('.mp-page[data-page="50"][data-riwaya="warsh"]');
     await expect(warsh).toHaveClass(/ready/, { timeout: 20_000 });
     await expect(warsh.locator('.mp-lines')).toHaveCSS('font-family', /kfgqpc-warsh/);
-    await expect(page.getByRole('button', { name: 'استمع لهذه الصفحة' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'استمع لهذه الصفحة' })).toBeVisible();
 
     await warsh.locator('.w[data-v="0"]').first().click();
     await expect(page.getByText('برواية ورش عن نافع')).toBeVisible();
     await expect(page.getByText(/تقابلها في رواية حفص الآيتان/)).toBeVisible();
-    await expect(page.getByText('استمع من هنا')).toHaveCount(0);
+    await expect(page.getByText('استمع من هنا')).toBeVisible();
+  });
+
+  test('listening in Warsh picks a Warsh recitation and the player follows on the Warsh page', async ({ page }) => {
+    // The test checks the choice of recording and the page, not the sound.
+    await page.route(/\.mp3(\?|$)/, (r) => r.abort());
+    await page.addInitScript(() => localStorage.setItem('taratil:prefs', JSON.stringify({ mushafRiwaya: 'warsh' })));
+    await page.goto('/mushaf/50');
+    const warsh = page.locator('.mp-page[data-page="50"][data-riwaya="warsh"]');
+    await expect(warsh).toHaveClass(/ready/, { timeout: 20_000 });
+
+    await page.getByRole('button', { name: 'استمع لهذه الصفحة' }).click();
+    // From the first ayah on screen: Al Imran on a phone, al-Baqarah with two pages side by side.
+    await page.getByRole('button', { name: /فتح المشغل: سورة (آل عمران|البقرة)/ }).click();
+    const fp = page.locator('.fp');
+    await expect(fp.locator('.fp-reciter')).toContainText('ورش عن نافع');
+    await expect(fp.getByText(/برواية ورش عن نافع/)).toBeVisible();
+    await expect(fp.locator('.mp-page[data-riwaya="warsh"]')).toHaveClass(/ready/, { timeout: 20_000 });
   });
 
   test('a link to Ayat al-Kursi lights both of its ayat in Qalun', async ({ page }) => {

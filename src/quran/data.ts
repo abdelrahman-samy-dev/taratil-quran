@@ -124,6 +124,25 @@ export function riwayaAyahText(d: RiwayaPageData, index: number): string {
 export const riwayaIndexesOfHafs = (d: RiwayaPageData, hafsKey: string) =>
   d.h.flatMap((h, i) => (h.includes(hafsKey) ? [i] : []));
 
+/**
+ * Per-surah facts of a narration's edition (scripts/build-riwayat.mjs), for following a
+ * recitation in it: `c` ayah counts, `p` the page each ayah starts on (offset from the
+ * surah's first page), `w` each ayah's length in letters.
+ */
+export interface RiwayaIndex {
+  c: number[];
+  p: number[][];
+  w: number[][];
+}
+
+export const riwayaIndex = (r: OtherRiwaya) => fetchJSON<RiwayaIndex>(`/data/riwayat/${r}/index.json`);
+
+/** The page an ayah of this narration starts on (the surah's first page if unknown). */
+export function riwayaPageOf(ix: RiwayaIndex, surah: number, ayah: number): number {
+  const first = chapter(surah).pages[0];
+  return first + (ix.p[surah - 1]?.[ayah - 1] ?? 0);
+}
+
 /** Parse "2:255" */
 export function parseKey(key: string): [surah: number, ayah: number] {
   const [s, a] = key.split(':').map(Number);

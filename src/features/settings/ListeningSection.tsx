@@ -3,7 +3,7 @@ import { useEffect } from 'preact/hooks';
 import { clearDownloads, downloads, removeDownload } from '../../audio/offline';
 import { RATES, rate, setRate } from '../../audio/player';
 import { ReciterPicker } from '../../audio/ReciterPicker';
-import { findRecitation, loadRecitations, recitations, recitationsError } from '../../audio/reciters';
+import { findRecitation, loadRecitations, recitations, recitationsError, setReciter } from '../../audio/reciters';
 import { arNum } from '../../lib/arabic';
 import { bytes } from '../../lib/format';
 import { prefs, setPref } from '../../state/prefs';
@@ -129,7 +129,7 @@ export function ListeningSection({ ask }: { ask: Ask }) {
         open={pickerOpen.value}
         onClose={() => (pickerOpen.value = false)}
         onPick={(r) => {
-          setPref('reciter', r.id);
+          setReciter(r);
           pickerOpen.value = false;
           toast(`القارئ الافتراضي: ${r.name}`);
         }}

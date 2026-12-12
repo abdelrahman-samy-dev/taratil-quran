@@ -290,7 +290,8 @@ function SurahView(props: ViewProps) {
     showAt(start.value, 'start');
   };
 
-  const playing = track.value?.kind === 'surah' && track.value.surah === surah ? currentAyah.value : 0;
+  // The text here is Hafs: follow only a recitation in Hafs (other narrations number verses differently).
+  const playing = track.value?.kind === 'surah' && track.value.surah === surah && track.value.riwaya === 'hafs' ? currentAyah.value : 0;
   const revealedCount = revealed.value.size;
   const done = revealedCount >= total;
 

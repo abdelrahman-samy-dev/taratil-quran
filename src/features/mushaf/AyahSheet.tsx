@@ -95,7 +95,8 @@ export function AyahSheet({ ayahKey, page, riwaya = 'hafs', onClose }: Props) {
     toast(`حُفظت في «${label}»`);
   };
 
-  const playingThisSurah = track.value?.kind === 'surah' && track.value.surah === s;
+  // Verse numbers are in the narration's count, so only its own recording can loop this one.
+  const playingThisSurah = track.value?.kind === 'surah' && track.value.surah === s && track.value.riwaya === riwaya;
 
   return (
     <Sheet open={open} onClose={onClose} title={`سورة ${c.ar} · الآية ${arNum(a)}`}>
@@ -108,33 +109,29 @@ export function AyahSheet({ ayahKey, page, riwaya = 'hafs', onClose }: Props) {
           {text.value || '…'} <span class="ayah-num">{arNum(a)}</span>
         </p>
 
-        <div class={`ayah-actions${hafs ? '' : ' two'}`}>
-          {/* The recitations' verse timings use the Hafs count. */}
-          {hafs && (
-            <>
-              <button
-                class="ayah-action"
-                onClick={() => {
-                  void playSurah(s, { ayah: a });
-                  onClose();
-                }}
-              >
-                <Icon name="play" size={18} />
-                <span>استمع من هنا</span>
-              </button>
-              <button
-                class="ayah-action"
-                onClick={() => {
-                  if (playingThisSurah) loopAyah(a, 3, s);
-                  else void playSurah(s, { ayah: a }).then((ok) => ok && loopAyah(a, 3, s));
-                  onClose();
-                }}
-              >
-                <Icon name="repeatOne" size={18} />
-                <span>كرّر ٣ مرات</span>
-              </button>
-            </>
-          )}
+        <div class="ayah-actions">
+          {/* In a voice of this narration: the key is in its count. */}
+          <button
+            class="ayah-action"
+            onClick={() => {
+              void playSurah(s, { ayah: a, riwaya });
+              onClose();
+            }}
+          >
+            <Icon name="play" size={18} />
+            <span>استمع من هنا</span>
+          </button>
+          <button
+            class="ayah-action"
+            onClick={() => {
+              if (playingThisSurah) loopAyah(a, 3, s);
+              else void playSurah(s, { ayah: a, riwaya }).then((ok) => ok && loopAyah(a, 3, s));
+              onClose();
+            }}
+          >
+            <Icon name="repeatOne" size={18} />
+            <span>كرّر ٣ مرات</span>
+          </button>
           <button class="ayah-action" onClick={() => copyText(`﴿${text.value}﴾ ${ref}`, 'نُسخت الآية')}>
             <Icon name="copy" size={18} />
             <span>نسخ</span>

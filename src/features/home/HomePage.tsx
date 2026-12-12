@@ -80,7 +80,7 @@ function HomeAyah() {
         </p>
       )}
       <div class="home-ayah-actions">
-        <button class="chip" onClick={() => playSurah(s, { ayah: a })}>
+        <button class="chip" onClick={() => playSurah(s, { ayah: a, riwaya: 'hafs' })}>
           <Icon name="headphones" size={14} /> استمع
         </button>
         <a class="chip" href={`/tafsir/${s}?a=${a}`}>

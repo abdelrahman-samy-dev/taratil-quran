@@ -32,6 +32,8 @@ export interface Prefs {
   /** Colour the tajweed rules in the mushaf (QCF v4 colour fonts). */
   mushafTajweed: boolean;
   mushafRiwaya: Riwaya;
+  /** The voice last chosen in each narration (for «استمع» in that narration's mushaf). */
+  riwayaReaders: Partial<Record<Riwaya, number>>;
   hijriAdjust: number;
   hour12: boolean;
 }
@@ -51,6 +53,7 @@ export const DEFAULT_PREFS: Prefs = {
   mushafSpread: true,
   mushafTajweed: false,
   mushafRiwaya: 'hafs',
+  riwayaReaders: {},
   hijriAdjust: 0,
   hour12: true,
 };

@@ -36,7 +36,7 @@ import type { QueueItem } from '../audio/library';
 import { downloadRecitation, downloadState, removeDownload } from '../audio/offline';
 import { arNum, plural } from '../lib/arabic';
 import { clock } from '../lib/format';
-import { chapter, parseKey, placeLabel, surahText, type SurahText } from '../quran/data';
+import { chapter, parseKey, placeLabel, riwayaIndex, riwayaName, riwayaPageOf, surahText } from '../quran/data';
 import { prefs } from '../state/prefs';
 import type { PageView } from '../features/mushaf/PageView';
 
@@ -47,7 +47,8 @@ import { Sheet } from '../ui/Sheet';
 export function FullPlayer() {
   const t = track.value;
   const open = fullPlayerOpen.value && t?.kind === 'surah';
-  const text = useSignal<SurahText | null>(null);
+  /** Page of each ayah of the surah playing, in the recording's narration. */
+  const pageOf = useSignal<{ surah: number; count: number; of: (ayah: number) => number } | null>(null);
   const pickReciter = useSignal(false);
   const adding = useSignal<QueueItem | null>(null);
   const sleepMenu = useSignal(false);
@@ -57,6 +58,7 @@ export function FullPlayer() {
   const userMovedAt = useRef(0);
   const scroller = useRef<HTMLDivElement>(null);
   const surah = t?.kind === 'surah' ? t.surah : 0;
+  const riwaya = t?.kind === 'surah' ? t.riwaya : null;
 
   // The mushaf page component (and its fonts/styles) loads only when the player opens.
   useEffect(() => {
@@ -66,24 +68,30 @@ export function FullPlayer() {
   useEffect(() => {
     if (!open || !surah) return;
     let alive = true;
-    text.value = null;
+    pageOf.value = null;
     viewPage.value = chapter(surah).pages[0];
-    surahText(surah)
-      .then((d) => alive && (text.value = d))
-      .catch(() => alive && (text.value = null));
+    const set = (count: number, of: (a: number) => number) => alive && (pageOf.value = { surah, count, of });
+    if (riwaya === 'hafs')
+      surahText(surah)
+        .then((d) => set(d.p.length, (a) => d.p[a - 1]))
+        .catch(() => {});
+    else if (riwaya)
+      riwayaIndex(riwaya)
+        .then((ix) => set(ix.c[surah - 1], (a) => riwayaPageOf(ix, surah, a)))
+        .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [open, surah]);
+  }, [open, surah, riwaya]);
 
   // Follow the recitation: show the page of the ayah being recited, unless the user is browsing.
   const ayah = currentAyah.value;
   useEffect(() => {
-    const d = text.value;
-    if (!open || !d || d.id !== surah || !ayah || Date.now() - userMovedAt.current < 8000) return;
-    const p = d.p[ayah - 1];
+    const po = pageOf.value;
+    if (!open || !po || po.surah !== surah || !ayah || Date.now() - userMovedAt.current < 8000) return;
+    const p = po.of(ayah);
     if (p && p !== viewPage.value) viewPage.value = p;
-  }, [ayah, open, text.value]);
+  }, [ayah, open, pageOf.value]);
 
   // Keep the highlighted line in view.
   useEffect(() => {
@@ -111,7 +119,16 @@ export function FullPlayer() {
             <div class="fp-title">
               <h2>سورة {c.ar}</h2>
               <p>
-                {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
+                {t.riwaya && t.riwaya !== 'hafs' && <>برواية {riwayaName(t.riwaya)} · </>}
+                {placeLabel(c)}
+                {(t.riwaya === 'hafs' || pageOf.value?.surah === t.surah) && (
+                  <> · {plural(pageOf.value?.surah === t.surah ? pageOf.value.count : c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}</>
+                )}
+                {!t.riwaya && (
+                  <span class="tag" title="التطبيق لا يعرض مصحف هذه الرواية بعد، فلا تُظلَّل الآيات">
+                    بلا متابعة للآيات
+                  </span>
+                )}
                 {timings.value && (
                   <span class={`tag ${exact ? 'tag-accent' : ''}`} title={exact ? 'مواضع الآيات من التسجيل نفسه' : 'تقدير حسب طول الآيات — اضغط على أي آية للانتقال إليها'}>
                     <Icon name={exact ? 'zap' : 'waveform'} size={11} /> {exact ? 'تظليل دقيق' : 'تظليل تقريبي'}
@@ -147,8 +164,9 @@ export function FullPlayer() {
           >
             {PageViewC.value && viewPage.value ? (
               <PageViewC.value
-                key={viewPage.value}
+                key={`${t.riwaya}-${viewPage.value}`}
                 page={viewPage.value}
+                riwaya={t.riwaya ?? 'hafs'}
                 playing={ayah ? `${t.surah}:${ayah}` : null}
                 selected={ayahLoop.value ? `${t.surah}:${ayahLoop.value.ayah}` : null}
                 onAyah={(key) => {
@@ -191,7 +209,7 @@ export function FullPlayer() {
               <Icon name="chevronLeft" size={20} />
             </button>
             {Date.now() - userMovedAt.current < 8000 && ayah > 0 && (
-              <button class="chip" onClick={() => (userMovedAt.current = 0, text.value && (viewPage.value = text.value.p[ayah - 1]))}>
+              <button class="chip" onClick={() => (userMovedAt.current = 0, pageOf.value && (viewPage.value = pageOf.value.of(ayah)))}>
                 عُد للآية {arNum(ayah)}
               </button>
             )}
