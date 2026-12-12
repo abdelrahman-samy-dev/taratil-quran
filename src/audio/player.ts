@@ -8,6 +8,8 @@ import { chapter } from '../quran/data';
 import { addListenSeconds, bumpStat } from '../state/progress';
 import { prefs } from '../state/prefs';
 import { toast } from '../ui/toast';
+import { pushRecent, type QueueItem } from './library';
+import { downloadState } from './offline';
 import { findRecitation, loadRecitations, recitations, surahUrl, type Recitation } from './reciters';
 import { estimatedTimings, exactTimings, verseAt, type VerseTimings } from './timing';
 
@@ -50,6 +52,11 @@ export const lastSession = persisted<null | { surah: number; recitation: number;
   null,
 );
 export const fullPlayerOpen = signal(false);
+/**
+ * A list being played (a playlist, «كل المحمّل», one reciter's downloads): each
+ * item keeps its own voice. Kept across reloads so «تابع الاستماع» continues it.
+ */
+export const queue = persisted<{ title: string; items: QueueItem[]; index: number } | null>('player:queue', null);
 
 export const isPlaying = computed(() => status.value === 'playing' || status.value === 'loading');
 export const isRadio = computed(() => track.value?.kind === 'radio');
@@ -76,8 +83,12 @@ let trackToken = 0;
  */
 export async function playSurah(
   surah: number,
-  opts: { ayah?: number; recitationId?: number; at?: number; autoplay?: boolean } = {},
+  opts: { ayah?: number; recitationId?: number; at?: number; autoplay?: boolean; queued?: boolean } = {},
 ): Promise<boolean> {
+  // Any other surah started from outside the list ends the list; the same surah
+  // (another voice, another ayah, resuming) keeps it.
+  const q = queue.value;
+  if (q && !opts.queued && q.items[q.index]?.surah !== surah) queue.value = null;
   const token = ++loadToken;
   // Keep audio.play() inside the user's tap when we can (iOS): only wait for the
   // reciter list when it isn't loaded yet.
@@ -104,10 +115,15 @@ export async function playSurah(
     toast(`${rec.name} لم يسجّل سورة ${chapter(surah).ar} في هذه الرواية`);
     return false;
   }
+  const url = surahUrl(rec, surah);
+  if (!reachable(url)) {
+    toast(`سورة ${chapter(surah).ar} بصوت ${rec.name} غير محمّلة، والجهاز غير متصل بالإنترنت`);
+    return false;
+  }
   const tt = ++trackToken;
   status.value = 'loading';
   errorText.value = '';
-  const url = surahUrl(rec, surah);
+  pushRecent({ rec: rec.id, surah });
   retried = false;
   batch(() => {
     track.value = { kind: 'surah', surah, recitation: rec, url };
@@ -186,21 +202,63 @@ export function loopAyah(ayah: number, times: number, surah?: number): void {
   if (audio.paused) void startPlayback();
 }
 
-export function next(): void {
+const offline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
+
+/** Offline, only downloaded files can play. */
+const reachable = (url: string) => !offline() || downloadState.value[url] === 'done';
+
+function itemUrl(it: QueueItem): string | null {
+  const r = findRecitation(it.rec);
+  return r && r.surahs.has(it.surah) ? surahUrl(r, it.surah) : null;
+}
+
+/** Plays a list from `start`; each item in its own voice. */
+export function playQueue(items: QueueItem[], title: string, start = 0): void {
+  if (!items.length) return;
+  queue.value = { title, items, index: Math.min(Math.max(start, 0), items.length - 1) };
+  void playQueueAt(queue.value.index);
+}
+
+function playQueueAt(index: number): Promise<boolean> {
+  const q = queue.value;
+  if (!q || !q.items[index]) return Promise.resolve(false);
+  queue.value = { ...q, index };
+  const it = q.items[index];
+  return playSurah(it.surah, { recitationId: it.rec, queued: true });
+}
+
+/** The next playable step (list item, or surah in the same voice) in `dir`. */
+function step(dir: 1 | -1): (() => void) | null {
   const t = track.value;
-  if (t?.kind !== 'surah') return;
+  if (t?.kind !== 'surah') return null;
+  const q = queue.value;
+  if (q) {
+    for (let i = q.index + dir; i >= 0 && i < q.items.length; i += dir) {
+      const url = itemUrl(q.items[i]);
+      if (url && reachable(url)) return () => void playQueueAt(i);
+    }
+    return null;
+  }
   const rec = t.recitation;
-  for (let s = t.surah + 1; s <= 114; s++) if (rec.surahs.has(s)) return void playSurah(s, { recitationId: rec.id });
-  toast('هذه آخر سورة');
+  for (let s = t.surah + dir; s >= 1 && s <= 114; s += dir) {
+    if (rec.surahs.has(s) && reachable(surahUrl(rec, s))) return () => void playSurah(s, { recitationId: rec.id });
+  }
+  return null;
+}
+
+export function next(): void {
+  const go = step(1);
+  if (go) return go();
+  toast(queue.value ? 'انتهت القائمة' : offline() ? 'لا توجد بعدها سورة محمّلة بهذا الصوت' : 'هذه آخر سورة');
 }
 
 export function prev(): void {
   const t = track.value;
   if (t?.kind !== 'surah') return;
   if (audio.currentTime > 4) return seek(0);
-  const rec = t.recitation;
-  for (let s = t.surah - 1; s >= 1; s--) if (rec.surahs.has(s)) return void playSurah(s, { recitationId: rec.id });
-  seek(0);
+  const go = step(-1);
+  if (go) go();
+  else seek(0);
 }
 
 /** Switch reciter, keeping the surah (and roughly the ayah) the user is on. */
@@ -459,10 +517,13 @@ if (typeof window !== 'undefined') {
     } else if (repeat.value === 'surah') {
       audio.currentTime = 0;
       void startPlayback();
-    } else if (prefs.value.autoplay && t.surah < 114) {
-      next();
     } else {
-      status.value = 'paused';
+      const go = prefs.value.autoplay ? step(1) : null;
+      if (go) go();
+      else {
+        status.value = 'paused';
+        if (prefs.value.autoplay && queue.value) toast('انتهت القائمة');
+      }
     }
   });
   audio.addEventListener('error', () => {

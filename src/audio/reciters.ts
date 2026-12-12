@@ -84,6 +84,6 @@ export function toggleFavorite(id: number): void {
 }
 
 /** Short style label: "مرتل" / "مجود" + riwaya when it isn't Hafs. */
-export function styleLabel(r: Recitation): string {
+export function styleLabel(r: Pick<Recitation, 'style'>): string {
   return r.style.replace('حفص عن عاصم - ', '').replace('المصحف ', '');
 }

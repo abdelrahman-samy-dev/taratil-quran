@@ -6,6 +6,7 @@ import { Empty } from './ui/kit';
 import Home from './features/home/HomePage';
 const Mushaf = lazy(() => import('./features/mushaf/MushafPage'));
 const Listen = lazy(() => import('./features/listen/ListenPage'));
+const ListenMine = lazy(() => import('./features/listen/MinePage'));
 const Tafsir = lazy(() => import('./features/tafsir/TafsirPage'));
 const Azkar = lazy(() => import('./features/azkar/AzkarPage'));
 const Prayer = lazy(() => import('./features/prayer/PrayerPage'));
@@ -40,6 +41,7 @@ export function App() {
             <Route path="/mushaf" component={Mushaf} />
             <Route path="/mushaf/:page" component={Mushaf} />
             <Route path="/listen" component={Listen} />
+            <Route path="/listen/mine" component={ListenMine} />
             <Route path="/tafsir" component={Tafsir} />
             <Route path="/tafsir/:surah" component={Tafsir} />
             <Route path="/azkar" component={Azkar} />
