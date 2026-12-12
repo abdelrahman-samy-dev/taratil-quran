@@ -1,12 +1,13 @@
 import { computed, effect, signal } from '@preact/signals';
 import { persisted, read } from '../lib/storage';
+import type { OtherRiwaya } from '../quran/data';
 
 /** 'prayer' = dark from Maghrib until Fajr at the prayer location, light otherwise. */
 export type Theme = 'prayer' | 'system' | 'light' | 'dark' | 'amoled';
 export type Shape = 'rounded' | 'sharp' | 'minimal';
 export type MushafTone = 'paper' | 'white' | 'sepia';
 /** The narration the mushaf is read in: Hafs 'an 'Asim, or Warsh / Qalun 'an Nafi'. */
-export type Riwaya = 'hafs' | 'warsh' | 'qalun';
+export type Riwaya = 'hafs' | OtherRiwaya;
 
 export interface Prefs {
   theme: Theme;
