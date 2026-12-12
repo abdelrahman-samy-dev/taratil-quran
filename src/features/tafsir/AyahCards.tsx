@@ -85,7 +85,7 @@ export const ReadCard = memo(function ReadCard({
         <div class="tf-actions" role="group" aria-label={`إجراءات الآية ${arNum(n)}`}>
           <button
             class="icon-btn"
-            onClick={() => void playSurah(surah, { ayah: n })}
+            onClick={() => void playSurah(surah, { ayah: n, riwaya: 'hafs' })}
             aria-label={`استمع من الآية ${arNum(n)}`}
             title="استمع من هنا"
           >

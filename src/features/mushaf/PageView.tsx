@@ -2,7 +2,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
 import { chapter, mushafPage, type MushafPageData, type OtherRiwaya, type RiwayaPageData, riwayaIndexesOfHafs, riwayaName, riwayaPage } from '../../quran/data';
-import { prefs, resolvedTheme } from '../../state/prefs';
+import { prefs, resolvedTheme, type Riwaya } from '../../state/prefs';
 import {
   type FontKind,
   type TajweedLook,
@@ -25,6 +25,8 @@ interface Props {
   hafsSelected?: string | null;
   onAyah?: (key: string, page: number) => void;
   side?: 'right' | 'left' | 'single';
+  /** Show this narration instead of the one in the settings (the player shows the recording's). */
+  riwaya?: Riwaya;
 }
 
 // Natural line width ÷ font-size for a full line, used to size pages 1–2 which have short lines.
@@ -42,9 +44,9 @@ export function mushafFont(): { kind: FontKind; look: TajweedLook } {
   return { kind, look };
 }
 
-/** One page of the mushaf, in the narration chosen in the settings. */
+/** One page of the mushaf, in the narration chosen in the settings (or given). */
 export function PageView(props: Props) {
-  const r = prefs.value.mushafRiwaya;
+  const r = props.riwaya ?? prefs.value.mushafRiwaya;
   return r === 'hafs' ? <HafsPageView {...props} /> : <RiwayaPageView {...props} riwaya={r} />;
 }
 
@@ -211,8 +213,8 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
   );
 }
 
-/** One page of the Warsh or Qalun mushaf, in the Complex's Unicode font for that narration. */
-function RiwayaPageView({ page, selected, hafsSelected, onAyah, side = 'single', riwaya }: Props & { riwaya: OtherRiwaya }) {
+/** One page of another narration's mushaf, in the Complex's Unicode font for that narration. */
+function RiwayaPageView({ page, selected, playing, hafsSelected, onAyah, side = 'single', riwaya }: Props & { riwaya: OtherRiwaya }) {
   const data = useSignal<RiwayaPageData | null>(null);
   const fontReady = useSignal(isRiwayaFontReady(riwaya));
   const failed = useSignal(false);
@@ -292,7 +294,7 @@ function RiwayaPageView({ page, selected, hafsSelected, onAyah, side = 'single',
               <div key={line.n} class="ln ln-a">
                 {line.w.map(([text, vi, end], i) => {
                   const key = d.k[vi];
-                  const cls = `w${end ? ' end' : ''}${key === selected || fromLink.includes(vi) ? ' sel' : ''}`;
+                  const cls = `w${end ? ' end' : ''}${key === selected || fromLink.includes(vi) ? ' sel' : ''}${key === playing ? ' play' : ''}`;
                   return (
                     <span key={i} class={cls} data-v={vi}>
                       {text}

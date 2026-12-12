@@ -1,7 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useRef } from 'preact/hooks';
 import { arNum } from '../lib/arabic';
-import { prefs, setPref } from '../state/prefs';
+import { prefs } from '../state/prefs';
 import { Cover } from '../ui/art/Cover';
 import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
@@ -10,7 +10,7 @@ import { SHELVES, toneFor, yearsFor, type FeaturedReciter } from './featured';
 import { photoFor } from '../data/photos';
 import { Timeline } from './Timeline';
 import { currentAyah, playSurah, track } from './player';
-import { favoriteReciters, findRecitation, recitations, styleLabel, toggleFavorite, type Recitation } from './reciters';
+import { favoriteReciters, findRecitation, recitations, setReciter, styleLabel, toggleFavorite, type Recitation } from './reciters';
 
 export function recitationsOf(reciterId: number): Recitation[] {
   return recitations.value.filter((r) => r.reciterId === reciterId);
@@ -22,7 +22,7 @@ function yearsLabel(y?: [number, number]) {
 
 /** Pick a recitation, and keep playing the same surah in the new voice. */
 export function chooseRecitation(r: Recitation) {
-  setPref('reciter', r.id);
+  setReciter(r);
   const cur = track.value;
   if (cur?.kind === 'surah' && r.surahs.has(cur.surah)) {
     void playSurah(cur.surah, { recitationId: r.id, ayah: currentAyah.value || undefined });

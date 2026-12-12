@@ -1,14 +1,28 @@
 import { useComputed, useSignal, useSignalEffect } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { useLocation, useRoute } from 'preact-iso';
-import { currentAyah, isPlaying, playSurah, toggle, track } from '../../audio/player';
-import { loadRecitations } from '../../audio/reciters';
+import { changeRecitation, currentAyah, isPlaying, playSurah, toggle, track } from '../../audio/player';
+import { loadRecitations, readerFor, recitationRiwaya, recitations } from '../../audio/reciters';
 import meta from '../../data/quran-meta.json';
 import { arNum } from '../../lib/arabic';
 import { holdWakeLock } from '../../lib/device';
 import { persisted } from '../../lib/storage';
-import { chapterAtPage, mushafPage, parseKey, RIWAYAT, riwayaEdition, riwayaShort, surahText, TOTAL_PAGES } from '../../quran/data';
+import {
+  chapterAtPage,
+  mushafPage,
+  parseKey,
+  RIWAYAT,
+  riwayaEdition,
+  riwayaIndex,
+  riwayaName,
+  riwayaPage,
+  riwayaPageOf,
+  riwayaShort,
+  surahText,
+  TOTAL_PAGES,
+} from '../../quran/data';
 import { prefs, setPref } from '../../state/prefs';
+import type { OtherRiwaya } from '../../quran/data';
 import { bookmarks, dayLog, lastRead, markPageRead, werdTarget, todayLog } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
 import { Segmented, Switch } from '../../ui/kit';
@@ -144,30 +158,36 @@ export default function MushafPage() {
     document.documentElement.classList.toggle('reading-focus', !chrome.value);
   });
 
-  // Follow the recitation: highlight the ayah being recited and turn pages with it.
+  // Follow the recitation: highlight the ayah being recited and turn pages with it, when
+  // the recording is in the narration on screen (verse numbers are in its count).
   const playingKey = useSignal<string | null>(null);
-  const versePages = useSignal<{ surah: number; p: number[] } | null>(null);
+  const versePages = useSignal<{ surah: number; riwaya: string; p: number[] } | null>(null);
   useSignalEffect(() => {
     const t = track.value;
-    if (t?.kind !== 'surah') {
+    if (t?.kind !== 'surah' || !t.riwaya) {
       playingKey.value = null;
       return;
     }
-    if (versePages.value?.surah !== t.surah) {
-      surahText(t.surah).then((d) => (versePages.value = { surah: t.surah, p: d.p }));
-    }
+    const { surah, riwaya: r } = t;
+    const vp = versePages.value;
+    if (vp?.surah === surah && vp.riwaya === r) return;
+    const pages =
+      r === 'hafs'
+        ? surahText(surah).then((d) => d.p)
+        : riwayaIndex(r).then((ix) => Array.from({ length: ix.c[surah - 1] }, (_, i) => riwayaPageOf(ix, surah, i + 1)));
+    pages.then((p) => (versePages.value = { surah, riwaya: r, p })).catch(() => {});
   });
   useSignalEffect(() => {
     const t = track.value;
     const a = currentAyah.value;
-    // Recitation timings use the Hafs count, so following is for the Hafs mushaf only.
-    if (t?.kind !== 'surah' || !a || prefs.value.mushafRiwaya !== 'hafs') {
+    // A recording in another narration numbers verses differently: no follow then.
+    if (t?.kind !== 'surah' || !a || t.riwaya !== prefs.value.mushafRiwaya) {
       playingKey.value = null;
       return;
     }
     playingKey.value = `${t.surah}:${a}`;
     const vp = versePages.value;
-    if (followAudio.value && isPlaying.value && vp?.surah === t.surah) {
+    if (followAudio.value && isPlaying.value && vp?.surah === t.surah && vp.riwaya === t.riwaya) {
       const target = vp.p[a - 1];
       if (target && !shown.peek().includes(target)) {
         dir.value = target > page.peek() ? 'next' : 'prev';
@@ -353,7 +373,10 @@ export default function MushafPage() {
   // Is the ayah being recited (or paused on) one of the pages on screen?
   const t0 = track.value;
   const vp0 = versePages.value;
-  const audioPage = t0?.kind === 'surah' && vp0?.surah === t0.surah && currentAyah.value ? vp0.p[currentAyah.value - 1] : 0;
+  const audioPage =
+    t0?.kind === 'surah' && t0.riwaya === riwaya && vp0?.surah === t0.surah && vp0.riwaya === riwaya && currentAyah.value
+      ? vp0.p[currentAyah.value - 1]
+      : 0;
   const audioHere = !!audioPage && shown.value.includes(audioPage);
 
   const listenFromPage = () => {
@@ -361,10 +384,11 @@ export default function MushafPage() {
       toggle();
       return;
     }
-    // Start from the first ayah on this page.
-    void mushafPage(first).then((d) => {
-      const [s, a] = parseKey(d.k[0]);
-      void playSurah(s, { ayah: a });
+    // Start from the first ayah on this page, in a voice of the narration on screen.
+    const keys = hafs ? mushafPage(first).then((d) => d.k) : riwayaPage(riwaya, first).then((d) => d.k);
+    void keys.then((k) => {
+      const [s, a] = parseKey(k[0]);
+      void playSurah(s, { ayah: a, riwaya });
     });
   };
 
@@ -379,17 +403,14 @@ export default function MushafPage() {
           <Icon name="chevronDown" size={18} />
         </button>
         <div class="mushaf-tools">
-          {/* The recitations' verse timings use the Hafs count. */}
-          {hafs && (
-            <button
-              class={`icon-btn${audioHere && isPlaying.value ? ' on' : ''}`}
-              onClick={listenFromPage}
-              aria-label={audioHere && isPlaying.value ? 'إيقاف التلاوة' : 'استمع لهذه الصفحة'}
-              title="استمع"
-            >
-              <Icon name={audioHere && isPlaying.value ? 'pause' : 'headphones'} size={20} />
-            </button>
-          )}
+          <button
+            class={`icon-btn${audioHere && isPlaying.value ? ' on' : ''}`}
+            onClick={listenFromPage}
+            aria-label={audioHere && isPlaying.value ? 'إيقاف التلاوة' : 'استمع لهذه الصفحة'}
+            title="استمع"
+          >
+            <Icon name={audioHere && isPlaying.value ? 'pause' : 'headphones'} size={20} />
+          </button>
           <button
             class={`icon-btn${pageMarked ? ' on' : ''}`}
             onClick={togglePageMark}
@@ -521,6 +542,7 @@ export default function MushafPage() {
             aria-label="درجة التعتيم"
           />
         </div>
+        {!hafs && <RiwayaReader riwaya={riwaya} />}
         {hafs && (
           <>
             <Switch
@@ -530,14 +552,14 @@ export default function MushafPage() {
               onChange={(v) => setPref('mushafTajweed', v)}
             />
             {prefs.value.mushafTajweed && <TajweedLegend />}
-            <Switch
-              label="متابعة التلاوة"
-              hint="تظليل الآية المتلوّة وتقليب الصفحات معها"
-              checked={followAudio.value}
-              onChange={(v) => (followAudio.value = v)}
-            />
           </>
         )}
+        <Switch
+          label="متابعة التلاوة"
+          hint="تظليل الآية المتلوّة وتقليب الصفحات معها"
+          checked={followAudio.value}
+          onChange={(v) => (followAudio.value = v)}
+        />
         <Switch
           label="صفحتان متجاورتان"
           hint="على الشاشات العريضة، كالمصحف المطبوع"
@@ -550,6 +572,44 @@ export default function MushafPage() {
           onChange={(v) => setPref('keepAwake', v)}
         />
       </Sheet>
+    </div>
+  );
+}
+
+/** «القارئ في هذه الرواية»: the voice «استمع» uses in this narration's mushaf. */
+function RiwayaReader({ riwaya }: { riwaya: OtherRiwaya }) {
+  const list = recitations.value
+    .filter((r) => recitationRiwaya(r) === riwaya)
+    .sort((a, b) => Number(b.timed) - Number(a.timed) || a.name.localeCompare(b.name, 'ar'));
+  const current = readerFor(riwaya);
+  const plain = `${riwayaName(riwaya)} - مرتل`;
+  const pick = (id: number) => {
+    setPref('riwayaReaders', { ...prefs.value.riwayaReaders, [riwaya]: id });
+    const t = track.value;
+    if (t?.kind === 'surah' && t.riwaya === riwaya && t.recitation.id !== id) changeRecitation(id);
+  };
+  return (
+    <div class="setting-block">
+      <label class="setting-label" for="riwaya-reader">
+        القارئ برواية {riwayaShort(riwaya)}
+      </label>
+      {list.length ? (
+        <select id="riwaya-reader" class="select" value={current} onChange={(e) => pick(Number(e.currentTarget.value))}>
+          {list.map((r) => {
+            const style = r.style.replace(/\s+/g, ' ').trim();
+            return (
+              <option key={r.id} value={r.id}>
+                {r.name}
+                {style !== plain ? ` · ${style.replace(`${riwayaName(riwaya)} `, '').replace(/^- /, '')}` : ''}
+                {r.timed ? ' · تظليل دقيق' : ''}
+              </option>
+            );
+          })}
+        </select>
+      ) : (
+        <p class="setting-hint">جارٍ تحميل القرّاء…</p>
+      )}
+      <p class="setting-hint">«تظليل دقيق»: مواضع الآيات من التسجيل نفسه، وغيره يُقدَّر بطول الآيات.</p>
     </div>
   );
 }

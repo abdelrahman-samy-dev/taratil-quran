@@ -348,7 +348,7 @@ function TaskBlock(props: {
         <button class="btn btn-sm btn-ghost" onClick={openMushaf}>
           <Icon name="book" size={16} /> في المصحف
         </button>
-        <button class="btn btn-sm btn-ghost" onClick={() => void playSurah(s, { ayah: a })}>
+        <button class="btn btn-sm btn-ghost" onClick={() => void playSurah(s, { ayah: a, riwaya: 'hafs' })}>
           <Icon name="headphones" size={16} /> استمع
         </button>
         <a class="btn btn-sm btn-ghost" href={`/tafsir/${s}?a=${a}&mode=hifz`}>

@@ -4,13 +4,13 @@
  */
 import { batch, computed, effect, signal } from '@preact/signals';
 import { persisted } from '../lib/storage';
-import { chapter } from '../quran/data';
+import { chapter, type OtherRiwaya, riwayaIndex } from '../quran/data';
 import { addListenSeconds, bumpStat } from '../state/progress';
-import { prefs } from '../state/prefs';
+import { prefs, type Riwaya } from '../state/prefs';
 import { toast } from '../ui/toast';
 import { pushRecent, type QueueItem } from './library';
 import { downloadState } from './offline';
-import { findRecitation, loadRecitations, recitations, surahUrl, type Recitation } from './reciters';
+import { findRecitation, loadRecitations, readerFor, recitationRiwaya, recitations, setReciter, surahUrl, type Recitation } from './reciters';
 import { estimatedTimings, exactTimings, verseAt, type VerseTimings } from './timing';
 
 export interface SurahTrack {
@@ -18,6 +18,11 @@ export interface SurahTrack {
   surah: number;
   recitation: Recitation;
   url: string;
+  /**
+   * The narration the recording follows; verse numbers (timings, currentAyah) are in its
+   * count. null: a narration without a mushaf in the app, so no verse follow.
+   */
+  riwaya: OtherRiwaya | 'hafs' | null;
 }
 export interface RadioStation {
   id: string;
@@ -83,7 +88,15 @@ let trackToken = 0;
  */
 export async function playSurah(
   surah: number,
-  opts: { ayah?: number; recitationId?: number; at?: number; autoplay?: boolean; queued?: boolean } = {},
+  opts: {
+    ayah?: number;
+    recitationId?: number;
+    /** Play in the voice chosen for this narration (`ayah` is in its count). */
+    riwaya?: Riwaya;
+    at?: number;
+    autoplay?: boolean;
+    queued?: boolean;
+  } = {},
 ): Promise<boolean> {
   // Any other surah started from outside the list ends the list; the same surah
   // (another voice, another ayah, resuming) keeps it.
@@ -106,7 +119,8 @@ export async function playSurah(
     if (token !== loadToken) return false;
     status.value = prev;
   }
-  const rec = findRecitation(opts.recitationId ?? prefs.value.reciter) ?? findRecitation(118);
+  const id = opts.recitationId ?? (opts.riwaya ? readerFor(opts.riwaya) : prefs.value.reciter);
+  const rec = findRecitation(id) ?? findRecitation(118);
   if (!rec) {
     status.value = 'error';
     return false;
@@ -126,7 +140,7 @@ export async function playSurah(
   pushRecent({ rec: rec.id, surah });
   retried = false;
   batch(() => {
-    track.value = { kind: 'surah', surah, recitation: rec, url };
+    track.value = { kind: 'surah', surah, recitation: rec, url, riwaya: recitationRiwaya(rec) };
     timings.value = null;
     time.value = opts.at ?? 0;
     duration.value = 0;
@@ -148,12 +162,18 @@ export async function playSurah(
 }
 
 async function loadTimings(rec: Recitation, surah: number, token: number, startAyah?: number) {
-  let t = rec.timed ? await exactTimings(rec.id, surah) : null;
+  const riwaya = recitationRiwaya(rec);
+  if (!riwaya) return;
+  // Another narration: its own verse count and lengths (from the mushaf data we ship).
+  const ix = riwaya === 'hafs' ? null : await riwayaIndex(riwaya).catch(() => null);
+  if (token !== trackToken || (riwaya !== 'hafs' && !ix)) return;
+  const count = ix ? ix.c[surah - 1] : chapter(surah).verses;
+  let t = rec.timed ? await exactTimings(rec.id, surah, count) : null;
   if (token !== trackToken) return;
   if (!t) {
     const dur = await waitForDuration();
     if (token !== trackToken || !dur) return;
-    t = await estimatedTimings(surah, dur);
+    t = await estimatedTimings(surah, dur, ix?.w[surah - 1]);
     if (token !== trackToken) return;
   }
   timings.value = t;
@@ -264,7 +284,9 @@ export function prev(): void {
 /** Switch reciter, keeping the surah (and roughly the ayah) the user is on. */
 export function changeRecitation(id: number): void {
   const t = track.value;
-  prefs.value = { ...prefs.value, reciter: id };
+  const r = findRecitation(id);
+  if (r) setReciter(r);
+  else prefs.value = { ...prefs.value, reciter: id };
   if (t?.kind === 'surah') void playSurah(t.surah, { recitationId: id, ayah: currentAyah.value || undefined });
 }
 
