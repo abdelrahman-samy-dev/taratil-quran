@@ -6,6 +6,8 @@ import { arNum } from '../../lib/arabic';
 import { copyText, shareText } from '../../lib/device';
 import { Icon } from '../../ui/Icon';
 import { Skeleton } from '../../ui/kit';
+import type { GharibEntry } from '../../quran/gharib';
+import { GharibList } from '../gharib/GharibList';
 import { loadTafsir } from './editions';
 import { ayahCitation, ayahWords, paragraphs, preview, quotePieces } from './text';
 
@@ -24,6 +26,9 @@ interface ReadProps {
   /** Language and direction of the tafsir text, when it is a translation. */
   lang?: string;
   dir?: 'ltr' | 'rtl';
+  /** The meanings of the ayah's uncommon words, and whether they start open. */
+  gharib?: GharibEntry[];
+  gharibOpen?: boolean;
 }
 
 function TafsirBody({ text, expanded, onToggle }: { text: string; expanded: boolean; onToggle: () => void }) {
@@ -102,8 +107,11 @@ export const ReadCard = memo(function ReadCard({
   flash,
   lang,
   dir,
+  gharib,
+  gharibOpen,
 }: ReadProps) {
   const cite = () => ayahCitation(verse, surah, n);
+  const gharibWords = gharib ? new Set(gharib.map((e) => `${e[1]}-${e[2]}`)).size : 0;
   return (
     <article
       id={`ayah-${n}`}
@@ -141,6 +149,17 @@ export const ReadCard = memo(function ReadCard({
       <p class="quran-text tf-verse">
         {verse} <span class="ayah-num">{arNum(n)}</span>
       </p>
+
+      {gharib && gharibWords > 0 && (
+        <details class="gh-more tf-gharib" open={gharibOpen}>
+          <summary>
+            معاني الكلمات <span class="gh-more-count">{arNum(gharibWords)}</span>
+          </summary>
+          <div class="gh-more-body">
+            <GharibList verse={verse} entries={gharib} />
+          </div>
+        </details>
+      )}
 
       <div class={`tf-body${lang ? ' tf-foreign' : ''}`}>
         {tafsir === undefined ? (

@@ -441,6 +441,39 @@ test.describe('طبعة المصحف', () => {
   });
 });
 
+test.describe('معاني الكلمات', () => {
+  test('a tapped word in the mushaf shows its meaning, marked in the ayah', async ({ page }) => {
+    await page.goto('/mushaf/582');
+    const pg = page.locator('.mp-page[data-page="582"]');
+    await expect(pg).toHaveClass(/ready/, { timeout: 30_000 });
+    // The page's ayat are listed in order for screen readers: the index of 78:25 is its data-v.
+    const vi = await pg.locator('.mp-ayat li').evaluateAll((lis) => lis.findIndex((li) => li.textContent!.trim().endsWith('﴿٢٥﴾')));
+    expect(vi).toBeGreaterThanOrEqual(0);
+    // «وَغَسَّاقٗا», the ayah's last word.
+    await pg.locator(`.mp-lines [data-v="${vi}"][data-w="-1"]`).click();
+    const sheet = page.getByRole('dialog', { name: /سورة النبأ · الآية ٢٥/ });
+    await expect(sheet.locator('.gh-hit')).toContainText('صديد أهل النار', { timeout: 15_000 });
+    // The tapped word, letters only (the order of a letter's marks may differ between texts).
+    const letters = (t: string | null) => (t ?? '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+    expect(letters(await sheet.locator('.gh-hit .gh-word').textContent())).toBe('وغساقا');
+    expect(letters(await sheet.locator('.gh-mark').textContent())).toBe('وغساقا');
+    await expect(sheet.getByRole('link', { name: 'الموسوعة القرآنية' })).toHaveAttribute('href', 'https://quranpedia.net');
+  });
+
+  test('search finds a word\'s meaning, and its link opens the tafsir with the meanings open', async ({ page }) => {
+    await page.goto('/search?q=' + encodeURIComponent('غساق'));
+    const section = page.getByRole('region', { name: 'معاني الكلمات' });
+    await expect(section.locator('.gh-res').first()).toBeVisible({ timeout: 20_000 });
+    await section.getByRole('link', { name: /سورة النبأ الآية ٢٥/ }).click();
+    await expect(page).toHaveURL(/\/tafsir\/78\?a=25/);
+    const meanings = page.locator('#ayah-25 details.tf-gharib');
+    await expect(meanings).toHaveAttribute('open', '');
+    await expect(meanings).toContainText('صديد أهل النار');
+    // The other ayat keep theirs closed.
+    await expect(page.locator('details.tf-gharib:not([open])').first()).toBeAttached();
+  });
+});
+
 test.describe('review fixes (December 2026)', () => {
   test('a wrong surah or azkar address is «not found», and each page names the tab', async ({ page }) => {
     await page.goto('/tafsir/115');

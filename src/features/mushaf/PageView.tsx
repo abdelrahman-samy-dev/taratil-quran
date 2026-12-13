@@ -2,6 +2,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
 import { chapter, surahText, type MushafPageData, type OtherRiwaya, type RiwayaPageData, riwayaIndexesOfHafs, riwayaName, riwayaPage } from '../../quran/data';
+import { wordPlaces } from '../../quran/gharib';
 import { edition, mushafPage } from '../../quran/layout';
 import { prefs, resolvedTheme, type Riwaya } from '../../state/prefs';
 import {
@@ -49,7 +50,12 @@ interface Props {
   playing?: string | null;
   /** A Hafs key to highlight (from a link) when the page is in another narration. */
   hafsSelected?: string | null;
-  onAyah?: (key: string, page: number) => void;
+  /**
+   * A tap on an ayah. On a Hafs page `word` is the tapped word's place in the ayah, ayah
+   * numbers not counted: from 0 at its start, or, for an ayah that ends on this page (it
+   * may have begun on the one before), from -1 at its end. Absent for the ayah number.
+   */
+  onAyah?: (key: string, page: number, word?: number) => void;
   side?: 'right' | 'left' | 'single';
   /** Show this narration instead of the one in the settings (the player shows the recording's). */
   riwaya?: Riwaya;
@@ -183,11 +189,12 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
   const d = data.value;
   const family = fontFamily(page, kind, look);
   const palette = tajweedPalette(kind, look);
+  const places = d ? wordPlaces(d) : [];
 
   const onClick = (e: MouseEvent) => {
     const w = (e.target as HTMLElement).closest<HTMLElement>('[data-v]');
     if (!w || !d || !onAyah) return;
-    onAyah(d.k[Number(w.dataset.v)], page);
+    onAyah(d.k[Number(w.dataset.v)], page, w.dataset.w ? Number(w.dataset.w) : undefined);
   };
 
   // The glyphs are codes of the page's font, meaningless elsewhere: copying gives the
@@ -235,7 +242,7 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
             ))}
           </div>
         ) : (
-          d.l.map((line) => {
+          d.l.map((line, li) => {
             if (line.t !== 'a' && line.t === 's') {
               return (
                 <div key={line.n} class="ln ln-s" role="heading" aria-level={2}>
@@ -265,7 +272,7 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
                   const key = d.k[vi];
                   const cls = `w${end ? ' end' : ''}${key === selected || key === focused.value ? ' sel' : ''}${key === playing ? ' play' : ''}`;
                   return (
-                    <span key={i} class={cls} data-v={vi}>
+                    <span key={i} class={cls} data-v={vi} data-w={end ? undefined : places[li][i]}>
                       {glyph}
                     </span>
                   );

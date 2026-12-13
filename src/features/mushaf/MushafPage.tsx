@@ -67,6 +67,8 @@ export default function MushafPage() {
   const riwaya = prefs.value.mushafRiwaya;
   const hafs = riwaya === 'hafs';
   const sheetKey = useSignal<string | null>(null);
+  /** The tapped word's place in the ayah, for its meaning in the sheet. */
+  const sheetWord = useSignal<number | null>(null);
   const sheetPage = useSignal(initial);
   const indexOpen = useSignal(false);
   const settingsOpen = useSignal(false);
@@ -343,8 +345,9 @@ export default function MushafPage() {
     if (drag.current?.moved || Date.now() - lastSwipe.current < 400) e.stopPropagation();
   };
 
-  const onAyah = (key: string, p: number) => {
+  const onAyah = (key: string, p: number, word?: number) => {
     tapped.value = key;
+    sheetWord.value = word ?? null;
     linked.value = null;
     sheetPage.value = p;
     sheetKey.value = key;
@@ -496,7 +499,7 @@ export default function MushafPage() {
         </span>
       </footer>
 
-      <AyahSheet ayahKey={sheetKey.value} page={sheetPage.value} riwaya={riwaya} onClose={() => (sheetKey.value = null)} />
+      <AyahSheet ayahKey={sheetKey.value} page={sheetPage.value} riwaya={riwaya} word={sheetWord.value} onClose={() => (sheetKey.value = null)} />
       <IndexSheet open={indexOpen.value} onClose={() => (indexOpen.value = false)} onGo={go} page={first} />
 
       <Sheet open={settingsOpen.value} onClose={() => (settingsOpen.value = false)} title="إعدادات القراءة">
