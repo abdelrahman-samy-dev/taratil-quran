@@ -1,0 +1,293 @@
+/* «السيرة وقصص الأنبياء»: the book list and the chapter reader. */
+
+.seerah {
+  display: grid;
+  gap: 16px;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.sr-book {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+}
+
+.sr-book-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--primary-ink);
+}
+
+.sr-book-note,
+.sr-book-meta {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+.sr-book-meta {
+  font-size: 0.9rem;
+  color: var(--text-3);
+}
+
+.sr-continue {
+  justify-self: start;
+  margin-top: 6px;
+  max-width: 100%;
+}
+
+.sr-continue > :last-child,
+.sr-continue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-tools {
+  display: flex;
+}
+
+.sr-tools .search-field {
+  flex: 1;
+}
+
+/* Chapter list */
+
+.sr-part {
+  display: grid;
+  gap: 8px;
+}
+
+.sr-part-title {
+  margin: 8px 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--accent);
+}
+
+.sr-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.sr-chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.sr-chapter:hover {
+  border-color: var(--border-strong);
+  background: var(--paper);
+}
+
+.sr-chapter:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.sr-chapter.is-last {
+  border-color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+.sr-chapter-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-full);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-chapter-t {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.sr-chapter-m {
+  flex: none;
+  color: var(--text-3);
+  font-size: 0.8rem;
+}
+
+/* Search */
+
+.sr-count {
+  margin: 0 4px 8px;
+  color: var(--text-2);
+}
+
+.sr-hit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sr-hit {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.sr-hit:hover {
+  border-color: var(--border-strong);
+}
+
+.sr-hit-ch {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.sr-hit-text {
+  font-family: var(--font-naskh);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.sr-hit-text mark,
+.sr-text mark {
+  background: var(--verse-hl-strong);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 1px;
+}
+
+.sr-more {
+  justify-self: center;
+  margin-top: 8px;
+}
+
+/* Reader */
+
+.sr-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.sr-head {
+  display: grid;
+  gap: 4px;
+}
+
+.sr-head .page-title {
+  margin: 0;
+}
+
+.sr-text {
+  font-family: var(--font-naskh);
+  font-size: calc(1.2rem * var(--quran-scale) / var(--font-scale));
+  line-height: 2.1;
+  color: var(--text);
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+
+.sr-text p {
+  margin: 0 0 0.9em;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.sr-h {
+  margin: 1.2em 0 0.5em;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--primary-ink);
+}
+
+.sr-h:first-child {
+  margin-top: 0;
+}
+
+/* A verse: the mushaf's words, set apart in colour, and its place as a link. */
+.sr-verse-text {
+  color: var(--primary-ink);
+  font-size: 1.04em;
+}
+
+.sr-ref {
+  margin-inline-start: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.72em;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sr-ref:hover {
+  text-decoration: underline;
+}
+
+.sr-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sr-pager-link {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  min-height: 56px;
+}
+
+.sr-pager-link small {
+  color: var(--text-3);
+}
+
+.sr-pager-link.is-next {
+  text-align: end;
+}
+
+.sr-pager-link:hover {
+  border-color: var(--border-strong);
+}
+
+.sr-credit {
+  margin: 8px 4px 0;
+  color: var(--text-3);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+.sr-credit bdi {
+  white-space: nowrap;
+}

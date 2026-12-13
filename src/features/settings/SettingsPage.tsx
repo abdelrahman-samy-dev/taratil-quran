@@ -473,6 +473,17 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'قصص الأنبياء من «البداية والنهاية» (تحقيق التركي) و«الفصول في السيرة» لابن كثير',
+    who: (
+      <>
+        <a href="https://github.com/OpenITI/0775AH/tree/master/data/0774IbnKathir" target="_blank" rel="noopener noreferrer">
+          OpenITI
+        </a>{' '}
+        (CC BY-NC-SA 4.0)
+      </>
+    ),
+  },
+  {
     what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط)',
     who: (
       <span class="set-credit-links">
