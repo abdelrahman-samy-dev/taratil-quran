@@ -183,21 +183,27 @@ interface HifzProps {
   verse: string;
   revealed: boolean;
   hint: boolean;
-  onToggle: (n: number) => void;
+  /** Called with `at` (default: the ayah number). */
+  onToggle: (at: number) => void;
   playing: boolean;
   flash: boolean;
+  /** Position across a multi-surah range, when the ayah number alone is not unique. */
+  at?: number;
+  /** Surah name for the spoken label, in a multi-surah range. */
+  surahName?: string;
 }
 
 /** One ayah in hifz (تسميع) mode: masked until tapped. */
-export const HifzCard = memo(function HifzCard({ n, verse, revealed, hint, onToggle, playing, flash }: HifzProps) {
+export const HifzCard = memo(function HifzCard({ n, verse, revealed, hint, onToggle, playing, flash, at, surahName }: HifzProps) {
+  const which = surahName ? `سورة ${surahName}، الآية ${arNum(n)}` : `الآية ${arNum(n)}`;
   const words = useMemo(() => ayahWords(verse), [verse]);
   return (
     <button
-      id={`ayah-${n}`}
+      id={at ? `tz-${at}` : `ayah-${n}`}
       class={`tf-ayah hz${revealed ? ' open' : ''}${playing ? ' playing' : ''}${flash ? ' flash' : ''}`}
-      onClick={() => onToggle(n)}
+      onClick={() => onToggle(at ?? n)}
       aria-pressed={revealed}
-      aria-label={revealed ? `الآية ${arNum(n)} ظاهرة، اضغط لإخفائها` : `الآية ${arNum(n)} مخفية، اضغط لإظهارها`}
+      aria-label={revealed ? `${which} ظاهرة، اضغط لإخفائها` : `${which} مخفية، اضغط لإظهارها`}
     >
       <span class="quran-text tf-verse" aria-hidden={revealed ? undefined : 'true'}>
         {revealed

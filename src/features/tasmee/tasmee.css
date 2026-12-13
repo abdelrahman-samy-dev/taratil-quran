@@ -1,0 +1,181 @@
+/* ── تسميع over more than one surah ─────────────────────────────────────── */
+
+/* Range header: one centred column (no previous/next surah links). */
+.tz-hero {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 2px;
+  padding: 16px 14px 14px;
+  text-align: center;
+}
+
+.tz-title {
+  margin: 0;
+  max-width: 100%;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--primary-ink);
+  text-wrap: balance;
+}
+
+.tz-change {
+  margin-top: 10px;
+  min-height: 40px;
+}
+
+/* Surah heading between the ayat of the range. */
+.tz-surah {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 18px 0 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tz-list > .tz-surah:first-child {
+  margin-top: 0;
+}
+
+.tz-surah-name {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-ink);
+}
+
+.tz-surah-meta {
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+.tz-list .tf-basmala {
+  margin: 6px 0 4px;
+}
+
+/* Picking the surahs */
+.tz-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 4px 0 24px;
+  padding: 18px;
+}
+
+.tz-setup-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tz-setup-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.tz-setup-head .hint {
+  margin: 0;
+}
+
+.tz-setup-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tz-bad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--danger-soft);
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.tz-resume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+.tz-resume > .icon {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  color: var(--primary);
+}
+
+.tz-resume-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tz-resume-title {
+  font-weight: 700;
+}
+
+.tz-resume-meta {
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+.tz-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tz-quick .chip {
+  min-height: 40px;
+}
+
+.tz-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.tz-select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.tz-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.tz-preview .icon {
+  flex: none;
+  margin-top: 4px;
+  color: var(--primary);
+}

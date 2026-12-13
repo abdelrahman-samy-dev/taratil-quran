@@ -172,9 +172,50 @@ test.describe('خطة الحفظ', () => {
     await expect(card.getByText('تمّ اليوم')).toBeVisible();
     await page.reload();
     await expect(page.locator('section.hifz').getByText('تمّ اليوم')).toBeVisible();
+    // «سمّع» opens the whole portion, both surahs.
     await page.locator('section.hifz').getByRole('link', { name: 'سمّع' }).click();
-    await expect(page).toHaveURL(/\/tafsir\/114\?a=1&mode=hifz/);
-    await expect(page.locator('.tf-list.hifz')).toBeVisible();
+    await expect(page).toHaveURL(/\/tafsir\/tasmee\?r=114-113$/);
+    await expect(page.locator('.tz-title')).toHaveText('الناس، الفلق');
+    await expect(page.locator('.tz-surah-name')).toHaveText(['سورة الناس', 'سورة الفلق']);
+  });
+});
+
+test.describe('تسميع أكثر من سورة', () => {
+  test('reveals the ayat in order across surahs and keeps the place', async ({ page }) => {
+    await page.goto('/tafsir/tasmee?r=114-112');
+    await expect(page.locator('.tz-title')).toHaveText('الناس، الفلق، الإخلاص');
+    const next = page.getByRole('button', { name: 'أظهر التالية' });
+    for (let i = 0; i < 7; i++) await next.click();
+    await expect(page.locator('.tf-count')).toContainText('٧');
+    // The seventh ayah is the first of Al-Falaq.
+    const falaq1 = page.getByRole('button', { name: /سورة الفلق، الآية ١ ظاهرة/ });
+    await expect(falaq1).toBeInViewport();
+    await expect(page.getByRole('button', { name: /سورة الفلق، الآية ٢ مخفية/ })).toBeVisible();
+    // Leaving and coming back carries on from the same place.
+    await page.goto('/tafsir/tasmee');
+    await expect(page.getByRole('link', { name: /تابع تسميعك/ })).toContainText('كشفت ٧ من ١٥');
+    await page.getByRole('link', { name: /تابع تسميعك/ }).click();
+    await expect(page.locator('.tf-count')).toContainText('٧');
+    await page.getByRole('button', { name: 'إخفاء كل الآيات' }).click();
+    await expect(page.locator('.tf-count')).toContainText('٠');
+  });
+
+  test('picks the surahs from the tafsir page', async ({ page }) => {
+    await page.goto('/tafsir/78?mode=hifz');
+    await page.getByRole('link', { name: 'سمّع أكثر من سورة' }).first().click();
+    await expect(page).toHaveURL(/\/tafsir\/tasmee\?from=78$/);
+    await page.getByLabel('وأنتهي بسورة').selectOption('80');
+    await expect(page.locator('.tz-preview')).toContainText('٣ سور');
+    await page.getByRole('button', { name: 'ابدأ التسميع' }).click();
+    await expect(page).toHaveURL(/\/tafsir\/tasmee\?r=78-80$/);
+    await expect(page.locator('.tz-title')).toHaveText('النبأ، النازعات، عبس');
+    await expect(page.locator('.tz-surah-name').first()).toHaveText('سورة النبأ');
+  });
+
+  test('a broken address asks for the surahs again', async ({ page }) => {
+    await page.goto('/tafsir/tasmee?r=115');
+    await expect(page.getByRole('alert')).toContainText('الرابط لا يحدد سورًا صحيحة');
+    await expect(page.getByRole('button', { name: 'ابدأ التسميع' })).toBeVisible();
   });
 });
 

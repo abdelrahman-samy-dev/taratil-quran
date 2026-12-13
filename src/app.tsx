@@ -8,6 +8,7 @@ const Mushaf = lazy(() => import('./features/mushaf/MushafPage'));
 const Listen = lazy(() => import('./features/listen/ListenPage'));
 const ListenMine = lazy(() => import('./features/listen/MinePage'));
 const Tafsir = lazy(() => import('./features/tafsir/TafsirPage'));
+const Tasmee = lazy(() => import('./features/tasmee/TasmeePage'));
 const Azkar = lazy(() => import('./features/azkar/AzkarPage'));
 const Prayer = lazy(() => import('./features/prayer/PrayerPage'));
 const Qibla = lazy(() => import('./features/prayer/QiblaPage'));
@@ -34,6 +35,7 @@ export function App() {
             <Route path="/listen" component={Listen} />
             <Route path="/listen/mine" component={ListenMine} />
             <Route path="/tafsir" component={Tafsir} />
+            <Route path="/tafsir/tasmee" component={Tasmee} />
             <Route path="/tafsir/:surah" component={Tafsir} />
             <Route path="/azkar" component={Azkar} />
             <Route path="/azkar/:cat" component={Azkar} />
