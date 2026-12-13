@@ -159,7 +159,17 @@ function HomeHero({ season }: { season?: Season }) {
     >
       {season && <SeasonDecor season={season} />}
       <div class="hero-copy">
-        <p class="hero-greet hand">{GREETING}</p>
+        {/* The streak sits in the greeting's row, so a long greeting wraps instead of hiding it. */}
+        <div class="hero-greet-row">
+          <p class="hero-greet hand">{GREETING}</p>
+          {streak.value > 0 && (
+            <a href="/werd" class="streak-pill" title="أيام متتالية من القراءة أو الذكر">
+              <Icon name="flame" size={16} />
+              <span>{arNum(streak.value)}</span>
+              <small>{streak.value === 1 ? 'يوم' : streak.value === 2 ? 'يومان' : streak.value <= 10 ? 'أيام' : 'يومًا'}</small>
+            </a>
+          )}
+        </div>
         <h1 class="hero-date">{hijriDate(date, prefs.value.hijriAdjust).replace(/ (هـ)$/, '\u00a0$1')}</h1>
         <p class="hero-sub">{gregorianDate(date)}</p>
         <a href="/prayer" class="hero-prayer">
@@ -186,13 +196,6 @@ function HomeHero({ season }: { season?: Season }) {
         )}
       </div>
       <Skyline phase={phase} />
-      {streak.value > 0 && (
-        <a href="/werd" class="streak-pill" title="أيام متتالية من القراءة أو الذكر">
-          <Icon name="flame" size={16} />
-          <span>{arNum(streak.value)}</span>
-          <small>{streak.value === 1 ? 'يوم' : streak.value === 2 ? 'يومان' : streak.value <= 10 ? 'أيام' : 'يومًا'}</small>
-        </a>
-      )}
     </section>
   );
 }

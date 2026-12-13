@@ -38,7 +38,7 @@
   max-width: 34ch;
   margin-top: 4px;
   font-family: var(--font-naskh);
-  font-size: calc(1.45rem * var(--font-scale));
+  font-size: 1.45rem;
   line-height: 1.95;
   text-wrap: balance;
 }
@@ -50,7 +50,7 @@
 
   .asma-hadith {
     max-width: none;
-    font-size: calc(1.75rem * var(--font-scale));
+    font-size: 1.75rem;
   }
 }
 
@@ -163,7 +163,7 @@
 .asma-name {
   margin-block: auto;
   font-family: var(--font-naskh);
-  font-size: calc(1.3rem * var(--font-scale));
+  font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.6;
   color: var(--primary-ink);
@@ -171,7 +171,7 @@
 
 @media (min-width: 720px) {
   .asma-name {
-    font-size: calc(1.45rem * var(--font-scale));
+    font-size: 1.45rem;
   }
 }
 
@@ -205,7 +205,7 @@
 .asma-detail-name {
   margin: 4px 0 12px;
   font-family: var(--font-naskh);
-  font-size: calc(2.3rem * var(--font-scale));
+  font-size: 2.3rem;
   font-weight: 700;
   line-height: 1.6;
   color: var(--primary-ink);
@@ -222,7 +222,7 @@
 
 .asma-detail-text p {
   font-family: var(--font-naskh);
-  font-size: calc(1.2rem * var(--font-scale));
+  font-size: 1.2rem;
   line-height: 2;
 }
 
@@ -282,7 +282,12 @@
 
 .asma-pager-btn span {
   font-family: var(--font-naskh);
-  font-size: calc(1.1rem * var(--font-scale));
+  font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.6;
+}
+
+/* «الله» heads the list without a number. */
+.asma-num.is-jalala {
+  background: transparent;
 }

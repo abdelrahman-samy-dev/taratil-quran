@@ -9,6 +9,8 @@ export interface DayLog {
   azkar: string[];
   /** Seconds of Quran listening. */
   listen: number;
+  /** Something of the memorisation plan done (a new portion or a review). */
+  hifz?: 1;
 }
 
 export interface Bookmark {
@@ -83,6 +85,12 @@ export function addListenSeconds(sec: number): void {
   updateDay((d) => ({ ...d, listen: d.listen + sec }));
 }
 
+/** Marks today as a memorisation day (or not, after an undo). */
+export function setHifzDay(done: boolean): void {
+  if (!!dayLog().hifz === done) return;
+  updateDay(({ hifz: _, ...d }) => (done ? { ...d, hifz: 1 } : d));
+}
+
 export function bumpStat(key: 'azkarTotal' | 'tasbeehTotal' | 'surahsListened' | 'khatmas', by = 1): void {
   stats.value = { ...stats.value, [key]: stats.value[key] + by };
 }
@@ -92,7 +100,7 @@ export const todayLog = computed(() => {
   return dayLog(today.value);
 });
 
-const active = (d?: DayLog) => !!d && (d.pages.length > 0 || d.azkar.length > 0 || d.listen >= 300);
+const active = (d?: DayLog) => !!d && (d.pages.length > 0 || d.azkar.length > 0 || d.listen >= 300 || !!d.hifz);
 
 /** Consecutive active days ending today (or yesterday, if today has no activity yet). */
 export const streak = computed(() => {

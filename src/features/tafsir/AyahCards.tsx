@@ -1,10 +1,12 @@
+import { useSignal } from '@preact/signals';
 import { memo } from 'preact/compat';
-import { useMemo } from 'preact/hooks';
+import { useEffect, useMemo } from 'preact/hooks';
 import { playSurah } from '../../audio/player';
 import { arNum } from '../../lib/arabic';
 import { copyText, shareText } from '../../lib/device';
 import { Icon } from '../../ui/Icon';
 import { Skeleton } from '../../ui/kit';
+import { loadTafsir } from './editions';
 import { ayahCitation, ayahWords, paragraphs, preview, quotePieces } from './text';
 
 interface ReadProps {
@@ -48,6 +50,39 @@ function TafsirBody({ text, expanded, onToggle }: { text: string; expanded: bool
           {expanded ? 'طيّ التفسير' : 'تابع القراءة'}
           <Icon name="chevronDown" size={16} class={expanded ? 'flip' : undefined} />
         </button>
+      )}
+    </>
+  );
+}
+
+/** Shown with an ayah that has no text in the chosen book. */
+const FALLBACK_TAFSIR = 'ar.muyassar';
+
+/**
+ * An ayah without its own text in the chosen book: it may be explained with a
+ * neighbouring ayah, or missing from the digital copy. Al-Muyassar's text follows,
+ * so the ayah is never left unexplained.
+ */
+function MissingTafsir({ surah, n }: { surah: number; n: number }) {
+  const alt = useSignal<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    alt.value = null;
+    loadTafsir(surah, FALLBACK_TAFSIR)
+      .then((t) => alive && (alt.value = t[n - 1] || null))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [surah, n]);
+  return (
+    <>
+      <p class="tf-missing">لا نص لهذه الآية في نسخة هذا الكتاب: قد يكون تفسيرها مع آية مجاورة، أو ناقصًا من النسخة الرقمية.</p>
+      {alt.value && (
+        <div class="tf-fallback">
+          <span class="tf-fallback-label">من التفسير الميسر</span>
+          <p>{alt.value}</p>
+        </div>
       )}
     </>
   );
@@ -113,7 +148,7 @@ export const ReadCard = memo(function ReadCard({
         ) : tafsir === null ? (
           <p class="tf-missing">التفسير غير متاح الآن.</p>
         ) : tafsir === '' ? (
-          <p class="tf-missing">لم يرد في هذا الكتاب تفسير مستقل لهذه الآية، وقد يكون ضمن تفسير آية مجاورة.</p>
+          <MissingTafsir surah={surah} n={n} />
         ) : (
           <div lang={lang} dir={dir}>
             <TafsirBody text={tafsir} expanded={expanded} onToggle={() => onExpand(n)} />

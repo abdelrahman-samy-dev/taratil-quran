@@ -193,7 +193,7 @@
 }
 
 .sr-text {
-  font-size: calc(1.4rem * var(--quran-scale));
+  font-size: calc(1.4rem * var(--quran-scale) / var(--font-scale));
   line-height: 2.1;
   color: var(--text);
 }
@@ -262,7 +262,7 @@
     padding: 12px 20px 14px;
   }
   .sr-text {
-    font-size: calc(1.55rem * var(--quran-scale));
+    font-size: calc(1.55rem * var(--quran-scale) / var(--font-scale));
   }
 }
 

@@ -1,4 +1,5 @@
 import type { ComponentChildren, JSX } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
 import { bannerSrc, bannerSrcSet, type BannerKey } from '../data/banners';
 import { arNum } from '../lib/arabic';
 import { Icon, type IconName } from './Icon';
@@ -48,21 +49,51 @@ export function PageHeader({
   );
 }
 
+/**
+ * Tabs in a pill. `scroll`: one row that scrolls sideways, fading at an edge that has
+ * more behind it and keeping the chosen tab in view. `wrap`: as many rows as needed.
+ */
 export function Segmented<T extends string>({
   value,
   options,
   onChange,
   label,
   scroll,
+  wrap,
 }: {
   value: T;
   options: { value: T; label: ComponentChildren }[];
   onChange: (v: T) => void;
   label: string;
   scroll?: boolean;
+  wrap?: boolean;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!scroll || !el) return;
+    // RTL: scrollLeft runs from 0 (start, on the right) to negative values.
+    const edges = () => {
+      const left = Math.abs(el.scrollLeft);
+      el.dataset.moreStart = String(left > 2);
+      el.dataset.moreEnd = String(left < el.scrollWidth - el.clientWidth - 2);
+    };
+    const active = el.querySelector<HTMLElement>('button.active');
+    if (active) {
+      const a = active.getBoundingClientRect();
+      const b = el.getBoundingClientRect();
+      if (a.left < b.left || a.right > b.right) el.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2) });
+    }
+    edges();
+    el.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+    return () => {
+      el.removeEventListener('scroll', edges);
+      window.removeEventListener('resize', edges);
+    };
+  }, [scroll, value, options.length]);
   return (
-    <div class={`segmented${scroll ? ' scroll' : ''}`} role="tablist" aria-label={label}>
+    <div ref={ref} class={`segmented${scroll ? ' scroll' : ''}${wrap ? ' wrap' : ''}`} role="tablist" aria-label={label}>
       {options.map((o) => (
         <button
           key={o.value}

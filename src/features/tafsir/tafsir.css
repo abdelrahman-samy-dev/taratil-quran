@@ -271,7 +271,7 @@ a.tf-nav:hover {
   margin: 4px 0 14px;
   text-align: center;
   color: var(--primary-ink);
-  font-size: calc(1.45rem * var(--quran-scale));
+  font-size: calc(1.45rem * var(--quran-scale) / var(--font-scale));
 }
 
 .tf-list {
@@ -353,7 +353,7 @@ a.tf-nav:hover {
   border-radius: var(--r-md);
   background: var(--surface-2);
   color: var(--text-2);
-  font-size: calc(1rem * (0.6 + 0.4 * var(--quran-scale)));
+  font-size: calc(1rem * (0.6 + 0.4 * var(--quran-scale) / var(--font-scale)));
   line-height: 2;
   overflow-wrap: anywhere;
 }
@@ -653,7 +653,7 @@ a.tf-nav:hover {
     padding: 12px 22px 20px;
   }
   .tf-verse {
-    font-size: calc(1.75rem * var(--quran-scale));
+    font-size: calc(1.75rem * var(--quran-scale) / var(--font-scale));
   }
   .tf-ayah.hz {
     padding: 14px 22px;
@@ -680,7 +680,7 @@ a.tf-nav:hover {
 
 .tf-editions-title {
   margin: 14px 4px 6px;
-  font-size: calc(0.95rem * var(--font-scale));
+  font-size: 0.95rem;
   color: var(--text-2);
 }
 
@@ -693,4 +693,24 @@ a.tf-nav:hover {
   font-weight: 400;
   color: var(--text-3, var(--text-2));
   font-size: 0.9em;
+}
+
+/* Al-Muyassar's text under an ayah the chosen book leaves without one. */
+.tf-fallback {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-inline-start: 3px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.tf-fallback-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.tf-fallback p {
+  margin: 4px 0 0;
 }

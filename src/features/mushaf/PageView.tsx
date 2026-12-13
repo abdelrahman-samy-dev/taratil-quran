@@ -1,7 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
-import { chapter, mushafPage, type MushafPageData, type OtherRiwaya, type RiwayaPageData, riwayaIndexesOfHafs, riwayaName, riwayaPage } from '../../quran/data';
+import { chapter, mushafPage, surahText, type MushafPageData, type OtherRiwaya, type RiwayaPageData, riwayaIndexesOfHafs, riwayaName, riwayaPage } from '../../quran/data';
 import { prefs, resolvedTheme, type Riwaya } from '../../state/prefs';
 import {
   type FontKind,
@@ -15,6 +15,31 @@ import {
   tajweedPalette,
 } from './fonts';
 import './page.css';
+
+/**
+ * Retrying a page that failed to load: a button, and on its own when the connection
+ * comes back. Returns the attempt number (for the loading effect's dependencies).
+ */
+function useRetry(failed: { value: boolean }) {
+  const attempt = useSignal(0);
+  useEffect(() => {
+    const again = () => failed.value && attempt.value++;
+    window.addEventListener('online', again);
+    return () => window.removeEventListener('online', again);
+  }, []);
+  return { attempt: attempt.value, retry: () => attempt.value++ };
+}
+
+function PageFailed({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div class="mp-failed" role="alert">
+      <p>تعذر تحميل الصفحة. تحقق من الاتصال بالإنترنت.</p>
+      <button type="button" class="btn btn-ghost" onClick={onRetry}>
+        إعادة المحاولة
+      </button>
+    </div>
+  );
+}
 
 interface Props {
   page: number;
@@ -90,12 +115,18 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
   const fontReady = useSignal(isFontReady(page, kind, look));
   const basmalaReady = useSignal(isFontReady(1, kind, look));
   const failed = useSignal(false);
+  const { attempt, retry } = useRetry(failed);
   const box = useRef<HTMLDivElement>(null);
+  /** The real (Unicode) text of the page's ayat, for screen readers and copying. */
+  const texts = useSignal<Record<string, string>>({});
+  /** The ayah whose hidden button has keyboard focus, shown as selected. */
+  const focused = useSignal<string | null>(null);
 
   useEffect(() => {
     let alive = true;
     failed.value = false;
     data.value = null;
+    texts.value = {};
     fontReady.value = isFontReady(page, kind, look);
     mushafPage(page)
       .then((d) => alive && (data.value = d))
@@ -106,7 +137,28 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
     return () => {
       alive = false;
     };
-  }, [page, kind, look]);
+  }, [page, kind, look, attempt]);
+
+  useEffect(() => {
+    const keys = data.value?.k;
+    if (!keys) return;
+    let alive = true;
+    const surahs = [...new Set(keys.map((k) => Number(k.split(':')[0])))];
+    Promise.all(surahs.map((n) => surahText(n)))
+      .then((all) => {
+        if (!alive) return;
+        const out: Record<string, string> = {};
+        for (const k of keys) {
+          const [s, a] = k.split(':').map(Number);
+          out[k] = all[surahs.indexOf(s)].v[a - 1] ?? '';
+        }
+        texts.value = out;
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [data.value]);
 
   const ready = !!data.value && fontReady.value;
   const hasBasmala = !!data.value?.l.some((l) => l.t === 'b');
@@ -135,6 +187,21 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
     onAyah(d.k[Number(w.dataset.v)], page);
   };
 
+  // The glyphs are codes of the page's font, meaningless elsewhere: copying gives the
+  // real text of the ayat the selection touches, with their numbers.
+  const onCopy = (e: ClipboardEvent) => {
+    const sel = window.getSelection();
+    if (!d || !sel || sel.isCollapsed || !e.clipboardData) return;
+    const seen = new Set<number>();
+    box.current?.querySelectorAll<HTMLElement>('.w[data-v]').forEach((w) => {
+      if (sel.containsNode(w, true)) seen.add(Number(w.dataset.v));
+    });
+    const keys = [...seen].sort((a, b) => a - b).map((i) => d.k[i]);
+    if (!keys.length || keys.some((k) => !texts.value[k])) return;
+    e.clipboardData.setData('text/plain', keys.map((k) => `${texts.value[k]} ﴿${arNum(Number(k.split(':')[1]))}﴾`).join(' '));
+    e.preventDefault();
+  };
+
   return (
     <article
       class={`mp-page mp-${side}${ready ? ' ready' : ''}${page <= 2 ? ' opening' : ''}`}
@@ -153,12 +220,11 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
         class={`mp-lines${kind === 'tajweed' ? ' tajweed' : ''}`}
         ref={box}
         onClick={onClick}
+        onCopy={onCopy}
         style={{ fontFamily: `${family}, var(--font-quran)`, fontPalette: palette }}
       >
         {failed.value ? (
-          <div class="mp-failed">
-            <p>تعذر تحميل الصفحة. تحقق من الاتصال بالإنترنت.</p>
-          </div>
+          <PageFailed onRetry={retry} />
         ) : !ready || !d ? (
           <div class="mp-skeleton" aria-busy="true" aria-label="جارٍ تحميل الصفحة">
             {Array.from({ length: page <= 2 ? 8 : 15 }, (_, i) => (
@@ -191,10 +257,10 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
               );
             }
             return (
-              <div key={line.n} class="ln ln-a">
+              <div key={line.n} class="ln ln-a" aria-hidden="true">
                 {line.w.map(([glyph, vi, end], i) => {
                   const key = d.k[vi];
-                  const cls = `w${end ? ' end' : ''}${key === selected ? ' sel' : ''}${key === playing ? ' play' : ''}`;
+                  const cls = `w${end ? ' end' : ''}${key === selected || key === focused.value ? ' sel' : ''}${key === playing ? ' play' : ''}`;
                   return (
                     <span key={i} class={cls} data-v={vi}>
                       {glyph}
@@ -206,6 +272,27 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
           })
         )}
       </div>
+      {ready && d && (
+        // The page's text for screen readers and the keyboard: one button per ayah (it
+        // opens the ayah's sheet); the focused one is highlighted on the page.
+        <ol class="sr-only mp-ayat" aria-label={`آيات الصفحة ${arNum(page)}`}>
+          {d.k.map((k) => {
+            const [s, a] = k.split(':').map(Number);
+            return (
+              <li key={k}>
+                <button
+                  type="button"
+                  onClick={() => onAyah?.(k, page)}
+                  onFocus={() => (focused.value = k)}
+                  onBlur={() => focused.value === k && (focused.value = null)}
+                >
+                  {texts.value[k] ?? `سورة ${chapter(s).ar}، الآية ${arNum(a)}`} ﴿{arNum(a)}﴾
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      )}
       <footer class="mp-page-foot">
         <span class="mp-page-num">{arNum(page)}</span>
       </footer>
@@ -218,6 +305,7 @@ function RiwayaPageView({ page, selected, playing, hafsSelected, onAyah, side = 
   const data = useSignal<RiwayaPageData | null>(null);
   const fontReady = useSignal(isRiwayaFontReady(riwaya));
   const failed = useSignal(false);
+  const { attempt, retry } = useRetry(failed);
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -233,7 +321,7 @@ function RiwayaPageView({ page, selected, playing, hafsSelected, onAyah, side = 
     return () => {
       alive = false;
     };
-  }, [page, riwaya]);
+  }, [page, riwaya, attempt]);
 
   const d = data.value;
   const ready = !!d && fontReady.value;
@@ -265,9 +353,7 @@ function RiwayaPageView({ page, selected, playing, hafsSelected, onAyah, side = 
       </header>
       <div class="mp-lines riwaya" ref={box} onClick={onClick} style={{ fontFamily: `${riwayaFontFamily(riwaya)}, var(--font-quran)` }}>
         {failed.value ? (
-          <div class="mp-failed">
-            <p>تعذر تحميل الصفحة. تحقق من الاتصال بالإنترنت.</p>
-          </div>
+          <PageFailed onRetry={retry} />
         ) : !ready || !d ? (
           <div class="mp-skeleton" aria-busy="true" aria-label="جارٍ تحميل الصفحة">
             {Array.from({ length: page <= 2 ? 8 : 15 }, (_, i) => (

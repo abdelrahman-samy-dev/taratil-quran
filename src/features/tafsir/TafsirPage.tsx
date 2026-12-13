@@ -1,3 +1,5 @@
+import { usePageTitle } from '../../lib/title';
+import { NotFound } from '../../layout/NotFound';
 import { useSignal } from '@preact/signals';
 import { useCallback, useEffect, useMemo, useRef } from 'preact/hooks';
 import { useLocation, useRoute } from 'preact-iso';
@@ -30,12 +32,21 @@ function pagesLabel(c: Chapter): string {
   return a === b ? `صفحة ${arNum(a)}` : `الصفحات ${arNum(a)}–${arNum(b)}`;
 }
 
-export default function TafsirPage() {
+/** /tafsir opens the last surah read; /tafsir/<n> needs n to be a surah (1–114). */
+export default function TafsirRoute() {
+  const { params } = useRoute();
+  const n = params.surah;
+  if (n !== undefined && !(/^\d{1,3}$/.test(n) && Number(n) >= 1 && Number(n) <= 114)) return <NotFound />;
+  return <TafsirPage />;
+}
+
+function TafsirPage() {
   const { params, query } = useRoute();
   const { route } = useLocation();
   const fromParam = Number.parseInt(params.surah ?? '', 10);
   const surah = useMemo(() => (fromParam >= 1 && fromParam <= 114 ? fromParam : lastSurah()), [fromParam]);
   const c = chapter(surah);
+  usePageTitle(`تفسير سورة ${c.ar}`);
   const asked = parseArNum(query.a ?? '');
   const target = asked >= 1 && asked <= c.verses ? asked : 0;
   const edition = resolveEdition(prefs.value.tafsir);

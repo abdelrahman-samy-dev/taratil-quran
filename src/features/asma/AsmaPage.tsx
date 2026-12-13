@@ -22,6 +22,13 @@ function useAsma() {
   return { data: data.value, retry };
 }
 
+/**
+ * The data counts «الله» as name 1 of 100; the 99 of the hadith are the names after it
+ * (الرحمن … الصبور). So «الله» carries no number, and the others are numbered 1–99.
+ */
+const isJalala = (n: number) => n === 1;
+const nameNo = (n: number) => n - 1;
+
 function NameSheet({ d, index, onMove, onClose }: { d: AsmaData; index: number; onMove: (i: number) => void; onClose: () => void }) {
   const item = d.names[index];
   const prev = d.names[index - 1];
@@ -40,7 +47,7 @@ function NameSheet({ d, index, onMove, onClose }: { d: AsmaData; index: number; 
 
   if (!item) return null;
   return (
-    <Sheet open onClose={onClose} title={`الاسم ${arNum(item.n)} من ${arNum(d.names.length)}`}>
+    <Sheet open onClose={onClose} title={isJalala(item.n) ? 'اسم الجلالة' : `الاسم ${arNum(nameNo(item.n))} من ${arNum(d.names.length - 1)}`}>
       <article class="asma-detail" aria-live="polite">
         <h3 class="asma-detail-name">{item.name}</h3>
         <blockquote class="asma-detail-text">
@@ -119,7 +126,9 @@ export default function AsmaPage() {
             {shown.map((x) => (
               <li key={x.n}>
                 <button class="asma-card" onClick={() => (open.value = indexOf(x.n))}>
-                  <span class="asma-num">{arNum(x.n)}</span>
+                  <span class={`asma-num${isJalala(x.n) ? ' is-jalala' : ''}`} aria-hidden={isJalala(x.n) || undefined}>
+                    {isJalala(x.n) ? '' : arNum(nameNo(x.n))}
+                  </span>
                   <span class="asma-name">{x.name}</span>
                 </button>
               </li>
@@ -129,7 +138,9 @@ export default function AsmaPage() {
           <footer class="asma-note">
             <p>
               الأسماء على ترتيب الرواية التي شرحها أبو سليمان الخطابي (ت {arNum(data.source.died)}هـ) في كتابه «{data.source.book}»، وهي
-              رواية الوليد بن مسلم، وأولها اسم الجلالة. والشرح تحت كل اسم من كلام الخطابي نفسه، مختصرًا.
+              رواية الوليد بن مسلم. يأتي فيها اسم الجلالة «الله» أولًا، ثم الأسماء التسعة والتسعون من «الرحمن» إلى «الصبور»؛ لذلك لا يحمل اسم
+              الجلالة رقمًا هنا. وسرد الأسماء ليس في لفظ حديث الصحيحين أعلاه، وإنما جاء في رواية الوليد بن مسلم عند الترمذي. والشرح تحت كل
+              اسم من كلام الخطابي نفسه، مختصرًا.
             </p>
             <p>
               المصدر: نص الكتاب في{' '}

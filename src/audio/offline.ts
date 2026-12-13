@@ -129,6 +129,33 @@ export async function removeDownload(url: string): Promise<void> {
   setState(url, null);
 }
 
+/** How long a removed download can still be brought back. */
+const UNDO_MS = 6000;
+
+/**
+ * Removes one download the gentle way: it leaves the lists at once, and the file is
+ * deleted a few seconds later unless «تراجع» brings it back (one tap shouldn't lose a
+ * download that took minutes).
+ */
+export function removeDownloadSoftly(url: string, title?: string): void {
+  const entry = downloads.value.find((d) => d.url === url);
+  downloads.value = downloads.value.filter((d) => d.url !== url);
+  setState(url, null);
+  const timer = setTimeout(() => void removeDownload(url), UNDO_MS);
+  toast(
+    title ? `حُذف تحميل ${title}` : 'حُذف التحميل',
+    {
+      label: 'تراجع',
+      run: () => {
+        clearTimeout(timer);
+        if (entry && !downloads.value.some((d) => d.url === url)) downloads.value = [...downloads.value, entry];
+        setState(url, 'done');
+      },
+    },
+    UNDO_MS,
+  );
+}
+
 export async function clearDownloads(): Promise<void> {
   try {
     await caches.delete(AUDIO_CACHE);

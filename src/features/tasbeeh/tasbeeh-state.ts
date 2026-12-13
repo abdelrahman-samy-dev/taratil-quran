@@ -201,11 +201,20 @@ export function resetSession(): Snapshot {
   return prev;
 }
 
-/** Changes the dhikr, target or mode; a change starts a new session. */
+/**
+ * Changes the dhikr, target or mode. Another dhikr or mode starts a new session (and
+ * returns the old one, for "تراجع"); another target keeps counting the same session.
+ */
 export function configure(patch: Partial<Config>): Snapshot | null {
   const next = sanitizeConfig({ ...config.value, ...patch });
   const cur = config.value;
-  if (next.mode === cur.mode && next.preset === cur.preset && next.custom === cur.custom && next.target === cur.target) return null;
+  const same = next.mode === cur.mode && next.preset === cur.preset && next.custom === cur.custom;
+  if (same && next.target === cur.target) return null;
+  if (same) {
+    config.value = next;
+    flush();
+    return null;
+  }
   const prev = { config: cur, count: count.value };
   config.value = next;
   count.value = 0;
