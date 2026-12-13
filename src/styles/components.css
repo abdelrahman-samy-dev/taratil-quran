@@ -873,6 +873,11 @@ input[type='range']::-moz-range-thumb {
   padding-top: 0;
 }
 
+/* Space under the sheet's title: on the sticky row, so it stays while the list scrolls. */
+.picker-sheet .picker-tools {
+  padding-top: 10px;
+}
+
 .main:focus,
 .main:focus-visible {
   box-shadow: none;
