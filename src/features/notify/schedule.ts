@@ -38,6 +38,26 @@ export type SalawatEvery = (typeof SALAWAT_EVERY)[number];
 
 export const SALAWAT_TEXT = 'اللهم صلِّ وسلم وبارك على نبينا محمد';
 
+/** Prayers the memorisation reminder can follow. */
+export const HIFZ_AFTER = ['fajr', 'asr', 'maghrib', 'isha'] as const;
+export type HifzAfter = (typeof HIFZ_AFTER)[number];
+/** Minutes after the adhan for a reminder that follows a prayer. */
+export const HIFZ_AFTER_MIN = 30;
+/** When the memorisation reminder comes: after a prayer, or minutes after midnight on the device clock. */
+export type HifzAt = HifzAfter | number;
+
+export const HIFZ_TITLE = 'ورد الحفظ';
+/** Body when the app sent no text. */
+export const HIFZ_DEFAULT_TEXT = 'حان وقت حفظك اليوم ومراجعتك.';
+
+export interface HifzReminder {
+  at: HifzAt;
+  /** The body, written by the app: today's portion. */
+  text: string;
+  /** Device day (YYYY-MM-DD) whose portion is already done: no reminder that day. */
+  done: string;
+}
+
 /** Local times of the daily reminders, in minutes after midnight. */
 export const AT = {
   occasion: 8 * 60,
@@ -68,9 +88,11 @@ export interface NotifyPrefs {
   hadith: boolean;
   friday: boolean;
   occasions: boolean;
+  /** Daily memorisation reminder; null when off (or no plan). */
+  hifz: HifzReminder | null;
 }
 
-export type NotifyKind = 'prayer' | 'salawat' | 'hadith' | 'friday' | 'occasion';
+export type NotifyKind = 'prayer' | 'salawat' | 'hadith' | 'friday' | 'occasion' | 'hifz';
 
 export interface Due {
   /** When to show it (ms since epoch). */
@@ -132,7 +154,24 @@ function localNoon(ymd: YMD): Date {
   return new Date(ymd.y, ymd.m - 1, ymd.d, 12);
 }
 
+/** YYYY-MM-DD of a calendar day (the app's day keys). */
+export function ymdKey(ymd: YMD): string {
+  return `${ymd.y}-${String(ymd.m).padStart(2, '0')}-${String(ymd.d).padStart(2, '0')}`;
+}
+
 // ── Prefs from the app (untrusted on the server) ─────────────────────────────
+
+function normalizeHifz(raw: unknown): HifzReminder | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const h = raw as Record<string, unknown>;
+  let at: HifzAt;
+  if ((HIFZ_AFTER as readonly unknown[]).includes(h.at)) at = h.at as HifzAfter;
+  else if (typeof h.at === 'number' && Number.isInteger(h.at) && h.at >= 0 && h.at < 24 * 60) at = h.at;
+  else return null;
+  const text = typeof h.text === 'string' ? h.text.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
+  const done = typeof h.done === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(h.done) ? h.done : '';
+  return { at, text, done };
+}
 
 const clampInt = (v: unknown, min: number, max: number, dflt = 0) => {
   const n = typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : dflt;
@@ -182,11 +221,12 @@ export function normalizePrefs(raw: unknown): NotifyPrefs | null {
     hadith: r.hadith === true,
     friday: r.friday === true,
     occasions: r.occasions === true,
+    hifz: normalizeHifz(r.hifz),
   };
 }
 
 export function anyEnabled(p: NotifyPrefs): boolean {
-  return p.prayers.length > 0 || p.salawat > 0 || p.hadith || p.friday || p.occasions;
+  return p.prayers.length > 0 || p.salawat > 0 || p.hadith || p.friday || p.occasions || !!p.hifz;
 }
 
 // ── Events ───────────────────────────────────────────────────────────────────
@@ -304,6 +344,37 @@ function dailyEvents(p: NotifyPrefs, ymd: YMD): Due[] {
   return out;
 }
 
+/**
+ * The memorisation reminder of one day: after a prayer (`placeDay`, prayer
+ * city) or at a time on the device clock (`deviceDay`). None on the day the
+ * app says the portion is done.
+ */
+function hifzEvent(p: NotifyPrefs, deviceDay: YMD, placeDay: YMD): Due[] {
+  const h = p.hifz;
+  if (!h) return [];
+  let at: number;
+  if (typeof h.at === 'number') at = zonedTime(deviceDay, h.at, p.tz);
+  else {
+    const t = computeDay(p.place, p.calc, placeDay, false).times[h.at];
+    if (!isValidDate(t)) return [];
+    at = t.getTime() + HIFZ_AFTER_MIN * MIN;
+  }
+  const day = ymdKey(zonedYMD(new Date(at), p.tz));
+  if (day === h.done) return [];
+  return [
+    {
+      at,
+      kind: 'hifz',
+      id: `hifz:${day}`,
+      title: HIFZ_TITLE,
+      body: h.text || HIFZ_DEFAULT_TEXT,
+      url: '/werd',
+      tag: 'hifz',
+      ttl: 6 * 60 * 60,
+    },
+  ];
+}
+
 /** Every event on the calendar days around `t` (from `before` days back to `after` days ahead). */
 function eventsAround(p: NotifyPrefs, t: number, before: number, after: number): Due[] {
   const out: Due[] = [];
@@ -313,6 +384,7 @@ function eventsAround(p: NotifyPrefs, t: number, before: number, after: number):
   for (let i = -before; i <= after; i++) {
     out.push(...prayerEvents(p, addDaysYMD(placeDay, i)));
     out.push(...dailyEvents(p, addDaysYMD(deviceDay, i)));
+    out.push(...hifzEvent(p, addDaysYMD(deviceDay, i), addDaysYMD(placeDay, i)));
   }
   return out.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
 }

@@ -12,6 +12,7 @@ import { ChoiceGroup } from '../settings/controls';
 import { PRAYER_NAMES, SALAH_KEYS, type SalahKey } from '../prayer/calc';
 import { isDefaultLocation, prayerLocation, prayerSettings } from '../prayer/prayer-state';
 import { setReminders } from '../prayer/reminders';
+import { HifzReminderSetting } from './HifzReminder';
 import { DENIED_TEXT, disablePush, enablePush, pushBusy, pushError, pushSupport, sendTest, startPushSync } from './push';
 import { AT, type SalawatEvery, SALAWAT_TEXT, nextEvent } from './schedule';
 import { buildPrefs, notifyChoices, setChoice } from './state';
@@ -119,7 +120,7 @@ export function NotifySection() {
         <span class="setting-text">
           <span class="setting-label">{c.on ? 'الإشعارات مفعّلة' : 'إشعارات تراتيل'}</span>
           <span class="setting-hint">
-            {c.on ? 'تصل إلى هذا الجهاز حتى والتطبيق مغلق.' : 'مواقيت الصلاة، والصلاة على النبي ﷺ، وحديث اليوم، حتى والتطبيق مغلق.'}
+            {c.on ? 'تصل إلى هذا الجهاز حتى والتطبيق مغلق.' : 'مواقيت الصلاة، والصلاة على النبي ﷺ، وحديث اليوم، وتذكير الحفظ، حتى والتطبيق مغلق.'}
           </span>
         </span>
         {c.on ? (
@@ -189,6 +190,7 @@ export function NotifySection() {
         checked={c.occasions}
         onChange={(v) => setChoice('occasions', v)}
       />
+      <HifzReminderSetting />
       {/* Turned on before push existed: let the user switch it off here. */}
       {!c.on && prayerSettings.value.notify && <InAppReminder />}
 

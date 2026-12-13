@@ -1,0 +1,87 @@
+/* ── Memorisation reminder (Settings and the plan card) ─────────────────── */
+.hifz-remind-time {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.set-block .hifz-remind-time {
+  margin-top: 4px;
+  max-width: 320px;
+}
+
+.hifz-remind {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.hifz-remind.on {
+  background: var(--primary-soft);
+}
+
+p.hifz-remind {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.hifz-remind .icon {
+  flex: none;
+  color: var(--primary);
+  vertical-align: -3px;
+}
+
+.hifz-remind-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.hifz-remind-text .icon {
+  margin-top: 4px;
+}
+
+.hifz-remind-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hifz-remind-controls .hifz-remind-time {
+  flex: 1 1 180px;
+}
+
+.hifz-remind-controls .btn {
+  min-height: 44px;
+}
+
+.hifz-remind-error {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* Settings without a plan: text only, nothing to tap but the link. */
+.hifz-remind-none {
+  cursor: default;
+}
+
+.hifz-remind-none a {
+  color: var(--primary);
+  font-weight: 700;
+}
