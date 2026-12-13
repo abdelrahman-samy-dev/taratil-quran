@@ -60,6 +60,14 @@ export const NAV: NavItem[] = [
   { path: '/radio', label: 'إذاعات القرآن', short: 'الإذاعة', icon: 'radio', group: 'more', blurb: 'بث مباشر' },
   { path: '/library', label: 'المكتبة المرئية', short: 'المرئيات', icon: 'play', group: 'more', blurb: 'تلاوات ودروس وخطب' },
   { path: '/hadith', label: 'الأحاديث', icon: 'library', group: 'more', blurb: 'كتب السنة' },
+  {
+    path: '/seerah',
+    label: 'السيرة وقصص الأنبياء',
+    short: 'السيرة',
+    icon: 'palm',
+    group: 'more',
+    blurb: 'من كتب ابن كثير',
+  },
   { path: '/settings', label: 'الإعدادات', icon: 'settings', group: 'more' },
 ];
 

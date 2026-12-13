@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * public/sitemap.xml: the app's sections, every surah's tafsir, the hadith books and
- * the «تعلّم» courses. Run again when a book or a course is added.
+ * the «تعلّم» courses and the seerah chapters. Run again when a book or a course is added.
  *   node scripts/build-sitemap.mjs
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,18 +10,22 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://taratil-quran.vercel.app';
-const SECTIONS = ['', 'mushaf', 'listen', 'tafsir', 'azkar', 'azkar/morning', 'azkar/evening', 'azkar/hisn', 'prayer', 'qibla', 'tasbeeh', 'asma', 'radio', 'hadith', 'werd', 'search', 'library', 'learn'];
+const SECTIONS = ['', 'mushaf', 'listen', 'tafsir', 'azkar', 'azkar/morning', 'azkar/evening', 'azkar/hisn', 'prayer', 'qibla', 'tasbeeh', 'asma', 'radio', 'hadith', 'werd', 'search', 'library', 'learn', 'seerah', 'seerah/fusul'];
 
 const catalog = readFileSync(join(ROOT, 'src/features/hadith/catalog.ts'), 'utf8');
 const books = [...catalog.matchAll(/slug: '([a-z]+)'/g)].map((m) => m[1]);
 const learn = JSON.parse(readFileSync(join(ROOT, 'src/data/learn.json'), 'utf8'));
 const courses = learn.courses.map((c) => c.id ?? c.slug ?? c.key);
+const seerah = ['qisas', 'fusul'].flatMap((b) =>
+  JSON.parse(readFileSync(join(ROOT, `public/data/seerah/${b}/index.json`), 'utf8')).parts.flatMap((p) => p.ch.map((c) => `seerah/${b}/${c.n}`)),
+);
 
 const paths = [
   ...SECTIONS,
   ...Array.from({ length: 114 }, (_, i) => `tafsir/${i + 1}`),
   ...books.map((b) => `hadith/${b}`),
   ...courses.map((c) => `learn/${c}`),
+  ...seerah,
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

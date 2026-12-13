@@ -306,6 +306,34 @@ test.describe('رياض الصالحين', () => {
   });
 });
 
+test.describe('السيرة وقصص الأنبياء', () => {
+  test('reads a story with its ayat linked to the tafsir, then continues from it', async ({ page }) => {
+    await page.goto('/seerah');
+    await expect(page.locator('.sr-chapter')).toHaveCount(25, { timeout: 20_000 });
+    await page.locator('.sr-chapter', { hasText: 'هود عليه السلام' }).click();
+    await expect(page).toHaveURL(/\/seerah\/qisas\/4$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'هود عليه السلام' })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.sr-verse-text').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'تفسير الفجر: ٦–٧' }).first()).toHaveAttribute('href', '/tafsir/89?a=6');
+    await expect(page.locator('.sr-pager-link.is-next')).toContainText('صالح عليه السلام');
+
+    await page.getByRole('navigation', { name: 'مسار الصفحة' }).getByRole('link', { name: 'قصص الأنبياء' }).click();
+    await expect(page.getByRole('link', { name: /أكمل: هود عليه السلام/ })).toBeVisible();
+  });
+
+  test('searches the seerah and opens the place found', async ({ page }) => {
+    await page.goto('/seerah');
+    await page.getByRole('tab', { name: 'السيرة النبوية' }).click();
+    await expect(page).toHaveURL(/\/seerah\/fusul$/);
+    await expect(page.locator('.sr-chapter')).toHaveCount(76, { timeout: 20_000 });
+    await page.getByRole('searchbox').fill('بدر');
+    await expect(page.locator('.sr-count')).toContainText('«بدر»', { timeout: 30_000 });
+    await page.locator('.sr-hit').first().click();
+    await expect(page).toHaveURL(/\/seerah\/fusul\/\d+\?p=\d+&q=/);
+    await expect(page.locator('.sr-text mark').first()).toBeInViewport({ timeout: 20_000 });
+  });
+});
+
 test.describe('تعلّم القرآن', () => {
   test.beforeEach(async ({ page }) => {
     // Only the embed address is checked: keep YouTube itself out of the test.
