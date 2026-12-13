@@ -257,8 +257,8 @@ export const studyDays = (plan: HifzPlan) => Object.values(plan.days).filter((d)
 export const countAyat = (n: number) => plural(n, 'آية واحدة', 'آيتان', 'آيات', 'آية');
 export const countSurahs = (n: number) => plural(n, 'سورة واحدة', 'سورتان', 'سور', 'سورة');
 
-/** "سورة النبأ: الآيات ١–١٦"، "سورة الناس كاملة"، "الناس، الفلق، الإخلاص (١–٢)" */
-export function rangeLabel(seq: Seq, from: number, to: number): string {
+/** [from, to) along the plan, as stretches of ayat inside one surah each, in order. */
+export function segments(seq: Seq, from: number, to: number): { s: number; a1: number; a2: number }[] {
   const parts: { s: number; a1: number; a2: number }[] = [];
   for (let i = from; i < to; ) {
     const { s, a } = locate(seq, i);
@@ -266,6 +266,12 @@ export function rangeLabel(seq: Seq, from: number, to: number): string {
     parts.push({ s, a1: a, a2: a + (end - i) - 1 });
     i = end;
   }
+  return parts;
+}
+
+/** "سورة النبأ: الآيات ١–١٦"، "سورة الناس كاملة"، "الناس، الفلق، الإخلاص (١–٢)" */
+export function rangeLabel(seq: Seq, from: number, to: number): string {
+  const parts = segments(seq, from, to);
   const full = (p: (typeof parts)[number]) => p.a1 === 1 && p.a2 === chapter(p.s).verses;
   const span = (p: (typeof parts)[number]) => (p.a1 === p.a2 ? arNum(p.a1) : `${arNum(p.a1)}–${arNum(p.a2)}`);
   if (parts.length === 1) {

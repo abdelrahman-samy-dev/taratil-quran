@@ -433,6 +433,13 @@ a.tf-nav:hover {
   margin: 0 0 12px;
 }
 
+.tf-hifz-help a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .tf-ayah.hz {
   position: relative;
   display: block;

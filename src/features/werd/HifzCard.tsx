@@ -28,6 +28,7 @@ import {
   markNear,
   rangeLabel,
   scopeLabel,
+  segments,
   sequence,
   studyDays,
   todayTasks,
@@ -38,6 +39,7 @@ import {
   type Seq,
   type Task,
 } from './hifz';
+import { formatRange } from '../tasmee/range';
 import { countDays, dayLabel } from './logic';
 
 /** Days needed to memorise [from, end) at `daily` lines a day. */
@@ -400,7 +402,7 @@ function TaskBlock(props: {
         <button class="btn btn-sm btn-ghost" onClick={() => void playSurah(s, { ayah: a, riwaya: 'hafs' })}>
           <Icon name="headphones" size={16} /> استمع
         </button>
-        <a class="btn btn-sm btn-ghost" href={`/tafsir/${s}?a=${a}&mode=hifz`}>
+        <a class="btn btn-sm btn-ghost" href={`/tafsir/tasmee?r=${formatRange(segments(seq, task.from, task.to))}`}>
           <Icon name="eyeOff" size={16} /> سمّع
         </a>
       </div>

@@ -16,13 +16,13 @@ import { type GharibEntry, gharibSurah } from '../../quran/gharib';
 import { HifzCard, ReadCard } from './AyahCards';
 import { EditionSheet } from './EditionSheet';
 import { loadTafsir, resolveEdition, type Edition } from './editions';
+import { hintFirstWord, scrollToAyah } from './shared';
 import { SCALE_MAX, SCALE_MIN, SCALE_STEP, clampScale, nextHidden } from './text';
 import './tafsir.css';
 
 type Mode = 'read' | 'hifz';
 
 const mode = persisted<Mode>('tafsir:mode', 'read');
-const hintFirstWord = persisted<boolean>('tafsir:hint', true);
 
 function lastSurah(): number {
   const n = Math.floor(Number(read<number>('tafsir:last', 1)));
@@ -436,7 +436,8 @@ function SurahView(props: ViewProps) {
         <>
           {hifz && revealedCount === 0 && (
             <p class="hint tf-hifz-help">
-              اقرأ من حفظك، ثم اضغط على الآية لتتحقّق منها، أو استعمل «أظهر التالية».
+              اقرأ من حفظك، ثم اضغط على الآية لتتحقّق منها، أو استعمل «أظهر التالية».{' '}
+              <a href={`/tafsir/tasmee?from=${surah}`}>سمّع أكثر من سورة</a>
             </p>
           )}
           {start.value > 1 && (
@@ -503,6 +504,11 @@ function SurahView(props: ViewProps) {
                   <Icon name="refresh" size={18} /> ابدأ التسميع من جديد
                 </button>
               )}
+              {hifz && (
+                <a class="btn btn-ghost" href={`/tafsir/tasmee?from=${surah}`}>
+                  <Icon name="eyeOff" size={18} /> سمّع أكثر من سورة
+                </a>
+              )}
               {next && (
                 <a class="tf-next-surah" href={`/tafsir/${next.id}`}>
                   <span class="tf-next-kicker">السورة التالية</span>
@@ -516,25 +522,4 @@ function SurahView(props: ViewProps) {
       )}
     </>
   );
-}
-
-function reducedMotion(): boolean {
-  return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-/**
- * Scrolls an ayah just below the sticky toolbar (or to the middle of the free
- * area). Measured from the toolbar's stuck position, so it does not depend on
- * the page's scroll-padding or on the toolbar's current height.
- */
-function scrollToAyah(el: HTMLElement, center: boolean, smooth: boolean): void {
-  const bar = document.querySelector<HTMLElement>('.tf-bar');
-  const stuckBottom = bar ? (Number.parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight : 0;
-  const r = el.getBoundingClientRect();
-  const free = window.innerHeight - stuckBottom;
-  const gap = center && r.height < free ? (free - r.height) / 2 : 10;
-  window.scrollTo({
-    top: Math.max(0, window.scrollY + r.top - stuckBottom - gap),
-    behavior: smooth && !reducedMotion() ? 'smooth' : 'auto',
-  });
 }
