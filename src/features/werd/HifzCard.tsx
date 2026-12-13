@@ -3,7 +3,8 @@ import { useEffect, useMemo } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { playSurah } from '../../audio/player';
 import { arNum } from '../../lib/arabic';
-import { chapter, chapters, surahText } from '../../quran/data';
+import { chapters } from '../../quran/data';
+import { pageOf } from '../../quran/layout';
 import { daysBetween, setHifzDay, today } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
 import { Progress, Skeleton } from '../../ui/kit';
@@ -382,14 +383,7 @@ function TaskBlock(props: {
   const { s, a } = locate(seq, task.from);
   const ayat = task.to - task.from;
 
-  const openMushaf = async () => {
-    try {
-      const text = await surahText(s);
-      route(`/mushaf/${text.p[a - 1]}?k=${s}:${a}`);
-    } catch {
-      route(`/mushaf/${chapter(s).pages[0]}`);
-    }
-  };
+  const openMushaf = () => route(`/mushaf/${pageOf(s, a)}?k=${s}:${a}`);
 
   return (
     <div class={`werd-portion hifz-task${task.done ? ' done' : ''}`}>

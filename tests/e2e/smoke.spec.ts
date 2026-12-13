@@ -417,6 +417,30 @@ test.describe('تلاواتي', () => {
   });
 });
 
+test.describe('طبعة المصحف', () => {
+  test('reads the 1405 print in its own font and pages, and an ayah link lands on its page there', async ({ page }) => {
+    // 5:77 is on page 120 of the 1421 print and opens page 121 in the 1405 one.
+    // Each page sets its own page font; a spread shows two pages.
+    const pageIn = (family: string) => page.locator(`.mp-lines[style*="font-family: ${family},"] .ln-a`).first();
+    await page.goto('/mushaf/120?k=5:77');
+    await expect(pageIn('qcf-p120')).toBeVisible({ timeout: 30_000 });
+
+    await page.getByRole('button', { name: 'إعدادات القراءة' }).click();
+    const sheet = page.getByRole('dialog', { name: 'إعدادات القراءة' });
+    const tajweed = sheet.getByRole('checkbox', { name: /^ألوان التجويد/ });
+    await expect(tajweed).toBeVisible();
+    await sheet.getByRole('tab', { name: 'طبعة ١٤٠٥هـ' }).click();
+    await expect(tajweed).toBeHidden();
+    await page.keyboard.press('Escape');
+
+    await expect(pageIn('qcf1-p120')).toBeVisible({ timeout: 30_000 });
+    await page.goto('/mushaf/120?k=5:77');
+    await expect(page).toHaveURL(/\/mushaf\/121$/);
+    await expect(pageIn('qcf1-p121')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('.mushaf-title')).toContainText('المائدة');
+  });
+});
+
 test.describe('review fixes (December 2026)', () => {
   test('a wrong surah or azkar address is «not found», and each page names the tab', async ({ page }) => {
     await page.goto('/tafsir/115');

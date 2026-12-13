@@ -6,7 +6,8 @@ import { RECITER_PHOTOS } from '../../data/photos';
 import { arNum } from '../../lib/arabic';
 import { hijriDate, timeOfDay } from '../../lib/format';
 import { RIWAYAT, riwayaEdition } from '../../quran/data';
-import { DEFAULT_PREFS, prefs, setPref, type MushafTone, type Riwaya, type Shape, type Theme } from '../../state/prefs';
+import { edition, EDITION_HINT, EDITIONS } from '../../quran/layout';
+import { DEFAULT_PREFS, prefs, setPref, type MushafEdition, type MushafTone, type Riwaya, type Shape, type Theme } from '../../state/prefs';
 import { Icon, type IconName } from '../../ui/Icon';
 import { PageHeader, Switch } from '../../ui/kit';
 import { Mark } from '../../ui/Logo';
@@ -289,13 +290,27 @@ function ReadingSection() {
       </div>
       {p.mushafRiwaya === 'hafs' && (
         <>
-          <Switch
-            label="ألوان التجويد"
-            hint="تلوين أحكام التجويد في صفحات المصحف"
-            checked={p.mushafTajweed}
-            onChange={(v) => setPref('mushafTajweed', v)}
-          />
-          {p.mushafTajweed && <TajweedLegend />}
+          <div class="set-block">
+            <ChoiceGroup<MushafEdition>
+              name="set-edition"
+              legend="طبعة المصحف"
+              value={edition.value}
+              onChange={(v) => setPref('mushafEdition', v)}
+              options={EDITIONS.map((e) => ({ value: e.id, label: e.label }))}
+            />
+            <p class="setting-hint">{EDITION_HINT}</p>
+          </div>
+          {edition.value === '1421' && (
+            <>
+              <Switch
+                label="ألوان التجويد"
+                hint="تلوين أحكام التجويد في صفحات المصحف"
+                checked={p.mushafTajweed}
+                onChange={(v) => setPref('mushafTajweed', v)}
+              />
+              {p.mushafTajweed && <TajweedLegend />}
+            </>
+          )}
         </>
       )}
 

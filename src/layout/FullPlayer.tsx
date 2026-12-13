@@ -36,7 +36,8 @@ import type { QueueItem } from '../audio/library';
 import { downloadRecitation, downloadState, removeDownloadSoftly } from '../audio/offline';
 import { arNum, plural } from '../lib/arabic';
 import { clock } from '../lib/format';
-import { chapter, parseKey, placeLabel, riwayaIndex, riwayaName, riwayaPageOf, surahText } from '../quran/data';
+import { chapter, parseKey, placeLabel, riwayaIndex, riwayaName, riwayaPageOf } from '../quran/data';
+import { edition, pageOf as ayahPage, surahPages } from '../quran/layout';
 import { prefs } from '../state/prefs';
 import type { PageView } from '../features/mushaf/PageView';
 
@@ -59,6 +60,8 @@ export function FullPlayer() {
   const scroller = useRef<HTMLDivElement>(null);
   const surah = t?.kind === 'surah' ? t.surah : 0;
   const riwaya = t?.kind === 'surah' ? t.riwaya : null;
+  // Pages of the print the Hafs mushaf is read in; the other narrations follow the 1421 pages.
+  const ed = riwaya === 'hafs' ? edition.value : '1421';
 
   // The mushaf page component (and its fonts/styles) loads only when the player opens.
   useEffect(() => {
@@ -69,12 +72,9 @@ export function FullPlayer() {
     if (!open || !surah) return;
     let alive = true;
     pageOf.value = null;
-    viewPage.value = chapter(surah).pages[0];
+    viewPage.value = surahPages(surah, ed)[0];
     const set = (count: number, of: (a: number) => number) => alive && (pageOf.value = { surah, count, of });
-    if (riwaya === 'hafs')
-      surahText(surah)
-        .then((d) => set(d.p.length, (a) => d.p[a - 1]))
-        .catch(() => {});
+    if (riwaya === 'hafs') set(chapter(surah).verses, (a) => ayahPage(surah, a, ed));
     else if (riwaya)
       riwayaIndex(riwaya)
         .then((ix) => set(ix.c[surah - 1], (a) => riwayaPageOf(ix, surah, a)))
@@ -82,7 +82,7 @@ export function FullPlayer() {
     return () => {
       alive = false;
     };
-  }, [open, surah, riwaya]);
+  }, [open, surah, riwaya, ed]);
 
   // Follow the recitation: show the page of the ayah being recited, unless the user is browsing.
   const ayah = currentAyah.value;
@@ -105,6 +105,7 @@ export function FullPlayer() {
 
   if (!t || t.kind !== 'surah') return null;
   const c = chapter(t.surah);
+  const [firstPage, lastPage] = surahPages(t.surah, ed);
   const exact = timings.value?.exact;
   const dl = downloadState.value[t.url];
 
@@ -185,25 +186,25 @@ export function FullPlayer() {
             <button
               class="icon-btn"
               aria-label="الصفحة السابقة"
-              disabled={viewPage.value <= c.pages[0]}
+              disabled={viewPage.value <= firstPage}
               onClick={() => {
                 userMovedAt.current = Date.now();
-                viewPage.value = Math.max(c.pages[0], viewPage.value - 1);
+                viewPage.value = Math.max(firstPage, viewPage.value - 1);
               }}
             >
               <Icon name="chevronRight" size={20} />
             </button>
             <span>
               صفحة {arNum(viewPage.value)}
-              <small> · من {arNum(c.pages[0])} إلى {arNum(c.pages[1])}</small>
+              <small> · من {arNum(firstPage)} إلى {arNum(lastPage)}</small>
             </span>
             <button
               class="icon-btn"
               aria-label="الصفحة التالية"
-              disabled={viewPage.value >= c.pages[1]}
+              disabled={viewPage.value >= lastPage}
               onClick={() => {
                 userMovedAt.current = Date.now();
-                viewPage.value = Math.min(c.pages[1], viewPage.value + 1);
+                viewPage.value = Math.min(lastPage, viewPage.value + 1);
               }}
             >
               <Icon name="chevronLeft" size={20} />

@@ -1,5 +1,6 @@
 import { arNum } from '../../lib/arabic';
-import { chapter, chapterAtPage, parseKey, type Chapter } from '../../quran/data';
+import { chapter, parseKey, type Chapter } from '../../quran/data';
+import { chapterAtPage, pageOfKey } from '../../quran/layout';
 import { bookmarks, type Bookmark } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
 import { Empty } from '../../ui/kit';
@@ -22,7 +23,7 @@ export function groupBookmarks(list: Bookmark[]): { label: string; items: Bookma
 }
 
 export function bookmarkHref(b: Bookmark): string {
-  return b.key ? `/mushaf/${b.page}?k=${b.key}` : `/mushaf/${b.page}`;
+  return b.key ? `/mushaf/${pageOfKey(b.key, b.page)}?k=${b.key}` : `/mushaf/${b.page}`;
 }
 
 function surahOf(b: Bookmark): Chapter {
@@ -88,7 +89,7 @@ export function BookmarksCard() {
                         <span class="werd-bm-text">
                           <span class="werd-bm-name">سورة {name}</span>
                           <span class="werd-bm-meta">
-                            صفحة {arNum(b.page)}
+                            صفحة {arNum(pageOfKey(b.key, b.page))}
                             {ayah > 0 && ` · الآية ${arNum(ayah)}`}
                           </span>
                         </span>
@@ -96,7 +97,7 @@ export function BookmarksCard() {
                       <button
                         class="icon-btn werd-bm-del"
                         onClick={() => removeBookmark(b)}
-                        aria-label={`حذف علامة سورة ${name}، صفحة ${arNum(b.page)}`}
+                        aria-label={`حذف علامة سورة ${name}، صفحة ${arNum(pageOfKey(b.key, b.page))}`}
                       >
                         <Icon name="trash" size={18} />
                       </button>

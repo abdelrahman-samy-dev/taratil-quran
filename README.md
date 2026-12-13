@@ -28,6 +28,7 @@
 ### المصحف
 
 - **خط مصحف المدينة الأصلي** (طبعة مجمع الملك فهد) بدل الصور: حاد في أي حجم، وخفيف، ويتلوّن مع الوضع الليلي.
+- **طبعتان لمصحف حفص:** طبعة ١٤٢١هـ أو طبعة ١٤٠٥هـ بخطها وصفحاتها، والبحث والتفسير والعلامات تفتح على صفحة الآية في الطبعة التي تقرأ بها.
 - **المصحف الملوّن بالتجويد** بألوان أحكام التلاوة، مع دليل يشرح كل لون.
 - **سبع روايات:** حفص، وقالون وورش عن نافع، والبزي عن ابن كثير، والدوري والسوسي عن أبي عمرو، وشعبة عن عاصم، بنص مصاحف مجمع الملك فهد وخطوطها وعدّ آي كل طبعة، على صفحات مصحف حفص نفسها، وتُعرض مع كل آية مقابلتها في رواية حفص وتفسيرها.
 - صفحتان متجاورتان على الشاشات العريضة كالمصحف المطبوع، والسحب لتقليب الصفحات على الجوال بحركة تتبع إصبعك.
@@ -153,6 +154,7 @@ npm test             # unit tests
 npm run build        # production build in dist/
 npm run e2e          # browser tests against the production build
 npm run data:quran   # regenerate Quran data from the Quran.com API (not needed at runtime)
+node scripts/build-mushaf-1405.mjs   # the 1405 print's pages, after data:quran
 npm run icons        # regenerate app icons and the social preview from public/icons/icon.svg
 ```
 

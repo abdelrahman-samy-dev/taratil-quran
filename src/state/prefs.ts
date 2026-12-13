@@ -8,6 +8,8 @@ export type Shape = 'rounded' | 'sharp' | 'minimal';
 export type MushafTone = 'paper' | 'white' | 'sepia';
 /** The narration the mushaf is read in: Hafs 'an 'Asim, or Warsh / Qalun 'an Nafi'. */
 export type Riwaya = 'hafs' | OtherRiwaya;
+/** The King Fahd Complex print the Hafs mushaf is shown in (src/quran/layout.ts). */
+export type MushafEdition = '1421' | '1405';
 
 export interface Prefs {
   theme: Theme;
@@ -32,6 +34,8 @@ export interface Prefs {
   /** Colour the tajweed rules in the mushaf (QCF v4 colour fonts). */
   mushafTajweed: boolean;
   mushafRiwaya: Riwaya;
+  /** The print of the Hafs mushaf; the tajweed colours exist for the 1421 print only. */
+  mushafEdition: MushafEdition;
   /** The voice last chosen in each narration (for «استمع» in that narration's mushaf). */
   riwayaReaders: Partial<Record<Riwaya, number>>;
   hijriAdjust: number;
@@ -53,6 +57,7 @@ export const DEFAULT_PREFS: Prefs = {
   mushafSpread: true,
   mushafTajweed: false,
   mushafRiwaya: 'hafs',
+  mushafEdition: '1421',
   riwayaReaders: {},
   hijriAdjust: 0,
   hour12: true,
