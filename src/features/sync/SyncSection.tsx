@@ -11,6 +11,7 @@ import { Icon } from '../../ui/Icon';
 import { toast } from '../../ui/toast';
 import type { Ask } from '../settings/controls';
 import { formatCode, normalizeCode } from './codes';
+import { QrCode } from './QrCode';
 import {
   SyncError,
   createPairCode,
@@ -26,6 +27,9 @@ import {
   type SyncState,
 } from './sync';
 import './sync.css';
+
+/** Opens Settings › المزامنة on the other device with the code filled in. */
+const pairLink = (code: string) => `${location.origin}/settings?pair=${code}#set-sync`;
 
 const message = (err: unknown) => (err instanceof SyncError ? err.message : 'حدث خطأ غير متوقع. حاول مرة أخرى.');
 
@@ -178,7 +182,7 @@ function Linked({ st, ask }: { st: SyncState; ask: Ask }) {
   };
 
   const shareLink = async (code: string) => {
-    const url = `${location.origin}/settings?pair=${code}#set-sync`;
+    const url = pairLink(code);
     if (navigator.share) {
       try {
         await navigator.share({ title: 'ربط تراتيل', text: 'افتح هذا الرابط على جهازك الآخر لربط تراتيل', url });
@@ -272,13 +276,21 @@ function Linked({ st, ask }: { st: SyncState; ask: Ask }) {
           </>
         ) : (
           <div class="sync-pair">
-            <span class="setting-hint">اكتب هذا الكود على الجهاز الآخر في الإعدادات ← المزامنة ← «عندك كود من جهاز آخر؟»</span>
-            <output class="sync-code" dir="ltr" aria-label={`كود الربط ${[...pair.value.code].join(' ')}`}>
-              {formatCode(pair.value.code)}
-            </output>
-            <span class="setting-hint">
-              صالح حتى {timeOfDay(new Date(pair.value.expires), undefined, prefs.value.hour12)}، ومرة واحدة.
-            </span>
+            <div class="sync-pair-body">
+              <QrCode text={pairLink(pair.value.code)} label="رمز QR لرابط الربط" />
+              <div class="sync-pair-text">
+                <span class="setting-hint">
+                  امسح الرمز بكاميرا الجهاز الآخر، أو اكتب هذا الكود فيه في الإعدادات ← المزامنة ← «عندك كود من جهاز آخر؟»
+                </span>
+                <output class="sync-code" dir="ltr" aria-label={`كود الربط ${[...pair.value.code].join(' ')}`}>
+                  {formatCode(pair.value.code)}
+                </output>
+                <span class="setting-hint">
+                  صالح حتى {timeOfDay(new Date(pair.value.expires), undefined, prefs.value.hour12)}، ومرة واحدة. إن كان تراتيل مثبّتًا
+                  على الجهاز الآخر فافتحه واكتب الكود فيه، فالرمز قد يفتح الرابط في المتصفح.
+                </span>
+              </div>
+            </div>
             <div class="set-actions">
               <button class="btn btn-ghost" onClick={() => void copy(pair.value!.code, 'نُسخ كود الربط')}>
                 <Icon name="copy" size={18} /> نسخ الكود

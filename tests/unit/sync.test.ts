@@ -2,6 +2,7 @@
 // (Web Crypto's subtle API is in Node, not in jsdom.)
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
+import { encode } from 'uqr';
 import { describe, expect, it } from 'vitest';
 import { MAX_BLOB, PAIR_TTL, dropExpiredPairs, syncRoute } from '../../push/src/sync';
 import {
@@ -15,6 +16,7 @@ import {
   normalizeCode,
   toBase32,
 } from '../../src/features/sync/codes';
+import { draw } from '../../src/features/sync/QrCode';
 import { open, pairKeys, seal, spaceKeys } from '../../src/features/sync/crypto';
 import { asDoc, mergeDocs, mergeLastRead, mergeLog, mergeStats, sameData, type SyncDoc } from '../../src/features/sync/merge';
 
@@ -47,6 +49,20 @@ describe('codes', () => {
     expect(formatCode('FV0D3XA76V')).toBe('FV0D3-XA76V');
     expect(formatCode('0123456789ABCDEFGHJKMNPQRSTVWXYZ')).toBe('0123-4567-89AB-CDEF-GHJK-MNPQ-RSTV-WXYZ');
     expect(normalizeCode(formatCode('0123456789ABCDEFGHJKMNPQRSTVWXYZ'))).toBe('0123456789ABCDEFGHJKMNPQRSTVWXYZ');
+  });
+});
+
+describe('QR code', () => {
+  it('draws exactly the modules of the encoded link', async () => {
+    const link = 'https://taratil-quran.vercel.app/settings?pair=FV0D3XA76V#set-sync';
+    const { size, d } = await draw(link);
+    const want = encode(link, { ecc: 'M', border: 2 });
+    expect(size).toBe(want.size);
+    const got = Array.from({ length: size }, () => Array<boolean>(size).fill(false));
+    for (const [, x, y, w] of d.matchAll(/M(\d+) (\d+)h(\d+)v1h-\3z/g)) {
+      for (let i = 0; i < Number(w); i++) got[Number(y)][Number(x) + i] = true;
+    }
+    expect(got).toEqual(want.data);
   });
 });
 

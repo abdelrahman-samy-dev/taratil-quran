@@ -203,6 +203,8 @@ test.describe('المزامنة', () => {
     await phone.getByRole('button', { name: 'اربط جهازًا آخر' }).click();
     const code = (await phone.locator('.sync-pair output.sync-code').innerText()).trim();
     expect(code).toMatch(/^[0-9A-Z]{5}-[0-9A-Z]{5}$/);
+    // …and a QR of the link that fills it in.
+    await expect(phone.getByRole('img', { name: 'رمز QR لرابط الربط' })).toBeVisible();
     // The server only ever holds sealed bytes.
     const [space] = [...server.spaces.values()];
     expect(space.blob).not.toContain('من الهاتف');
