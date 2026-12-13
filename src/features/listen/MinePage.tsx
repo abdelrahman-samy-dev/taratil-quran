@@ -29,7 +29,6 @@ import {
   downloadState,
   removeDownloadSoftly,
   removeDownloads,
-  stopBatchDownload,
 } from '../../audio/offline';
 import { lastSession, playQueue, playSurah, queue, resumeLast, track } from '../../audio/player';
 import { findRecitation, loadRecitations, recitations, styleLabel, surahUrl } from '../../audio/reciters';
@@ -46,6 +45,7 @@ import { SurahPicker } from '../../ui/SurahPicker';
 import { toast } from '../../ui/toast';
 import { ListenTabs } from './ListenTabs';
 import './listen.css';
+import { BatchBar } from './BatchBar';
 import './mine.css';
 
 /** Juz 'Amma: an-Naba' to an-Nas. */
@@ -214,27 +214,6 @@ export default function MinePage() {
 
       <GroupSheet group={group} onClose={() => (openGroup.value = null)} />
       <ListSheet list={list} onClose={() => (openList.value = null)} />
-    </div>
-  );
-}
-
-function BatchBar() {
-  const b = batchDownload.value;
-  if (!b) return null;
-  return (
-    <div class="mine-batch card" role="status">
-      <span class="mine-batch-text">
-        <strong>يحمّل {b.label}</strong>
-        <span>
-          {arNum(b.done)} من {arNum(b.total)}
-        </span>
-      </span>
-      <span class="mine-batch-bar" aria-hidden="true">
-        <i style={{ width: `${(b.done / b.total) * 100}%` }} />
-      </span>
-      <button type="button" class="btn btn-ghost btn-sm" onClick={stopBatchDownload}>
-        إيقاف
-      </button>
     </div>
   );
 }

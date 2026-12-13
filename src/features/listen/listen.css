@@ -505,3 +505,130 @@
   line-height: 20px;
   text-align: center;
 }
+
+/* Downloading many surahs: the whole mushaf, or the ones chosen */
+.listen-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.listen-bulk-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.listen-bulk .btn-ghost.active {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
+.sel-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 9px;
+  border-radius: 8px;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--on-primary);
+  transition:
+    background var(--fast),
+    border-color var(--fast);
+}
+
+.sel-box.on {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.sel-box.done {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--primary);
+}
+
+.surah-card.picked {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary-soft) 55%, var(--surface));
+}
+
+.surah-grid.selecting .surah-main:disabled {
+  cursor: default;
+}
+
+.surah-grid.selecting .surah-main:disabled .surah-text {
+  opacity: 0.7;
+}
+
+/* A running download and the chosen surahs, kept in view above the bottom bar and player. */
+.listen-dock {
+  position: sticky;
+  z-index: 5;
+  bottom: calc(var(--bottombar-h) + var(--safe-b) + 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.listen-dock:empty {
+  display: none;
+}
+
+.listen-dock .batch-bar {
+  margin: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.has-player .listen-dock {
+  bottom: calc(var(--bottombar-h) + var(--mini-h) + var(--safe-b) + 20px);
+}
+
+.sel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px 10px 14px;
+  padding-inline: 14px 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.sel-count {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.sel-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+@media (min-width: 1024px) {
+  .listen-dock {
+    bottom: 16px;
+  }
+
+  .has-player .listen-dock {
+    bottom: calc(var(--mini-h) + 28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sel-box {
+    transition: none;
+  }
+}

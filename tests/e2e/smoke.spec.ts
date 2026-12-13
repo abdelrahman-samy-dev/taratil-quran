@@ -417,6 +417,64 @@ test.describe('تلاواتي', () => {
   });
 });
 
+test.describe('تحميل عدة سور', () => {
+  // The recordings are stood in for by small files (the worker is kept out so the page's routes see them).
+  test.use({ serviceWorkers: 'block' });
+  const SIZE = 2048;
+  const fake = (delay = 0) => async (route: import('@playwright/test').Route) => {
+    if (delay) await new Promise((r) => setTimeout(r, delay));
+    await route
+      .fulfill({
+        status: 200,
+        headers: { 'content-type': 'audio/mpeg', 'content-length': String(SIZE), 'access-control-allow-origin': '*' },
+        body: Buffer.alloc(SIZE),
+      })
+      .catch(() => {}); // stopped meanwhile
+  };
+
+  test('the whole mushaf shows its size first; chosen surahs download together', async ({ page }) => {
+    await page.route(/\.mp3(\?|$)/, fake());
+    await page.goto('/listen');
+    await page.getByRole('button', { name: 'حمّل المصحف كاملًا' }).click({ timeout: 20_000 });
+    const whole = page.getByRole('dialog', { name: 'تحميل المصحف كاملًا' });
+    await expect(whole.locator('.bulk-facts')).toContainText('١١٤ سورة');
+    // 114 files of 2 KB each.
+    await expect(whole.locator('.bulk-facts')).toContainText('٢٢٨ ك.ب', { timeout: 20_000 });
+    await expect(whole.getByText(/جارٍ الحساب/)).toHaveCount(0);
+    await whole.getByRole('button', { name: 'إلغاء' }).click();
+
+    await page.getByRole('button', { name: 'حدّد سورًا لتحميلها' }).click();
+    await page.getByRole('checkbox', { name: /سورة الفلق/ }).click();
+    await page.getByRole('checkbox', { name: /سورة الناس/ }).click();
+    await expect(page.locator('.sel-count')).toHaveText('المحدد: سورتان');
+    await page.getByRole('button', { name: 'حمّل المحدد' }).click();
+    const chosen = page.getByRole('dialog', { name: 'تحميل السور المحددة' });
+    await expect(chosen.locator('.bulk-facts')).toContainText('سورتان');
+    await chosen.getByRole('button', { name: 'ابدأ التحميل' }).click();
+    await expect(page.getByText(/تم تحميل سورتين بصوت/)).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.sel-bar')).toHaveCount(0);
+
+    await page.getByRole('tab', { name: 'المحمّلة' }).click();
+    await expect(page.locator('.surah-card .surah-name')).toHaveText(['سورة الفلق', 'سورة الناس']);
+    // Chosen again, they are not offered: they are downloaded.
+    await page.getByRole('button', { name: 'حدّد سورًا لتحميلها' }).click();
+    await expect(page.getByRole('checkbox', { name: /سورة الناس/ })).toBeDisabled();
+  });
+
+  test('a running download can be stopped, and says where it stopped', async ({ page }) => {
+    await page.route(/\.mp3(\?|$)/, async (route) => (route.request().method() === 'HEAD' ? fake()(route) : fake(1500)(route)));
+    await page.goto('/listen');
+    await page.getByRole('button', { name: 'حمّل المصحف كاملًا' }).click({ timeout: 20_000 });
+    await page.getByRole('dialog').getByRole('button', { name: 'ابدأ التحميل' }).click();
+    const bar = page.locator('.batch-bar');
+    await expect(bar).toContainText('يحمّل المصحف كاملًا بصوت');
+    await expect(bar).toContainText('الآن سورة الفاتحة');
+    await bar.getByRole('button', { name: 'إيقاف' }).click();
+    await expect(page.getByText(/أُوقف التحميل بعد/)).toBeVisible();
+    await expect(bar).toHaveCount(0);
+  });
+});
+
 test.describe('طبعة المصحف', () => {
   test('reads the 1405 print in its own font and pages, and an ayah link lands on its page there', async ({ page }) => {
     // 5:77 is on page 120 of the 1421 print and opens page 121 in the 1405 one.
