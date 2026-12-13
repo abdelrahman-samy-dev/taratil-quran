@@ -3,7 +3,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { AddToListSheet } from '../../audio/AddToList';
 import type { QueueItem } from '../../audio/library';
-import { downloadRecitation, downloadState, removeDownloadSoftly } from '../../audio/offline';
+import { batchDownload, downloadRecitation, downloadState, removeDownloadSoftly } from '../../audio/offline';
 import {
   currentAyah,
   fullPlayerOpen,
@@ -34,6 +34,8 @@ import { CoverBadge } from '../../ui/art/Cover';
 import { starOutline } from '../../ui/art/Ornaments';
 import { Icon } from '../../ui/Icon';
 import { ErrorState, PageHeader, Segmented } from '../../ui/kit';
+import { BatchBar } from './BatchBar';
+import { type BulkRequest, BulkDownloadSheet } from './BulkDownloadSheet';
 import { ListenTabs } from './ListenTabs';
 import './listen.css';
 
@@ -46,12 +48,21 @@ export default function ListenPage() {
   const q = useSignal('');
   const filter = useSignal<Filter>('all');
   const adding = useSignal<QueueItem | null>(null);
+  /** Choosing surahs to download together, and the ones chosen. */
+  const selecting = useSignal(false);
+  const selected = useSignal<ReadonlySet<number>>(new Set());
+  const bulk = useSignal<BulkRequest | null>(null);
 
   useEffect(() => {
     void loadRecitations().catch(() => {});
   }, []);
 
   const rec = findRecitation(prefs.value.reciter);
+
+  // Another voice: what was chosen was chosen for the one before.
+  useEffect(() => {
+    selected.value = new Set();
+  }, [rec?.id]);
   const t = track.value;
   const playingSurah = t?.kind === 'surah' && t.recitation.id === rec?.id ? t.surah : 0;
 
@@ -66,6 +77,22 @@ export default function ListenPage() {
       return true;
     });
   }, [q.value, filter.value, rec, downloadState.value]);
+
+  /** Surahs of this voice still to download. */
+  const missing = rec ? chapters.filter((c) => rec.surahs.has(c.id) && downloadState.value[surahUrl(rec, c.id)] !== 'done').map((c) => c.id) : [];
+  const canPick = (id: number) => !!rec && rec.surahs.has(id) && downloadState.value[surahUrl(rec, id)] === undefined;
+  const pickable = list.filter((c) => canPick(c.id)).map((c) => c.id);
+  const allPicked = pickable.length > 0 && pickable.every((id) => selected.value.has(id));
+  const togglePick = (id: number) => {
+    const next = new Set(selected.value);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    selected.value = next;
+  };
+  const endSelecting = () => {
+    selecting.value = false;
+    selected.value = new Set();
+  };
 
   const last = lastSession.value;
   const showResume = last && !t && findRecitation(last.recitation);
@@ -153,14 +180,75 @@ export default function ListenPage() {
         />
       </div>
 
+      {rec && (
+        <div class="listen-bulk">
+          {missing.length ? (
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              disabled={!!batchDownload.value}
+              onClick={() => (bulk.value = { surahs: [...rec.surahs].sort((x, y) => x - y), whole: true })}
+            >
+              <Icon name="download" size={16} /> {rec.surahs.size === 114 ? 'حمّل المصحف كاملًا' : 'حمّل كل السور المتاحة'}
+            </button>
+          ) : (
+            <span class="listen-bulk-done">
+              <Icon name="checkCircle" size={16} /> السور كلها محمّلة بصوت هذا القارئ
+            </span>
+          )}
+          {missing.length > 0 && (
+            <button
+              type="button"
+              class={`btn btn-sm btn-ghost${selecting.value ? ' active' : ''}`}
+              aria-pressed={selecting.value}
+              onClick={() => (selecting.value ? endSelecting() : (selecting.value = true))}
+            >
+              <Icon name="check" size={16} /> حدّد سورًا لتحميلها
+            </button>
+          )}
+        </div>
+      )}
+
       {/* The surahs are local: they stay listed when the reciters can't load, just not playable. */}
-      <ul class="surah-grid" aria-label="السور">
+      <ul class={`surah-grid${selecting.value ? ' selecting' : ''}`} aria-label="السور">
         {list.map((c) => {
           const offline = !rec && recitationsError.value;
           const available = !offline && (!rec || rec.surahs.has(c.id));
           const url = rec ? surahUrl(rec, c.id) : '';
           const dl = url ? downloadState.value[url] : undefined;
           const active = playingSurah === c.id;
+          if (selecting.value && rec) {
+            const on = selected.value.has(c.id);
+            const can = canPick(c.id);
+            return (
+              <li key={c.id} class={`surah-card card${on ? ' picked' : ''}${available ? '' : ' unavailable'}`}>
+                <button
+                  type="button"
+                  class="surah-main"
+                  role="checkbox"
+                  aria-checked={on}
+                  disabled={!can}
+                  onClick={() => togglePick(c.id)}
+                >
+                  <span class={`sel-box${on ? ' on' : ''}${dl === 'done' ? ' done' : ''}`} aria-hidden="true">
+                    {(on || dl === 'done') && <Icon name="check" size={16} />}
+                  </span>
+                  <span class="surah-text">
+                    <span class="surah-name display">سورة {c.ar}</span>
+                    <span class="surah-meta">
+                      {!available
+                        ? 'غير متاحة بصوت هذا القارئ'
+                        : dl === 'done'
+                          ? 'محمّلة'
+                          : typeof dl === 'number'
+                            ? `يجري تحميلها ${arNum(Math.round(dl * 100))}٪`
+                            : `${placeLabel(c)} · ${plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}`}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          }
           return (
             <li key={c.id} class={`surah-card card${active ? ' active' : ''}${available ? '' : ' unavailable'}`}>
               <button
@@ -232,6 +320,54 @@ export default function ListenPage() {
           </li>
         )}
         </ul>
+
+      {/* Kept in view above the bottom bar and the player while the list scrolls. */}
+      <div class="listen-dock">
+        <BatchBar />
+        {selecting.value && rec && (
+          <div class="sel-bar card" role="region" aria-label="تحديد السور للتحميل">
+            <span class="sel-count" aria-live="polite">
+              {selected.value.size ? `المحدد: ${plural(selected.value.size, 'سورة واحدة', 'سورتان', 'سور', 'سورة')}` : 'اختر السور التي تريد تحميلها'}
+            </span>
+            <span class="sel-acts">
+              {pickable.length > 0 && (
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  onClick={() => {
+                    const next = new Set(selected.value);
+                    for (const id of pickable) {
+                      if (allPicked) next.delete(id);
+                      else next.add(id);
+                    }
+                    selected.value = next;
+                  }}
+                >
+                  {allPicked ? 'إلغاء تحديد الكل' : 'تحديد الكل'}
+                </button>
+              )}
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                disabled={!selected.value.size || !!batchDownload.value}
+                onClick={() => (bulk.value = { surahs: [...selected.value].sort((x, y) => x - y), whole: false })}
+              >
+                <Icon name="download" size={16} /> حمّل المحدد
+              </button>
+              <button type="button" class="icon-btn" onClick={endSelecting} aria-label="إنهاء التحديد" title="إنهاء التحديد">
+                <Icon name="x" size={18} />
+              </button>
+            </span>
+          </div>
+        )}
+      </div>
+
+      <BulkDownloadSheet
+        rec={rec ?? null}
+        request={bulk.value}
+        onClose={() => (bulk.value = null)}
+        onStart={endSelecting}
+      />
 
       <AddToListSheet item={adding.value} onClose={() => (adding.value = null)} />
 

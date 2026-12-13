@@ -166,48 +166,9 @@
   vertical-align: -2px;
 }
 
-/* A running batch download */
-.mine-batch {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  padding: 12px 14px;
-  margin-bottom: 18px;
-}
-
-.mine-detail .mine-batch {
+/* A running batch download (BatchBar) inside a sheet */
+.mine-detail .batch-bar {
   margin: 0;
-}
-
-.mine-batch-text {
-  flex: 1;
-  min-width: 160px;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.4;
-}
-
-.mine-batch-text span {
-  font-size: 0.8rem;
-  color: var(--text-3);
-}
-
-.mine-batch-bar {
-  order: 3;
-  flex-basis: 100%;
-  height: 6px;
-  border-radius: var(--r-full);
-  background: var(--surface-3);
-  overflow: hidden;
-}
-
-.mine-batch-bar i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--primary);
-  transition: width var(--fast);
 }
 
 /* Sheets: one reciter's downloads, one playlist */
