@@ -18,6 +18,8 @@
   <url><loc>https://taratil-quran.vercel.app/search</loc></url>
   <url><loc>https://taratil-quran.vercel.app/library</loc></url>
   <url><loc>https://taratil-quran.vercel.app/learn</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul</loc></url>
   <url><loc>https://taratil-quran.vercel.app/tafsir/1</loc></url>
   <url><loc>https://taratil-quran.vercel.app/tafsir/2</loc></url>
   <url><loc>https://taratil-quran.vercel.app/tafsir/3</loc></url>
@@ -153,4 +155,105 @@
   <url><loc>https://taratil-quran.vercel.app/learn/duri-aradi</loc></url>
   <url><loc>https://taratil-quran.vercel.app/learn/sabaa-aradi</loc></url>
   <url><loc>https://taratil-quran.vercel.app/learn/muallim-warsh</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/1</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/2</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/3</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/4</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/5</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/6</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/7</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/8</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/9</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/10</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/11</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/12</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/13</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/14</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/15</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/16</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/17</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/18</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/19</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/20</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/21</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/22</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/23</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/24</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/qisas/25</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/1</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/2</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/3</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/4</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/5</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/6</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/7</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/8</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/9</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/10</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/11</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/12</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/13</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/14</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/15</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/16</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/17</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/18</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/19</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/20</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/21</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/22</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/23</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/24</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/25</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/26</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/27</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/28</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/29</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/30</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/31</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/32</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/33</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/34</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/35</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/36</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/37</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/38</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/39</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/40</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/41</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/42</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/43</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/44</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/45</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/46</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/47</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/48</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/49</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/50</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/51</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/52</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/53</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/54</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/55</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/56</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/57</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/58</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/59</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/60</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/61</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/62</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/63</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/64</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/65</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/66</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/67</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/68</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/69</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/70</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/71</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/72</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/73</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/74</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/75</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/fusul/76</loc></url>
 </urlset>
