@@ -18,6 +18,7 @@ import {
   amountLabel,
   countAyat,
   cut,
+  hifzNextLabel,
   hifzPlan,
   lineWeights,
   linesIn,
@@ -39,6 +40,7 @@ import {
   type Seq,
   type Task,
 } from './hifz';
+import { HifzReminderRow } from '../notify/HifzReminder';
 import { formatRange } from '../tasmee/range';
 import { countDays, dayLabel } from './logic';
 
@@ -245,6 +247,12 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
   const complete = plan.pos >= seq.total;
   const left = complete ? 0 : daysLeft(seq, w, t.fresh && !t.fresh.done ? t.fresh.from : plan.pos, plan.daily);
 
+  // The next new portion in words, for the daily reminder (sent to the push server).
+  const nextLabel = complete ? '' : rangeLabel(seq, plan.pos, cut(seq, w, plan.pos, plan.daily));
+  useEffect(() => {
+    if (hifzNextLabel.value !== nextLabel) hifzNextLabel.value = nextLabel;
+  }, [nextLabel]);
+
   const set = (next: HifzPlan) => {
     hifzPlan.value = next;
     const d = next.days[day];
@@ -351,6 +359,8 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
           </p>
         )}
       </div>
+
+      <HifzReminderRow />
 
       <footer class="werd-plan-foot">
         <span class="hint">

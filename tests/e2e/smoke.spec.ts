@@ -153,6 +153,31 @@ test.describe('الإشعارات', () => {
     expect(saved.on).toBe(false);
   });
 
+  test('the memorisation reminder needs a plan, then keeps its time', async ({ page }) => {
+    await page.goto('/settings#set-notify');
+    const sec = page.locator('#set-notify');
+    const sw = sec.getByRole('checkbox', { name: /تذكير الحفظ/ });
+    // No plan yet: a pointer to it instead of a switch.
+    await expect(sec.getByText(/من صفحة الورد أولًا/)).toBeVisible();
+    await expect(sw).toHaveCount(0);
+    await page.evaluate(() =>
+      localStorage.setItem(
+        'taratil:hifz',
+        JSON.stringify({ start: '2026-12-10', first: 114, last: 78, daily: 7.5, review: 30, pos: 0, rev: 0, days: {} }),
+      ),
+    );
+    await page.reload();
+    await sw.check();
+    await expect(sw).toBeChecked();
+    await sec.getByLabel('وقت التذكير').selectOption({ label: 'بعد المغرب' });
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('taratil:notify') || '{}'));
+    expect(saved.hifz).toBe('maghrib');
+    expect(saved.on).toBe(false);
+    // The plan card offers it too.
+    await page.goto('/werd');
+    await expect(page.locator('section.hifz .hifz-remind')).toContainText('تذكير يومي بحصتك');
+  });
+
   test('the prayer settings sheet links to it', async ({ page }) => {
     await page.goto('/prayer');
     await page.getByRole('button', { name: 'الإعدادات', exact: true }).click();

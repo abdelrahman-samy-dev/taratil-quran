@@ -6,7 +6,8 @@ import { persisted } from '../../lib/storage';
 import { prefs } from '../../state/prefs';
 import { type SalahKey, SALAH_KEYS, deviceTimeZone } from '../prayer/calc';
 import { calcSettings, prayerLocation } from '../prayer/prayer-state';
-import type { NotifyPrefs, SalawatEvery } from './schedule';
+import { hifzNextLabel, hifzPlan, reminderOf } from '../werd/hifz';
+import type { HifzAt, NotifyPrefs, SalawatEvery } from './schedule';
 
 export interface NotifyChoices {
   /** Push notifications are switched on (subscription held by the server). */
@@ -16,6 +17,8 @@ export interface NotifyChoices {
   hadith: boolean;
   friday: boolean;
   occasions: boolean;
+  /** Daily memorisation reminder (needs a plan); null when off. */
+  hifz: HifzAt | null;
 }
 
 export const DEFAULT_CHOICES: NotifyChoices = {
@@ -25,6 +28,7 @@ export const DEFAULT_CHOICES: NotifyChoices = {
   hadith: true,
   friday: true,
   occasions: true,
+  hifz: null,
 };
 
 export const notifyChoices = persisted<NotifyChoices>('notify', DEFAULT_CHOICES);
@@ -55,5 +59,6 @@ export function buildPrefs(): NotifyPrefs {
     hadith: c.hadith,
     friday: c.friday,
     occasions: c.occasions,
+    hifz: c.hifz != null && hifzPlan.value ? { at: c.hifz, ...reminderOf(hifzPlan.value, hifzNextLabel.value) } : null,
   };
 }

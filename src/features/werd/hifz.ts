@@ -46,6 +46,12 @@ export interface HifzPlan {
 
 export const hifzPlan = persisted<HifzPlan | null>('hifz', null);
 
+/**
+ * The next new portion, as words («الناس، الفلق»), for the daily reminder.
+ * Kept by the plan card, which has the line data to cut portions.
+ */
+export const hifzNextLabel = persisted<string>('hifz:next', '');
+
 /** Lines per ayah, per surah (index 0 = Al-Fatiha). */
 export type LineWeights = number[][];
 
@@ -247,6 +253,25 @@ export function undoFar(plan: HifzPlan, today: string): HifzPlan {
   const r = plan.days[today]?.r;
   if (!r) return plan;
   return { ...withDay(plan, today, ({ r: _, ...d }) => d), rev: r[0] };
+}
+
+/**
+ * The memorisation reminder's body and the day it is not needed: the last day a
+ * new portion was memorised (once the plan is complete, the last review day).
+ */
+export function reminderOf(plan: HifzPlan, label: string): { text: string; done: string } {
+  const complete = plan.pos >= sequence(plan.first, plan.last).total;
+  const done =
+    Object.keys(plan.days)
+      .filter((k) => (complete ? plan.days[k].q || plan.days[k].r : plan.days[k].n))
+      .sort()
+      .pop() ?? '';
+  const text = complete
+    ? 'أتممت خطة الحفظ، فراجع اليوم ما حفظته ليبقى ثابتًا.'
+    : label
+      ? `الحفظ الجديد اليوم: ${label}.`
+      : '';
+  return { text, done };
 }
 
 /** Days on which a new portion was memorised. */

@@ -16,6 +16,7 @@ const prefs: NotifyPrefs = {
   hadith: true,
   friday: true,
   occasions: true,
+  hifz: null,
 };
 
 describe('queue', () => {
@@ -34,6 +35,26 @@ describe('queue', () => {
     expect(JSON.parse(rajab.payload).title).toBe('أهلًا بشهر رجب');
     // Every payload fits a push message easily.
     expect(Math.max(...list.map((e) => new TextEncoder().encode(e.payload).length))).toBeLessThan(1500);
+  });
+
+  it('queues the memorisation reminder alone, skipping the day already done', () => {
+    const now = Date.UTC(2026, 11, 13, 2); // 04:00 in Cairo, before Fajr
+    const only = {
+      ...prefs,
+      prayers: [],
+      salawat: 0 as const,
+      hadith: false,
+      friday: false,
+      occasions: false,
+      hifz: { at: 'fajr' as const, text: 'الحفظ الجديد اليوم: الناس، الفلق.', done: '2026-12-13' },
+    };
+    const list = eventsToQueue(only, now, now + HORIZON);
+    expect(list.map((e) => e.kind)).toEqual(['hifz', 'hifz']); // the 14th and 15th; the 13th is done
+    const msg = JSON.parse(list[0].payload);
+    expect(msg).toMatchObject({ title: 'ورد الحفظ', body: 'الحفظ الجديد اليوم: الناس، الفلق.', url: '/werd', tag: 'hifz' });
+    // Without the done day, the 13th is there too.
+    expect(eventsToQueue({ ...only, hifz: { ...only.hifz, done: '' } }, now, now + HORIZON)).toHaveLength(3);
+    expect(nextHorizon(only, now)).toBe(now + HORIZON);
   });
 
   it('nothing on: nothing queued, and the queue is not looked at for a year', () => {

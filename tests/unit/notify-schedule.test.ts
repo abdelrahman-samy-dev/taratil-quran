@@ -3,6 +3,7 @@ import { pickDaily } from '../../src/features/hadith/pick';
 import { hijriParts } from '../../src/features/home/occasions';
 import {
   type NotifyPrefs,
+  HIFZ_DEFAULT_TEXT,
   SALAWAT_TEXT,
   dueNow,
   eventsBetween,
@@ -11,7 +12,8 @@ import {
   occasionToNotify,
   zonedTime,
 } from '../../src/features/notify/schedule';
-import { ZERO_ADJUSTMENTS } from '../../src/features/prayer/calc';
+import { ZERO_ADJUSTMENTS, computeDay } from '../../src/features/prayer/calc';
+import { reminderOf, type HifzPlan } from '../../src/features/werd/hifz';
 
 const H = 3_600_000;
 const DAY = 24 * H;
@@ -29,6 +31,7 @@ function prefs(over: Partial<NotifyPrefs> = {}): NotifyPrefs {
     hadith: true,
     friday: true,
     occasions: true,
+    hifz: null,
     ...over,
   };
 }
@@ -224,5 +227,75 @@ describe('normalizePrefs', () => {
     expect(p.hadith).toBe(false);
     expect(p.friday).toBe(true);
     expect(p.occasions).toBe(false);
+  });
+});
+
+describe('تذكير الحفظ', () => {
+  const only = (hifz: NotifyPrefs['hifz']) =>
+    prefs({ prayers: [], salawat: 0, hadith: false, friday: false, occasions: false, hifz });
+
+  it('comes at a set hour on the device clock, with the portion in the body', () => {
+    const [from, to] = cairoDay(2026, 12, 13);
+    const list = eventsBetween(only({ at: 21 * 60, text: 'الحفظ الجديد اليوم: الناس، الفلق.', done: '' }), from, to);
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({
+      kind: 'hifz',
+      id: 'hifz:2026-12-13',
+      at: Date.UTC(2026, 11, 13, 19), // 21:00 in Cairo
+      title: 'ورد الحفظ',
+      body: 'الحفظ الجديد اليوم: الناس، الفلق.',
+      url: '/werd',
+      tag: 'hifz',
+    });
+  });
+
+  it('after a prayer: half an hour after its adhan in the prayer city', () => {
+    const [from, to] = cairoDay(2026, 12, 13);
+    const [e] = eventsBetween(only({ at: 'fajr', text: '', done: '' }), from, to);
+    const fajr = computeDay(prefs().place, prefs().calc, { y: 2026, m: 12, d: 13 }, false).times.fajr.getTime();
+    expect(e.at).toBe(fajr + 30 * 60_000);
+    expect(e.body).toBe(HIFZ_DEFAULT_TEXT);
+  });
+
+  it('skips the day whose portion is already done', () => {
+    const [from] = cairoDay(2026, 12, 13);
+    const list = eventsBetween(only({ at: 'isha', text: 'x', done: '2026-12-13' }), from, from + 3 * DAY);
+    expect(list.map((e) => e.id)).toEqual(['hifz:2026-12-14', 'hifz:2026-12-15']);
+  });
+
+  it('counts as switched on, and the next event finds it', () => {
+    const p = only({ at: 8 * 60, text: '', done: '' });
+    const [from] = cairoDay(2026, 12, 13);
+    expect(nextAfter(p, from)).toBe(Date.UTC(2026, 11, 13, 6));
+    expect(nextAfter(only(null), from)).toBeNull();
+  });
+
+  it('the server keeps only a valid reminder', () => {
+    const base = JSON.parse(JSON.stringify(prefs()));
+    const clean = (hifz: unknown) => normalizePrefs({ ...base, hifz })!.hifz;
+    expect(clean(undefined)).toBeNull();
+    expect(clean({ at: 'dhuhr', text: '', done: '' })).toBeNull();
+    expect(clean({ at: 1440, text: '', done: '' })).toBeNull();
+    expect(clean({ at: 7.5, text: '', done: '' })).toBeNull();
+    expect(clean({ at: 'maghrib', text: '  a\n b  ', done: '13-12-2026' })).toEqual({ at: 'maghrib', text: 'a b', done: '' });
+    expect(clean({ at: 0, text: 'x'.repeat(400), done: '2026-12-13' })).toEqual({ at: 0, text: 'x'.repeat(160), done: '2026-12-13' });
+  });
+
+  it('the app writes the portion and the day it was memorised', () => {
+    const plan: HifzPlan = {
+      start: '2026-12-10',
+      first: 114,
+      last: 78,
+      daily: 7.5,
+      review: 30,
+      pos: 11,
+      rev: 0,
+      days: { '2026-12-10': { n: [0, 11] }, '2026-12-12': { q: 1 } },
+    };
+    expect(reminderOf(plan, 'الإخلاص، المسد')).toEqual({ text: 'الحفظ الجديد اليوم: الإخلاص، المسد.', done: '2026-12-10' });
+    expect(reminderOf({ ...plan, days: {} }, '')).toEqual({ text: '', done: '' });
+    // Complete: a review reminder, quiet on the last review day.
+    const done = reminderOf({ ...plan, first: 114, last: 114, pos: 6 }, '');
+    expect(done).toEqual({ text: 'أتممت خطة الحفظ، فراجع اليوم ما حفظته ليبقى ثابتًا.', done: '2026-12-12' });
   });
 });
