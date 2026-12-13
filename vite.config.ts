@@ -50,8 +50,8 @@ export default defineConfig({
     }),
   ],
   // The push server (push/, `npm run dev` there) behind the same path as on Vercel.
-  server: { proxy: { '/api/push': 'http://127.0.0.1:8787' } },
-  preview: { proxy: { '/api/push': 'http://127.0.0.1:8787' } },
+  server: { proxy: { '/api/push': 'http://127.0.0.1:8787', '/api/sync': 'http://127.0.0.1:8787' } },
+  preview: { proxy: { '/api/push': 'http://127.0.0.1:8787', '/api/sync': 'http://127.0.0.1:8787' } },
   build: {
     target: 'es2022',
     cssCodeSplit: true,

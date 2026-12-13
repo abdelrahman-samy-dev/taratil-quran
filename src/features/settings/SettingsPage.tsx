@@ -12,6 +12,7 @@ import { Icon, type IconName } from '../../ui/Icon';
 import { PageHeader, Switch } from '../../ui/kit';
 import { Mark } from '../../ui/Logo';
 import { NotifySection } from '../notify/NotifySection';
+import { SyncSection } from '../sync/SyncSection';
 import { APP_VERSION } from './backup';
 import { ChoiceGroup, Slider, useConfirm } from './controls';
 import { DataSection } from './DataSection';
@@ -26,6 +27,7 @@ const SECTIONS: { id: string; label: string; icon: IconName }[] = [
   { id: 'set-listening', label: 'الاستماع', icon: 'headphones' },
   { id: 'set-time', label: 'التاريخ والوقت', icon: 'calendar' },
   { id: 'set-interaction', label: 'التفاعل', icon: 'zap' },
+  { id: 'set-sync', label: 'المزامنة', icon: 'refresh' },
   { id: 'set-data', label: 'البيانات', icon: 'layers' },
   { id: 'set-about', label: 'حول تراتيل', icon: 'info' },
 ];
@@ -111,6 +113,9 @@ export default function SettingsPage() {
               checked={prefs.value.haptics}
               onChange={(v) => setPref('haptics', v)}
             />
+          </Section>
+          <Section {...sec('set-sync')}>
+            <SyncSection ask={ask} />
           </Section>
           <Section {...sec('set-data')}>
             <DataSection ask={ask} />

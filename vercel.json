@@ -5,6 +5,7 @@
   "installCommand": "npm ci",
   "rewrites": [
     { "source": "/api/push/:path*", "destination": "https://taratil-push.taratil-push.workers.dev/:path*" },
+    { "source": "/api/sync/:path*", "destination": "https://taratil-push.taratil-push.workers.dev/sync/:path*" },
     {
       "source": "/:section(mushaf|listen|tafsir|azkar|prayer|qibla|tasbeeh|asma|radio|hadith|werd|search|library|learn|seerah|settings)/:rest*",
       "destination": "/index.html"

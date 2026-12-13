@@ -35,15 +35,41 @@ export function read<T>(key: string, fallback: T): T {
   }
 }
 
+/** Called after each local write (sync uses it to notice changed progress). */
+export const writeHooks = new Set<(key: string) => void>();
+/** True while values from another device are being applied: hooks stay quiet. */
+let applying = false;
+
 export function write(key: string, value: unknown): void {
   const k = NS + key;
   const raw = JSON.stringify(value);
+  // Only a real change is reported: writing the same value again is not one.
+  const changed = !applying && writeHooks.size > 0 && readRaw(key) !== raw;
   try {
     if (store) store.setItem(k, raw);
     else memory.set(k, raw);
   } catch {
     // Quota exceeded: keep the app running, the value stays in memory for this session.
     memory.set(k, raw);
+  }
+  if (changed) for (const h of writeHooks) h(key);
+}
+
+/** The live signal of each persisted key, so outside changes reach the screen. */
+const live = new Map<string, Signal<unknown>>();
+
+/**
+ * Stores a value that came from elsewhere (another device) and updates the
+ * key's signal if one exists, without calling the write hooks.
+ */
+export function applyValue(key: string, value: unknown): void {
+  applying = true;
+  try {
+    write(key, value);
+    const s = live.get(key);
+    if (s) s.value = value;
+  } finally {
+    applying = false;
   }
 }
 
@@ -83,6 +109,7 @@ export function persisted<T>(key: string, fallback: T): Signal<T> {
     }
     write(key, v);
   });
+  live.set(key, s as Signal<unknown>);
   return s;
 }
 

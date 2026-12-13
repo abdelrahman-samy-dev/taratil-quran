@@ -99,8 +99,9 @@
 - خمسة أوضاع للمظهر: **مع الصلاة** (فاتح من الفجر إلى المغرب وداكن بعده)، أو حسب الجهاز، أو فاتح، أو داكن، أو أسود.
 - حجم خط الواجهة وحجم خط القرآن يُضبط كلٌّ منهما وحده.
 - يُثبَّت على الجوال والكمبيوتر كتطبيق، بشاشة افتتاح خاصة به.
+- **المزامنة بين أجهزتك** بلا حساب: تبدأها من جهاز، ثم تكتب على الجهاز الآخر كود ربط قصيرًا يصلح مرة واحدة خلال عشر دقائق، أو ترسل إليه رابط الربط. تُزامَن خطة الحفظ، والورد وأيام القراءة، والعلامات، وآخر موضع قراءة، والإنجازات، والتسميع، ويُدمج تقدّم الجهازين فلا يضيع شيء. تُشفَّر البيانات على جهازك قبل إرسالها، فلا يقرؤها الخادم. ويبقى المظهر وحجم الخط والقارئ والإشعارات خاصًّا بكل جهاز. وبكود الاسترجاع تستعيد تقدّمك إن فقدت أجهزتك.
 - نسخة احتياطية لبياناتك تحفظها وتسترجعها متى شئت.
-- بلا حسابات: علاماتك وورْدك وإعداداتك محفوظة على جهازك.
+- بلا حسابات: علاماتك وورْدك وإعداداتك محفوظة على جهازك، ولا تخرج منه إلا مشفّرة إن فعّلت المزامنة.
 
 ## مصادر البيانات
 
@@ -137,6 +138,7 @@
 | Offline | Service worker with Workbox (`src/sw.ts`) |
 | Prayer times & qibla | [adhan-js](https://github.com/batoulapps/adhan-js) |
 | Notifications | Web Push from a Cloudflare Worker + D1 (`push/`) |
+| Sync | End-to-end encrypted (Web Crypto), stored sealed by the same Worker (`src/features/sync/`, `push/src/sync.ts`) |
 | Tests | Vitest (logic) + Playwright (browser, on the production build) |
 
 ```text
@@ -155,7 +157,7 @@ public/data/           static data: Quran text and search index, mushaf page lay
                        pages and ayah index (scripts/build-riwayat.mjs), word meanings (gharib/),
                        hadith explanations (sharh/), the prophets' stories and seerah (seerah/),
                        Hisn al-Muslim, Riyad as-Salihin, Asma al-Husna
-push/                  push server (Cloudflare Worker), see push/README.md
+push/                  push and sync server (Cloudflare Worker), see push/README.md
 scripts/               data and icon generators (each documents its source)
 tests/                 unit (Vitest) and e2e (Playwright)
 ```
@@ -174,4 +176,4 @@ node scripts/build-seerah.mjs        # prophets' stories and seerah (OpenITI)
 npm run icons        # regenerate app icons and the social preview from public/icons/icon.svg
 ```
 
-Deployed on Vercel (`vercel.json`): it builds the project, rewrites app routes to `index.html`, and forwards `/api/push/*` to the push Worker.
+Deployed on Vercel (`vercel.json`): it builds the project, rewrites app routes to `index.html`, and forwards `/api/push/*` and `/api/sync/*` to the Worker.
