@@ -12,6 +12,7 @@ import { prefs, setPref } from '../../state/prefs';
 import { Icon } from '../../ui/Icon';
 import { ErrorState, Progress, Segmented, Skeleton } from '../../ui/kit';
 import { SurahPicker } from '../../ui/SurahPicker';
+import { type GharibEntry, gharibSurah } from '../../quran/gharib';
 import { HifzCard, ReadCard } from './AyahCards';
 import { EditionSheet } from './EditionSheet';
 import { loadTafsir, resolveEdition, type Edition } from './editions';
@@ -220,6 +221,23 @@ function SurahView(props: ViewProps) {
   );
   const sentinel = useRef<HTMLDivElement>(null);
   const scale = prefs.value.quranScale;
+  /** The meanings of the uncommon words, per ayah (index 0 = ayah 1). */
+  const gharib = useSignal<GharibEntry[][] | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    gharibSurah(surah)
+      .then((list) => {
+        if (!alive) return;
+        const by: GharibEntry[][] = Array.from({ length: total }, () => []);
+        for (const e of list) by[e[0] - 1]?.push(e);
+        gharib.value = by;
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [surah]);
 
   // Grow the window when the sentinel nears the viewport. Re-created after each
   // growth so it fires again if the sentinel is still visible.
@@ -464,6 +482,8 @@ function SurahView(props: ViewProps) {
                   flash={flash.value === n}
                   lang={edition.lang}
                   dir={edition.dir}
+                  gharib={gharib.value?.[n - 1]}
+                  gharibOpen={n === target}
                 />
               ),
             )}

@@ -1,0 +1,214 @@
+/* «معاني الكلمات»: uncommon words of an ayah and their meanings. */
+
+.gh-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.gh-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gh-item + .gh-item {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.gh-word {
+  font-size: calc(1.35rem * var(--quran-scale) / var(--font-scale));
+  line-height: 1.9;
+  color: var(--primary-ink);
+}
+
+.gh-meaning {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.gh-meaning + .gh-meaning {
+  margin-top: 4px;
+}
+
+.gh-quote {
+  font-family: var(--font-quran);
+  font-size: 1.08em;
+  color: var(--primary-ink);
+}
+
+.gh-book {
+  display: inline-block;
+  margin-inline-start: 2px;
+  padding: 0 7px;
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  color: var(--text-3);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+.gh-credit {
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: var(--text-3);
+}
+
+.gh-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The words of the ayah the meanings below are on. */
+.gh-mark {
+  background: var(--verse-hl-strong);
+  color: inherit;
+  border-radius: 6px;
+  padding: 0 2px;
+}
+
+/* A collapsible list (the ayah sheet, the tafsir cards). */
+.gh-more {
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.gh-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--r-md);
+}
+
+.gh-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gh-more > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-inline-start: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--fast) var(--ease);
+}
+
+.gh-more[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.gh-more > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.gh-more-count {
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.gh-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 14px 14px;
+}
+
+/* The tapped word's meaning, first in the ayah sheet. */
+.gh-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-bright) 40%, transparent);
+}
+
+.gh-hit h3,
+.gh-section-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-more > summary::after {
+    transition: none;
+  }
+}
+
+/* In a tafsir card, between the ayah and its tafsir. */
+.tf-gharib {
+  margin-bottom: 10px;
+}
+
+.tf-gharib .gh-meaning {
+  font-size: calc(1rem * (0.6 + 0.4 * var(--quran-scale) / var(--font-scale)));
+}
+
+/* The search page's section. */
+.gh-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gh-res-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gh-res {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.gh-res-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gh-res-head .sr-act {
+  flex: none;
+  font-size: 0.82rem;
+}
+
+/* The full text is in the tafsir, one tap away. */
+.gh-res-meaning {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.gh-res-meaning .gh-book {
+  margin-inline: 0 4px;
+}

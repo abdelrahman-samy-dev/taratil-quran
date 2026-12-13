@@ -8,6 +8,7 @@ import { fetchJSON } from '../../lib/net';
 import { persisted } from '../../lib/storage';
 import { chapter, placeLabel, type Chapter } from '../../quran/data';
 import { Icon } from '../../ui/Icon';
+import { GharibResults } from '../gharib/GharibResults';
 import { Empty, ErrorState, PageHeader, Skeleton } from '../../ui/kit';
 import {
   MIN_QUERY,
@@ -216,6 +217,8 @@ export default function SearchPage() {
               </ul>
             </section>
           )}
+
+          {!tooShort && <GharibResults term={term} />}
 
           {failed.value ? (
             <ErrorState text="تعذّر تحميل فهرس البحث. تحقّق من الاتصال ثم أعد المحاولة." onRetry={() => attempt.value++} />

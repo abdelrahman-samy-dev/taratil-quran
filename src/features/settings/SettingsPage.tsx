@@ -457,6 +457,14 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'معاني الكلمات من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» للسجستاني',
+    who: (
+      <a href="https://quranpedia.net" target="_blank" rel="noopener noreferrer">
+        الموسوعة القرآنية Quranpedia.net
+      </a>
+    ),
+  },
+  {
     what: 'الأحاديث',
     who: (
       <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener noreferrer">
