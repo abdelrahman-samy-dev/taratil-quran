@@ -15,6 +15,12 @@ export function hadithCount(n: number): string {
   return plural(n, 'حديث واحد', 'حديثان', 'أحاديث', 'حديثًا');
 }
 
+/** «٧٥٦٣ حديثًا»، with how many of those numbers the source has no text for. */
+export function bookCount(b: BookInfo): string {
+  const n = hadithCount(b.count);
+  return b.missing ? `${n}، منها ${arNum(b.missing)} بلا نص في المصدر` : n;
+}
+
 export function compilerLine(b: BookInfo): string {
   return b.died ? `${b.compiler} (ت ${arNum(b.died)}هـ)` : b.compiler;
 }

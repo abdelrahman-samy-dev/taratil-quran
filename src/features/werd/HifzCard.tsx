@@ -4,13 +4,14 @@ import { useLocation } from 'preact-iso';
 import { playSurah } from '../../audio/player';
 import { arNum } from '../../lib/arabic';
 import { chapter, chapters, surahText } from '../../quran/data';
-import { today } from '../../state/progress';
+import { daysBetween, setHifzDay, today } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
 import { Progress, Skeleton } from '../../ui/kit';
 import { toast } from '../../ui/toast';
 import { ChoiceGroup, type Ask } from '../settings/controls';
 import {
   DAILY_PRESETS,
+  NEAR_DAYS,
   REVIEW_PRESETS,
   SCOPES,
   amountLabel,
@@ -51,6 +52,28 @@ function linesLabel(lines: number): string {
   if (n === 1) return 'نحو سطر واحد';
   if (n === 2) return 'نحو سطرين';
   return `نحو ${arNum(n)} ${n <= 10 ? 'أسطر' : 'سطراً'}`;
+}
+
+/** «من …» before a scope, unless the scope already starts with it (من سورة … إلى سورة …). */
+function withMin(scope: string): string {
+  return scope.startsWith('من ') ? scope : `من ${scope}`;
+}
+
+/**
+ * Lines a day once the plan runs fully (from its second week): the new portion, the
+ * near review (the portions of the last NEAR_DAYS study days) and the far review.
+ */
+export function dailyLoad(daily: number, review: number): number {
+  return daily * (1 + NEAR_DAYS) + review;
+}
+
+/** After «قبل»: «يومين», «٣ أيام». */
+const since = (n: number) => (n === 2 ? 'يومين' : countDays(n));
+
+/** "٥ صفحات" (15 lines a page), at least one. */
+function pagesLabel(lines: number): string {
+  const n = Math.max(1, Math.round(lines / 15));
+  return n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتين' : `${arNum(n)} ${n <= 10 ? 'صفحات' : 'صفحة'}`;
 }
 
 export function HifzCard({ ask }: { ask: Ask }) {
@@ -177,7 +200,7 @@ function HifzSetup({ w }: { w: LineWeights | null }) {
       <p class="werd-plan-preview">
         <Icon name="info" size={18} />
         <span>
-          {countAyat(seq.total)} من {scopeLabel({ first: from, last: to })}
+          {countAyat(seq.total)} {withMin(scopeLabel({ first: from, last: to }))}
           {w ? (
             <>
               ، تحفظها بإذن الله في نحو <b>{countDays(days)}</b> إن حفظت كل يوم.
@@ -185,7 +208,14 @@ function HifzSetup({ w }: { w: LineWeights | null }) {
           ) : (
             '.'
           )}{' '}
-          تُقطع الحصة اليومية عند نهاية آية، وتراجع كل يوم ما حفظته في الأيام الخمسة الأخيرة.
+          تُقطع الحصة اليومية عند نهاية آية، وتراجع كل يوم ما حفظته في آخر خمسة أيام حفظت فيها.
+        </span>
+      </p>
+      <p class="werd-plan-preview">
+        <Icon name="gauge" size={18} />
+        <span>
+          بعد أسبوع يصير وردك اليومي نحو <b>{pagesLabel(dailyLoad(daily.value, review.value))}</b>: الحفظ الجديد ومراجعة القريب
+          والبعيد.
         </span>
       </p>
 
@@ -202,13 +232,31 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
   const seq = useMemo(() => sequence(plan.first, plan.last), [plan.first, plan.last]);
   const day = today.value;
   const t = todayTasks(plan, seq, w, day);
-  const totalLines = useMemo(() => linesIn(seq, w, 0, seq.total), [seq, w]);
-  const doneLines = linesIn(seq, w, 0, plan.pos);
-  const pct = Math.min(100, Math.floor((doneLines / totalLines) * 100));
+  // Counted in ayat, like «حفظت … من …» beside it.
+  const pct = Math.min(100, Math.floor((plan.pos / seq.total) * 100));
+  const lastFresh = Object.keys(plan.days)
+    .filter((k) => plan.days[k].n)
+    .sort()
+    .pop();
+  const away = daysBetween(lastFresh ?? plan.start, day);
   const complete = plan.pos >= seq.total;
   const left = complete ? 0 : daysLeft(seq, w, t.fresh && !t.fresh.done ? t.fresh.from : plan.pos, plan.daily);
 
-  const set = (next: HifzPlan) => (hifzPlan.value = next);
+  const set = (next: HifzPlan) => {
+    hifzPlan.value = next;
+    const d = next.days[day];
+    setHifzDay(!!d && (!!d.n || !!d.q || !!d.r));
+  };
+
+  const fresh = async () => {
+    const ok = await ask({
+      title: 'خطة حفظ جديدة؟',
+      body: <p>تُحذف هذه الخطة المكتملة وسجل أيامها، وتبدأ خطة جديدة تختار نطاقها.</p>,
+      confirm: 'خطة جديدة',
+      cancel: 'إبقاء الخطة',
+    });
+    if (ok) hifzPlan.value = null;
+  };
 
   const cancel = async () => {
     const ok = await ask({
@@ -232,6 +280,13 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
       />
 
       <div class="hifz-tasks">
+        {!complete && away >= 2 && !plan.days[day]?.n && (
+          <p class="werd-pace hifz-away" role="status">
+            <Icon name="info" size={16} />
+            {lastFresh ? `آخر حفظ جديد كان قبل ${since(away)}` : `بدأت الخطة قبل ${since(away)} ولم تحفظ بعد`}. تابع من حيث
+            توقفت، والخطة تمضي بك حصة كل يوم تحفظ فيه.
+          </p>
+        )}
         {t.fresh ? (
           <TaskBlock
             kicker="الحفظ الجديد"
@@ -255,7 +310,7 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
         {t.near && (
           <TaskBlock
             kicker="مراجعة القريب"
-            note="ما حفظته في الأيام الخمسة الأخيرة"
+            note="ما حفظته في آخر خمسة أيام حفظت فيها"
             seq={seq}
             w={w}
             task={t.near}
@@ -285,7 +340,7 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
           </span>
           <b>{arNum(pct)}٪</b>
         </div>
-        <Progress value={doneLines} max={totalLines} label="تقدم خطة الحفظ" />
+        <Progress value={plan.pos} max={seq.total} label="تقدم خطة الحفظ" />
         {!complete && (
           <p class="werd-pace on">
             <Icon name="clock" size={16} />
@@ -299,7 +354,7 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
           بدأت {dayLabel(plan.start)} · أيام الحفظ: {arNum(studyDays(plan))}
         </span>
         {complete ? (
-          <button class="btn btn-sm" onClick={() => (hifzPlan.value = null)}>
+          <button class="btn btn-sm" onClick={fresh}>
             <Icon name="plus" size={16} /> خطة جديدة
           </button>
         ) : (

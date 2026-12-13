@@ -53,7 +53,7 @@ export function ReciterPicker({ open, onClose, onPick, surah }: Props) {
           <Icon name="search" size={18} />
           <input
             type="search"
-            placeholder="ابحث باسم القارئ أو الرواية…"
+            placeholder="القارئ أو الرواية…"
             value={q.value}
             onInput={(e) => (q.value = e.currentTarget.value)}
             autofocus

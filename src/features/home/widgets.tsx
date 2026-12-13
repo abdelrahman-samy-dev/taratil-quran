@@ -49,7 +49,7 @@ export function HadithWidget() {
       <span class="home-hadith-head">
         <Icon name="library" size={18} /> حديث اليوم
         <span class="tag">
-          {h.value.bookName} · {arNum(h.value.number)}
+          {h.value.bookName}، الحديث {arNum(h.value.number)}
         </span>
       </span>
       <span class="home-hadith-text">{h.value.text}</span>

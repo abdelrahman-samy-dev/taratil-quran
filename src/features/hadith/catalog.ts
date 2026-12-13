@@ -12,7 +12,10 @@ export interface BookInfo {
   compiler: string;
   /** Hijri year of the compiler's death. */
   died?: number;
+  /** The book's last hadith number. */
   count: number;
+  /** Numbers in 1…count with no text in the source (hadith-api@df57907, counted 2026-12-13). */
+  missing?: number;
   /** Compressed transfer size in bytes (what the user downloads). */
   gzBytes: number;
   /** Decoded JSON size in bytes, used for the download progress bar. */
@@ -36,6 +39,7 @@ export const BOOKS: BookInfo[] = [
     compiler: 'الإمام محمد بن إسماعيل البخاري',
     died: 256,
     count: 7563,
+    missing: 9,
     gzBytes: 1_480_928,
     rawBytes: 9_409_647,
     group: 'six',
@@ -47,6 +51,7 @@ export const BOOKS: BookInfo[] = [
     compiler: 'الإمام مسلم بن الحجاج النيسابوري',
     died: 261,
     count: 7563,
+    missing: 203,
     gzBytes: 1_133_110,
     rawBytes: 8_329_204,
     group: 'six',
@@ -59,6 +64,7 @@ export const BOOKS: BookInfo[] = [
     compiler: 'الإمام أبو داود سليمان بن الأشعث السجستاني',
     died: 275,
     count: 5274,
+    missing: 2,
     gzBytes: 922_097,
     rawBytes: 6_623_115,
     group: 'six',
@@ -70,6 +76,7 @@ export const BOOKS: BookInfo[] = [
     compiler: 'الإمام محمد بن عيسى الترمذي',
     died: 279,
     count: 3956,
+    missing: 67,
     gzBytes: 881_907,
     rawBytes: 6_583_667,
     group: 'six',
@@ -81,6 +88,7 @@ export const BOOKS: BookInfo[] = [
     compiler: 'الإمام أحمد بن شعيب النسائي',
     died: 303,
     count: 5758,
+    missing: 86,
     gzBytes: 763_502,
     rawBytes: 6_447_219,
     group: 'six',
@@ -92,6 +100,7 @@ export const BOOKS: BookInfo[] = [
     compiler: 'الإمام محمد بن يزيد بن ماجه القزويني',
     died: 273,
     count: 4341,
+    missing: 5,
     gzBytes: 637_824,
     rawBytes: 4_971_752,
     group: 'six',
@@ -103,6 +112,7 @@ export const BOOKS: BookInfo[] = [
     compiler: 'الإمام مالك بن أنس',
     died: 179,
     count: 1858,
+    missing: 29,
     gzBytes: 298_589,
     rawBytes: 2_008_602,
     group: 'other',

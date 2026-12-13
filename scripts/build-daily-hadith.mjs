@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'push', 'src', 'hadith.json');
-const API = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions';
+const API = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions';
 const POOLS = [
   { slug: 'nawawi', count: 42 },
   { slug: 'qudsi', count: 40 },

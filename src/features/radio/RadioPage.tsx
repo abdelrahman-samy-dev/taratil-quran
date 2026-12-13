@@ -97,26 +97,6 @@ export default function RadioPage() {
     <div class="rd-page">
       <PageHeader banner="cairo" title="إذاعات القرآن الكريم" subtitle="بث مباشر وإذاعات متواصلة لكبار القراء والتفسير والترجمات" />
 
-      {!searching && (
-        <section aria-labelledby="rd-live-title">
-          <h2 id="rd-live-title" class="section-title rd-live-heading">
-            <span>
-              <span class="live-dot" aria-hidden="true" /> بث مباشر
-            </span>
-          </h2>
-          <div class="rd-live-grid">
-            {LIVE.map((s) => (
-              <LiveCard
-                key={s.id}
-                station={s}
-                state={s.id === activeId ? activeState : 'idle'}
-                fav={favIds.includes(s.id)}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
       <div class="rd-tools">
         <label class="search-field">
           <Icon name="search" size={18} />
@@ -145,6 +125,27 @@ export default function RadioPage() {
         )}
       </div>
 
+      {/* The live stations belong to «مميزة»: on the other tabs they read as part of that tab. */}
+      {!searching && current === 'featured' && (
+        <section aria-labelledby="rd-live-title">
+          <h2 id="rd-live-title" class="section-title rd-live-heading">
+            <span>
+              <span class="live-dot" aria-hidden="true" /> بث مباشر
+            </span>
+          </h2>
+          <div class="rd-live-grid">
+            {LIVE.map((s) => (
+              <LiveCard
+                key={s.id}
+                station={s}
+                state={s.id === activeId ? activeState : 'idle'}
+                fav={favIds.includes(s.id)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       {searching && (
         <p class="rd-count" role="status" aria-live="polite">
           {list.length ? plural(list.length, 'إذاعة واحدة', 'إذاعتان', 'إذاعات', 'إذاعة') : ''}
@@ -155,7 +156,7 @@ export default function RadioPage() {
         <Skeleton lines={6} class="rd-skeleton" />
       ) : catalogueError.value && !all && current !== 'favs' ? (
         <ErrorState
-          text="تعذر تحميل قائمة الإذاعات. البث المباشر أعلاه متاح."
+          text={current === 'featured' ? 'تعذر تحميل قائمة الإذاعات. البث المباشر أعلاه متاح.' : 'تعذر تحميل قائمة الإذاعات. البث المباشر متاح في «مميزة».'}
           onRetry={() => {
             loading = null;
             ensureCatalogue();
@@ -205,7 +206,8 @@ function PlayGlyph({ state, size = 20 }: { state: RowState; size?: number }) {
     );
   }
   if (state === 'error') return <Icon name="refresh" size={size} />;
-  if (state === 'loading') return <Icon name="pause" size={size} />;
+  // Connecting: only the spinning ring (a pause sign would say it is already playing).
+  if (state === 'loading') return null;
   return <Icon name="play" size={size} />;
 }
 

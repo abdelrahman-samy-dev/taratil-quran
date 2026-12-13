@@ -336,7 +336,7 @@ button.card:focus-visible {
 .page-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem) * var(--font-scale));
+  font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.75rem);
   line-height: 1.25;
   letter-spacing: 0;
 }
@@ -411,6 +411,27 @@ button.card:focus-visible {
   display: none;
 }
 
+/* A fade on the side that has more tabs behind it (start is the right in RTL). */
+.segmented.scroll[data-more-end='true'] {
+  mask-image: linear-gradient(to right, transparent, #000 36px);
+}
+
+.segmented.scroll[data-more-start='true'] {
+  mask-image: linear-gradient(to left, transparent, #000 36px);
+}
+
+.segmented.scroll[data-more-start='true'][data-more-end='true'] {
+  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+
+/* Even cells, as many rows as needed. */
+.segmented.wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  width: auto;
+  border-radius: var(--r-lg);
+}
+
 .segmented button {
   flex: none;
   min-height: 40px;
@@ -443,6 +464,8 @@ button.card:focus-visible {
   border: 1px solid var(--border);
   color: var(--text-3);
   flex: 1;
+  /* Shrink beside a chip instead of pushing it off a narrow screen. */
+  min-width: 0;
   transition:
     border-color var(--fast),
     box-shadow var(--fast);
@@ -456,6 +479,7 @@ button.card:focus-visible {
 .search-field input {
   flex: 1;
   min-width: 0;
+  width: 0;
   border: 0;
   outline: 0;
   background: transparent;
@@ -502,7 +526,10 @@ input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
   flex: 1;
-  height: 22px;
+  /* A finger-sized hit area around the thin track; min-height keeps it in column layouts,
+     where flex: 1 would otherwise squeeze it to the track's 5px. */
+  height: 44px;
+  min-height: 44px;
   background: transparent;
   cursor: pointer;
   direction: rtl;
@@ -774,6 +801,11 @@ input[type='range']::-moz-range-thumb {
   background: var(--surface);
   padding-bottom: 10px;
   z-index: 1;
+}
+
+.picker-tools > .chip {
+  flex: none;
+  white-space: nowrap;
 }
 
 .picker-list {

@@ -206,7 +206,7 @@
 }
 
 .qb-center-deg {
-  font-size: calc(1.55rem * var(--font-scale));
+  font-size: 1.55rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   transition: color var(--med);

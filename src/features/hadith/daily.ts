@@ -6,6 +6,7 @@
  */
 import { fetchJSON } from '../../lib/net';
 import { editionUrl, type RawEdition } from './api';
+import { cleanText } from './clean';
 import { pickDaily } from './pick';
 
 export { dayNumber, pickDaily } from './pick';
@@ -25,7 +26,7 @@ export async function hadithOfTheDay(date: Date = new Date()): Promise<DailyHadi
   const data = await fetchJSON<RawEdition>(editionUrl(pick.book));
   const h = data.hadiths.find((x) => x.hadithnumber === pick.number && x.text?.trim()) ?? data.hadiths[0];
   return {
-    text: h.text.replace(/[‎‏]/g, '').trim(),
+    text: cleanText(h.text),
     number: h.hadithnumber,
     bookName: pick.bookName,
     book: pick.book,

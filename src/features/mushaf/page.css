@@ -211,7 +211,9 @@
 
 .mp-failed {
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
   min-height: 60vh;
   text-align: center;
   font-family: var(--font-ui);

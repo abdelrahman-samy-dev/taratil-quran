@@ -4,7 +4,7 @@ import { loopAyah, playSurah, track } from '../../audio/player';
 import { arNum } from '../../lib/arabic';
 import { copyText, shareText } from '../../lib/device';
 import { fetchJSON } from '../../lib/net';
-import { chapter, parseKey, riwayaAyahText, riwayaName, riwayaPage, surahText } from '../../quran/data';
+import { chapter, parseKey, riwayaAyahText, riwayaIndex, riwayaName, riwayaPage, surahText } from '../../quran/data';
 import type { Riwaya } from '../../state/prefs';
 import { bookmarks } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
@@ -36,6 +36,19 @@ export function AyahSheet({ ayahKey, page, riwaya = 'hafs', onClose }: Props) {
   const hafs = riwaya === 'hafs';
   const [s, a] = ayahKey ? parseKey(ayahKey) : [1, 1];
   const c = chapter(s);
+  /** How many ayat the surah has in this narration's count. */
+  const total = useSignal<number | null>(null);
+  useEffect(() => {
+    total.value = null;
+    if (hafs || !ayahKey) return;
+    let alive = true;
+    riwayaIndex(riwaya as Exclude<Riwaya, 'hafs'>)
+      .then((ix) => alive && (total.value = ix.c[s - 1] ?? null))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [riwaya, s, !!ayahKey]);
 
   useEffect(() => {
     if (!ayahKey) return;
@@ -159,6 +172,11 @@ export function AyahSheet({ ayahKey, page, riwaya = 'hafs', onClose }: Props) {
         <section class="ayah-tafsir">
           <h3>التفسير الميسّر</h3>
           {counterpart && <p class="ayah-sheet-map">{counterpart}</p>}
+          {counterpart && total.value && total.value !== c.verses && (
+            <p class="ayah-sheet-map">
+              آيات سورة {c.ar} في هذه الرواية {arNum(total.value)}، وفي رواية حفص {arNum(c.verses)}، لاختلاف المصاحف في عدّ رؤوس الآي.
+            </p>
+          )}
           {tafsir.value ? (
             tafsir.value.map((t, i) => <p key={i}>{t}</p>)
           ) : tafsirFailed.value ? (

@@ -10,7 +10,7 @@ import { SHELVES, toneFor, yearsFor, type FeaturedReciter } from './featured';
 import { photoFor } from '../data/photos';
 import { Timeline } from './Timeline';
 import { currentAyah, playSurah, track } from './player';
-import { favoriteReciters, findRecitation, recitations, setReciter, styleLabel, toggleFavorite, type Recitation } from './reciters';
+import { favoriteReciters, findRecitation, recitations, recitationsError, setReciter, styleLabel, toggleFavorite, type Recitation } from './reciters';
 
 export function recitationsOf(reciterId: number): Recitation[] {
   return recitations.value.filter((r) => r.reciterId === reciterId);
@@ -50,7 +50,7 @@ export function ReciterShelves() {
       {SHELVES.map((s) => {
         // The masters stand on a timeline; it is drawn from static data, so it shows at once.
         if (s.id === 'egypt') return <Timeline key={s.id} shelf={s} current={current} onOpen={onOpen} />;
-        if (!recitations.value.length) return <ShelvesSkeleton key={s.id} />;
+        if (!recitations.value.length) return recitationsError.value ? null : <ShelvesSkeleton key={s.id} />;
         const items = s.reciters.map((f) => ({ f, recs: recitationsOf(f.reciterId) })).filter((x) => x.recs.length);
         if (!items.length) return null;
         return <Shelf key={s.id} title={s.title} note={s.note} items={items} current={current} onOpen={onOpen} />;

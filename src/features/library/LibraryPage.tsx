@@ -36,7 +36,9 @@ function VideoCard({ v, onPlay }: { v: LibVideo; onPlay: (v: LibVideo) => void }
       <span class="lib-meta">
         {avatar && <img class="lib-avatar" src={avatar} alt="" width={32} height={32} loading="lazy" decoding="async" />}
         <span class="lib-meta-text">
-          <span class="lib-title">{v.title}</span>
+          <span class="lib-title" title={v.title}>
+            {v.title}
+          </span>
           <span class="lib-author">{v.author}</span>
         </span>
       </span>

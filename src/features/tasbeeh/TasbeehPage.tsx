@@ -6,6 +6,7 @@ import { haptic } from '../../lib/device';
 import { Icon } from '../../ui/Icon';
 import { PageHeader, Segmented, Stat } from '../../ui/kit';
 import { Sheet } from '../../ui/Sheet';
+import { type Ask, useConfirm } from '../settings/controls';
 import { toast } from '../../ui/toast';
 import {
   type Config,
@@ -49,6 +50,7 @@ function change(patch: Partial<Config>) {
 
 export default function TasbeehPage() {
   const cfg = config.value;
+  const [ask, confirmSheet] = useConfirm();
   const customOpen = useSignal(false);
   const draft = useSignal('');
   const faceRef = useRef<HTMLSpanElement>(null);
@@ -137,7 +139,7 @@ export default function TasbeehPage() {
           <DhikrLine />
           {cfg.mode === 'guided' && <GuidedSteps />}
           <Orb onTap={doTap} faceRef={faceRef} glowRef={glowRef} />
-          <Controls onUndo={doUndo} />
+          <Controls onUndo={doUndo} ask={ask} />
           <p class="tb-kbd">
             مفتاح المسافة للعدّ، ومفتاح <kbd>Backspace</kbd> للتراجع
           </p>
@@ -200,6 +202,7 @@ export default function TasbeehPage() {
           <SessionStats />
         </div>
       </div>
+      {confirmSheet}
 
       <Sheet open={customOpen.value} onClose={() => (customOpen.value = false)} title="ذكر من اختيارك">
         <form class="tb-form" onSubmit={saveCustom}>
@@ -348,10 +351,25 @@ function Orb({
   );
 }
 
-function Controls({ onUndo }: { onUndo: () => void }) {
+/** From this count on, «تصفير» asks first (the undo toast is easy to miss). */
+const CONFIRM_RESET_FROM = 33;
+
+function Controls({ onUndo, ask }: { onUndo: () => void; ask: Ask }) {
   const n = count.value;
   const complete = !!guided.value?.done;
-  const reset = () => offerUndo('تم تصفير العدّاد', resetSession());
+  const reset = async () => {
+    if (!complete && n >= CONFIRM_RESET_FROM) {
+      const ok = await ask({
+        title: 'تصفير العدّاد؟',
+        body: <p>يبدأ عدّ هذه الجلسة من الصفر ({arNum(n)} الآن)، ويبقى في مجموع اليوم.</p>,
+        confirm: 'تصفير',
+        cancel: 'متابعة العدّ',
+        danger: true,
+      });
+      if (!ok) return;
+    }
+    offerUndo('تم تصفير العدّاد', resetSession());
+  };
   return (
     <div class="tb-controls">
       <button type="button" class="btn btn-ghost" onClick={onUndo} disabled={n === 0}>

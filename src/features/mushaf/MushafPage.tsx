@@ -1,3 +1,4 @@
+import { usePageTitle } from '../../lib/title';
 import { useComputed, useSignal, useSignalEffect } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { useLocation, useRoute } from 'preact-iso';
@@ -349,6 +350,7 @@ export default function MushafPage() {
 
   const first = shown.value[0];
   const c = chapterAtPage(first);
+  usePageTitle(`سورة ${c.ar} · صفحة ${arNum(first)}`);
   const juz = meta.juz.filter((j) => j.page <= first).pop()?.juz ?? 1;
   const quarter = meta.quarters.filter((q) => q.page <= first).pop();
   const hizbLabel = !hafs
@@ -498,7 +500,7 @@ export default function MushafPage() {
         <div class="setting-block">
           <span class="setting-label">الرواية</span>
           <Segmented
-            scroll
+            wrap
             label="رواية المصحف"
             value={riwaya}
             options={RIWAYAT.map((r) => ({ value: r.id, label: r.short }))}

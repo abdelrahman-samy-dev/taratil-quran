@@ -1,10 +1,27 @@
 import { defineConfig } from 'vitest/config';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { copyFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+/**
+ * dist/404.html: the app again, which Vercel serves with status 404 for any address
+ * outside its sections (vercel.json rewrites only those to index.html), so a wrong
+ * address or a missing file is a real «not found» rather than the home page.
+ */
+const notFoundPage = () => ({
+  name: 'taratil-404',
+  apply: 'build' as const,
+  writeBundle(options: { dir?: string }) {
+    const dir = options.dir ?? 'dist';
+    copyFileSync(join(dir, 'index.html'), join(dir, '404.html'));
+  },
+});
 
 export default defineConfig({
   plugins: [
     preact(),
+    notFoundPage(),
     VitePWA({
       strategies: 'injectManifest',
       srcDir: 'src',
@@ -26,7 +43,7 @@ export default defineConfig({
           'assets/reem-kufi-arabic-wght-*.woff2',
           'assets/amiri-arabic-*.woff2',
         ],
-        globIgnores: ['data/**'],
+        globIgnores: ['data/**', '404.html'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
       devOptions: { enabled: false },
