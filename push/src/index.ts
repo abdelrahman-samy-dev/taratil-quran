@@ -11,9 +11,13 @@
  *   POST /resubscribe  { old, subscription }     the browser replaced the subscription
  *   POST /test         { endpoint }              a sample notification right now
  *   GET  /health
+ *
+ * It also keeps the sealed sync copies (/sync/…, see sync.ts; the app reaches
+ * them as /api/sync/…).
  */
 import { normalizePrefs } from '../../src/features/notify/schedule';
 import { type QueuedEvent, REFILL_BEFORE, eventsToQueue, nextHorizon, pickSends } from './queue';
+import { MAX_BLOB, dropExpiredPairs, syncRoute } from './sync';
 import { type PushMessage, type PushSubscriptionJSON, type VapidKeys, isPushEndpoint, sendPush } from './webpush';
 
 export interface Env {
@@ -65,9 +69,10 @@ function reply(data: unknown, status: number, origin: string | null): Response {
   return new Response(JSON.stringify(data), { status, headers });
 }
 
-async function readJSON(req: Request): Promise<Record<string, unknown> | null> {
+/** The JSON body; 'big' when longer than `max`, null when not a JSON object. */
+async function readJSON(req: Request, max = MAX_BODY): Promise<Record<string, unknown> | 'big' | null> {
   const text = await req.text();
-  if (text.length > MAX_BODY) return null;
+  if (text.length > max) return 'big';
   try {
     const v = JSON.parse(text);
     return v && typeof v === 'object' ? (v as Record<string, unknown>) : null;
@@ -163,7 +168,8 @@ async function test(env: Env, endpoint: unknown, now: number): Promise<[unknown,
 
 async function handle(req: Request, env: Env): Promise<Response> {
   const origin = allowedOrigin(req, env);
-  const path = new URL(req.url).pathname.replace(/^\/api\/push/, '') || '/';
+  // /api/push/… and /api/sync/… (the dev server proxies with the prefix; Vercel without it).
+  const path = new URL(req.url).pathname.replace(/^\/api\/push/, '').replace(/^\/api(?=\/sync\/)/, '') || '/';
 
   if (req.method === 'OPTIONS') {
     if (!origin) return new Response(null, { status: 403 });
@@ -183,10 +189,16 @@ async function handle(req: Request, env: Env): Promise<Response> {
   // Browsers always send Origin on POST: pages on other sites may not use this API.
   if (req.headers.has('Origin') && !origin) return reply({ ok: false, error: 'origin not allowed' }, 403, null);
 
-  const body = await readJSON(req);
+  const isSync = path.startsWith('/sync/');
+  const body = await readJSON(req, isSync ? MAX_BLOB + 2048 : MAX_BODY);
+  if (body === 'big') return reply({ ok: false, error: 'too large' }, 413, origin);
   if (!body) return reply({ ok: false, error: 'bad request' }, 400, origin);
   const now = Date.now();
   try {
+    if (isSync) {
+      const [data, status] = await syncRoute(env.DB, path, body, now);
+      return reply(data, status, origin);
+    }
     switch (path) {
       case '/subscribe': {
         const [data, status] = await subscribe(env, body, now);
@@ -312,6 +324,11 @@ export default {
           await refill(env, now);
         } catch (err) {
           console.error('refill failed', err);
+        }
+        try {
+          await dropExpiredPairs(env.DB, now);
+        } catch (err) {
+          console.error('pair cleanup failed', err);
         }
       })(),
     );

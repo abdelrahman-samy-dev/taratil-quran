@@ -29,6 +29,12 @@ if (localStorage.getItem('taratil:notify')?.includes('"on":true')) {
   void import('./features/notify/push').then((m) => m.startPushSync());
 }
 
+// Linked to other devices: sync now and whenever the app comes back.
+const syncLink = localStorage.getItem('taratil:sync');
+if (syncLink && syncLink !== 'null') {
+  void import('./features/sync/sync').then((m) => m.startSync());
+}
+
 // In-app prayer reminders (browsers without push) run app-wide once turned on.
 if (localStorage.getItem('taratil:prayer:settings')?.includes('"notify":true')) {
   void import('./features/prayer/reminders').then((m) => m.startPrayerReminders());

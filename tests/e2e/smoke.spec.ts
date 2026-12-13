@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { type Page, type Route, expect, test } from '@playwright/test';
 
 test.describe('core screens', () => {
   test('home shows the reading card and ayah of the day', async ({ page }) => {
@@ -136,6 +136,129 @@ test.describe('upgrade from v3', () => {
       done: !!localStorage.getItem('taratil:migrated:v3'),
     }));
     expect(stored).toEqual({ lastRead: 250, marks: [100], log: ['2026-11-10'], azkar: 120, done: true });
+  });
+});
+
+/** The sync Worker's routes, in the test: what it stores, and how it answers. */
+function fakeSyncServer() {
+  const spaces = new Map<string, { token: string; rev: number; blob: string }>();
+  const pairs = new Map<string, string>();
+  const handle = async (route: Route) => {
+    const path = new URL(route.request().url()).pathname.replace('/api/sync/', '');
+    const b = (route.request().postDataJSON() ?? {}) as Record<string, string & number>;
+    const reply = (status: number, body: object) =>
+      route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    const s = spaces.get(b.id);
+    if (s && 'token' in b && s.token !== b.token) return reply(403, { ok: false });
+    switch (path) {
+      case 'get':
+        return reply(200, { ok: true, rev: s?.rev ?? 0, blob: s?.blob ?? null });
+      case 'put':
+        if ((s?.rev ?? 0) !== b.base) return reply(409, { ok: false, rev: s?.rev ?? 0 });
+        spaces.set(b.id, { token: b.token, rev: b.base + 1, blob: b.blob });
+        return reply(200, { ok: true, rev: b.base + 1 });
+      case 'delete':
+        spaces.delete(b.id);
+        return reply(200, { ok: true });
+      case 'pair':
+        pairs.set(b.pid, b.box);
+        return reply(200, { ok: true, expires: Date.now() + 600_000 });
+      case 'claim': {
+        const box = pairs.get(b.pid);
+        pairs.delete(b.pid);
+        return box ? reply(200, { ok: true, box }) : reply(404, { ok: false });
+      }
+    }
+    return reply(404, { ok: false });
+  };
+  return { spaces, handle };
+}
+
+test.describe('المزامنة', () => {
+  test('links a second device by a one-time code, merges, and restores with the recovery code', async ({ browser, baseURL }) => {
+    const server = fakeSyncServer();
+    const device = async (seed: Record<string, unknown>) => {
+      const ctx = await browser.newContext({ baseURL, locale: 'ar-EG', timezoneId: 'Africa/Cairo', serviceWorkers: 'block' });
+      await ctx.route('**/api/sync/**', server.handle);
+      await ctx.addInitScript((s) => {
+        if (sessionStorage.getItem('seeded')) return;
+        sessionStorage.setItem('seeded', '1');
+        for (const [k, v] of Object.entries(s)) localStorage.setItem(`taratil:${k}`, JSON.stringify(v));
+      }, seed);
+      const page = await ctx.newPage();
+      await page.goto('/settings#set-sync');
+      return page;
+    };
+    const stored = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(`taratil:${k}`) ?? 'null'), key);
+    const synced = (page: Page) => expect(page.locator('#set-sync').getByText(/آخر مزامنة/)).toBeVisible({ timeout: 15_000 });
+
+    // The phone starts syncing and makes a code for the laptop.
+    const phone = await device({
+      hifz: { start: '2026-12-10', first: 114, last: 78, daily: 7.5, review: 30, pos: 0, rev: 0, days: {} },
+      bookmarks: [{ id: 'a1', page: 50, label: 'من الهاتف', at: 1 }],
+      log: { '2026-12-12': { pages: [1, 2], azkar: [], listen: 0 } },
+    });
+    await phone.getByRole('button', { name: 'ابدأ المزامنة من هذا الجهاز' }).click();
+    await synced(phone);
+    await phone.getByRole('button', { name: 'اربط جهازًا آخر' }).click();
+    const code = (await phone.locator('.sync-pair output.sync-code').innerText()).trim();
+    expect(code).toMatch(/^[0-9A-Z]{5}-[0-9A-Z]{5}$/);
+    // …and a QR of the link that fills it in.
+    await expect(phone.getByRole('img', { name: 'رمز QR لرابط الربط' })).toBeVisible();
+    // The server only ever holds sealed bytes.
+    const [space] = [...server.spaces.values()];
+    expect(space.blob).not.toContain('من الهاتف');
+
+    // The laptop joins with the code typed loosely: both devices' progress is kept.
+    const laptop = await device({ log: { '2026-12-11': { pages: [9], azkar: ['morning'], listen: 60 } } });
+    await laptop.locator('#sync-code').fill(code.toLowerCase().replace('-', ' '));
+    await laptop.getByRole('button', { name: 'اربط', exact: true }).click();
+    await synced(laptop);
+    expect((await stored(laptop, 'bookmarks')).map((b: { label: string }) => b.label)).toEqual(['من الهاتف']);
+    expect((await stored(laptop, 'hifz')).first).toBe(114);
+    expect(Object.keys(await stored(laptop, 'log')).sort()).toEqual(['2026-12-11', '2026-12-12']);
+
+    // The code works once.
+    const tablet = await device({});
+    await tablet.locator('#sync-code').fill(code);
+    await tablet.getByRole('button', { name: 'اربط', exact: true }).click();
+    await expect(tablet.locator('#set-sync .sync-error')).toContainText('انتهت صلاحيته');
+
+    // A change on the laptop reaches the phone.
+    const rev = [...server.spaces.values()][0].rev;
+    await laptop.goto('/werd');
+    await laptop.locator('section.hifz').getByRole('button', { name: 'حفظته' }).click();
+    await expect.poll(() => [...server.spaces.values()][0].rev, { timeout: 15_000 }).toBeGreaterThan(rev);
+    await phone.getByRole('button', { name: 'زامن الآن' }).click();
+    await expect.poll(async () => (await stored(phone, 'hifz')).pos).toBeGreaterThan(0);
+
+    // The recovery code links a new device too; stopping keeps its progress.
+    await phone.locator('summary', { hasText: 'كود الاسترجاع' }).click();
+    const secret = (await phone.locator('.sync-recovery output').innerText()).trim();
+    await tablet.locator('#sync-code').fill(secret);
+    await tablet.getByRole('button', { name: 'اربط', exact: true }).click();
+    await synced(tablet);
+    expect((await stored(tablet, 'hifz')).pos).toBeGreaterThan(0);
+    await tablet.getByRole('button', { name: 'إيقاف المزامنة على هذا الجهاز' }).click();
+    await tablet.getByRole('button', { name: 'إيقاف المزامنة', exact: true }).click();
+    await expect(tablet.getByRole('button', { name: 'ابدأ المزامنة من هذا الجهاز' })).toBeVisible();
+    expect(await stored(tablet, 'sync')).toBeNull();
+    expect((await stored(tablet, 'bookmarks')).length).toBe(1);
+
+    for (const p of [phone, laptop, tablet]) await p.context().close();
+  });
+
+  test('a shared link fills the code in, and a wrong code says so', async ({ page }) => {
+    await page.route('**/api/sync/**', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{"ok":false}' }));
+    await page.goto('/settings?pair=ab12c-de34f#set-sync');
+    await expect(page.locator('#sync-code')).toHaveValue('AB12C-DE34F');
+    await expect(page.getByText('وصل الكود من رابط الربط')).toBeVisible();
+    await page.getByRole('button', { name: 'اربط', exact: true }).click();
+    await expect(page.locator('#set-sync .sync-error')).toContainText('الكود غير صحيح');
+    await page.locator('#sync-code').fill('ABC');
+    await page.getByRole('button', { name: 'اربط', exact: true }).click();
+    await expect(page.locator('#set-sync .sync-error')).toContainText('الكود غير مكتمل');
+    expect(JSON.parse((await page.evaluate(() => localStorage.getItem('taratil:sync'))) ?? 'null')).toBeNull();
   });
 });
 

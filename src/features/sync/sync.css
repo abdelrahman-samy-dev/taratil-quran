@@ -1,0 +1,169 @@
+/* ── المزامنة ───────────────────────────────────────────────────────────── */
+.sync-intro {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0 4px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.sync-intro .icon {
+  flex: none;
+  margin-top: 4px;
+  color: var(--primary);
+}
+
+.sync-join-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.sync-code-input {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.sync-join-row .btn {
+  flex: none;
+  min-width: 88px;
+}
+
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  margin: 10px 0 4px;
+  border-radius: var(--r-lg);
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.sync-status.error {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+.sync-status .setting-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sync-status .btn {
+  flex: none;
+}
+
+.sync-status-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.sync-status.error .sync-status-icon {
+  background: var(--danger);
+}
+
+.sync-error {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.sync-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sync-pair-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.sync-pair-text {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Dark on white in every theme, with a quiet zone, so any camera reads it. */
+.sync-qr {
+  display: block;
+  flex: none;
+  width: 176px;
+  height: 176px;
+  margin-inline: auto;
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+/* A code people copy by eye: large, spaced, left to right. */
+.sync-code {
+  display: block;
+  padding: 14px 12px;
+  border-radius: var(--r-md);
+  border: 1px dashed color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: var(--surface-2);
+  color: var(--primary-ink);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  user-select: all;
+}
+
+.sync-code.small {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+  word-break: break-all;
+}
+
+.sync-recovery summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.sync-recovery[open] summary {
+  margin-bottom: 4px;
+}
+
+.sync-danger {
+  color: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .sync-status {
+    flex-wrap: wrap;
+  }
+
+  .sync-status .btn {
+    margin-inline-start: auto;
+  }
+}

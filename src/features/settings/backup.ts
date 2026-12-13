@@ -8,8 +8,11 @@ import { dayKey, keys, readRaw, remove, write } from '../../lib/storage';
 export const APP_ID = 'taratil';
 export const APP_VERSION = '5.0.0';
 
-/** Keys tied to this device (e.g. the list of cached audio files): never exported or overwritten. */
-const DEVICE_ONLY = new Set(['downloads']);
+/**
+ * Keys tied to this device, never exported or overwritten: the list of cached
+ * audio files, and the sync link (its secret must not travel in a backup file).
+ */
+const DEVICE_ONLY = new Set(['downloads', 'sync', 'sync:mtimes']);
 /** Set by lib/migrate-v3.ts; must stay set or v3 leftovers would be imported again. */
 const MIGRATED = 'migrated:v3';
 const KEY_RE = /^[A-Za-z0-9_:.-]{1,120}$/;
