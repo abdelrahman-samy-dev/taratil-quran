@@ -290,6 +290,20 @@ test.describe('رياض الصالحين', () => {
     await expect(page.getByRole('status').filter({ hasText: /^[٠-٩]+ نتيجة لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('.hadith-card mark').first()).toHaveText('الحياء');
   });
+
+  test('opens the explanation of a hadith, with its source and version', async ({ page }) => {
+    await page.goto('/hadith/riyad');
+    const first = page.locator('.hadith-card').first();
+    await expect(first).toContainText('إنما الأعمال بالنيات', { timeout: 20_000 });
+    await first.getByRole('button', { name: 'شرح الحديث' }).click();
+    const sheet = page.getByRole('dialog', { name: 'شرح الحديث' });
+    await expect(sheet.getByRole('heading', { name: 'الشرح' })).toBeVisible({ timeout: 20_000 });
+    await expect(sheet).toContainText('الدرجة');
+    await expect(sheet).toContainText(/الإصدار \d+\.\d+\.\d+/);
+    await expect(sheet.getByRole('link', { name: 'HadeethEnc.com' })).toHaveAttribute('href', /^https:\/\/hadeethenc\.com\//);
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+  });
 });
 
 test.describe('تعلّم القرآن', () => {

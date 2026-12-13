@@ -1,3 +1,4 @@
+import { ensureSharhLinks } from './sharh';
 import { useSignal } from '@preact/signals';
 import { Fragment, type JSX } from 'preact';
 import { useEffect, useMemo, useRef } from 'preact/hooks';
@@ -41,6 +42,7 @@ export function BookView({ slug }: { slug: string }) {
 
 function BookLoader({ info }: { info: BookInfo }) {
   const book = useSignal<Book | null>(cachedBook(info.slug) ?? null);
+  useEffect(() => ensureSharhLinks(info.slug), [info.slug]);
   const progress = useSignal(0);
   const failed = useSignal(false);
 
