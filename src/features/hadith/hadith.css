@@ -767,3 +767,58 @@
 [data-theme='amoled'] .hd-section-group {
   color: var(--primary);
 }
+
+/* «شرح الحديث» (موسوعة الأحاديث النبوية) */
+.hd-sharh-btn {
+  margin-top: 10px;
+}
+
+.sharh-for {
+  margin: 0 0 10px;
+  color: var(--text-3);
+  font-size: 0.85rem;
+}
+
+.sharh {
+  line-height: 2;
+}
+
+.sharh h3,
+.sharh h4 {
+  font-family: var(--font-display);
+  margin: 14px 0 4px;
+}
+
+.sharh-title {
+  font-size: 1.15rem;
+}
+
+.sharh-hadith {
+  font-family: var(--font-naskh);
+  font-size: 1.12rem;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.sharh-meta {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.sharh-list {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.sharh-list li {
+  margin-bottom: 4px;
+}
+
+.sharh-credit {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: 0.8rem;
+}

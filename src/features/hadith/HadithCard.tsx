@@ -5,6 +5,7 @@ import type { BookInfo } from './catalog';
 import { cleanText, highlight, type Hadith } from './data';
 import { altLabel, num } from './format';
 import { displayGrades, type DisplayGrade } from './grades';
+import { openSharh, sharhLinks } from './sharh';
 
 interface Props {
   hadith: Hadith;
@@ -30,6 +31,7 @@ export const HadithCard = memo(function HadithCard({ hadith: h, index, info, sec
   const grades = displayGrades(h.grades);
   const parts = terms?.length ? highlight(text, terms) : null;
   const label = `${info.name}، الحديث ${num(h.n)}`;
+  const sharh = sharhLinks.value[info.slug]?.[h.n];
 
   return (
     <article
@@ -80,6 +82,11 @@ export const HadithCard = memo(function HadithCard({ hadith: h, index, info, sec
             </li>
           ))}
         </ul>
+      )}
+      {sharh && (
+        <button class="chip hd-sharh-btn" onClick={() => (openSharh.value = { id: sharh, label })}>
+          <Icon name="feather" size={15} /> شرح الحديث
+        </button>
       )}
     </article>
   );

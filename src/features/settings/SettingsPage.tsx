@@ -450,6 +450,14 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'شرح الأحاديث (موسوعة الأحاديث النبوية، الإصدار 1.8.0)',
+    who: (
+      <a href="https://hadeethenc.com/ar/home" target="_blank" rel="noopener noreferrer">
+        HadeethEnc.com
+      </a>
+    ),
+  },
+  {
     what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط)',
     who: (
       <span class="set-credit-links">

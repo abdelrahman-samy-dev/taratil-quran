@@ -1,3 +1,4 @@
+import { ensureSharhLinks, openSharh, sharhLinks } from './sharh';
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import { copyText, shareText } from '../../lib/device';
@@ -93,6 +94,10 @@ function DailyCard() {
   useEffect(load, []);
 
   const d = daily.value;
+  useEffect(() => {
+    if (d) ensureSharhLinks(d.book);
+  }, [d?.book]);
+  const sharh = d ? sharhLinks.value[d.book]?.[d.number] : undefined;
   const long = !!d && d.text.length > 420;
   const body = d ? `${d.text}\n\n${d.bookName}، الحديث ${num(d.number)}` : '';
 
@@ -127,6 +132,11 @@ function DailyCard() {
             <a class="btn btn-sm btn-outline" href={d.href}>
               في كتابه
             </a>
+            {sharh && (
+              <button class="btn btn-sm btn-outline" onClick={() => (openSharh.value = { id: sharh, label: `${d.bookName}، الحديث ${num(d.number)}` })}>
+                شرح الحديث
+              </button>
+            )}
             <span class="hd-daily-spacer" />
             <button class="icon-btn" onClick={() => void copyText(body, 'تم نسخ الحديث')} aria-label="نسخ حديث اليوم">
               <Icon name="copy" size={19} />
