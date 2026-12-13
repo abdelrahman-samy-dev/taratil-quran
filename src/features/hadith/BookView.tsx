@@ -1,3 +1,4 @@
+import { usePageTitle } from '../../lib/title';
 import { ensureSharhLinks } from './sharh';
 import { useSignal } from '@preact/signals';
 import { Fragment, type JSX } from 'preact';
@@ -21,13 +22,14 @@ import {
   searchIndex,
   type Book,
 } from './data';
-import { compilerLine, hadithCount, lastRead, num, rangeLabel, sectionLabel } from './format';
+import { bookCount, compilerLine, hadithCount, lastRead, num, rangeLabel, sectionLabel } from './format';
 import { HadithCard } from './HadithCard';
 
 const PAGE = 20;
 
 export function BookView({ slug }: { slug: string }) {
   const info = bookBySlug(slug);
+  usePageTitle(info?.name);
   if (!info) {
     return (
       <Empty icon="library" title="هذا الكتاب غير متوفر">
@@ -67,7 +69,7 @@ function BookLoader({ info }: { info: BookInfo }) {
       <a class="hadith-back" href="/hadith">
         <Icon name="chevronRight" size={18} /> كل كتب الحديث
       </a>
-      <PageHeader title={info.name} subtitle={`${compilerLine(info)} · ${hadithCount(info.count)}`} />
+      <PageHeader title={info.name} subtitle={`${compilerLine(info)} · ${bookCount(info)}`} />
       {info.credit && <BookCredit credit={info.credit} />}
     </>
   );

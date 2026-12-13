@@ -3,6 +3,7 @@ import { useEffect } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
 import { useLocation } from 'preact-iso';
 import { track } from '../audio/player';
+import { pageTitle, titleFor } from '../lib/title';
 import { Icon } from '../ui/Icon';
 import { Brand } from '../ui/Logo';
 import { navigateAfterSheets, Sheet } from '../ui/Sheet';
@@ -41,6 +42,17 @@ export function Shell({ children }: { children: ComponentChildren }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // The tab's title: the page's own when it set one, else its section's (none on the home page).
+  const sectionLabel = path === '/' ? null : (NAV.find((n) => n.path !== '/' && isActive(n.path, path))?.label ?? null);
+  const title = titleFor(pageTitle.value ?? sectionLabel);
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+  useEffect(() => {
+    // Each address is its own page for search engines.
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://taratil-quran.vercel.app${path}`);
+  }, [path]);
 
   const primary = NAV.filter((n) => n.primary);
   const secondary = NAV.filter((n) => !n.primary);

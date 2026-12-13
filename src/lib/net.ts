@@ -40,6 +40,10 @@ export async function fetchJSON<T>(url: string, opts: FetchOptions = {}): Promis
         if (!res.ok) {
           lastErr = new HttpError(res.status, url);
           if (res.status < 500 && res.status !== 429) break;
+        } else if (/text\/html/i.test(res.headers.get('content-type') ?? '')) {
+          // A page instead of data (a host's fallback for a missing file): not found, no retry.
+          lastErr = new HttpError(404, url);
+          break;
         } else {
           const data = (await res.json()) as T;
           if (useMemo) memo.set(url, data);

@@ -196,12 +196,11 @@
   font-size: 0.92rem;
 }
 
+/* Wraps instead of cutting: the descriptions are short, and a cut one says nothing. */
 .more-text small {
   font-size: 0.74rem;
+  line-height: 1.45;
   color: var(--text-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 @media (min-width: 560px) {

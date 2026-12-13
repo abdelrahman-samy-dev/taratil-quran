@@ -33,7 +33,7 @@ import { ReciterPicker } from '../audio/ReciterPicker';
 import { styleLabel } from '../audio/reciters';
 import { AddToListSheet } from '../audio/AddToList';
 import type { QueueItem } from '../audio/library';
-import { downloadRecitation, downloadState, removeDownload } from '../audio/offline';
+import { downloadRecitation, downloadState, removeDownloadSoftly } from '../audio/offline';
 import { arNum, plural } from '../lib/arabic';
 import { clock } from '../lib/format';
 import { chapter, parseKey, placeLabel, riwayaIndex, riwayaName, riwayaPageOf, surahText } from '../quran/data';
@@ -143,7 +143,7 @@ export function FullPlayer() {
             </div>
             <button
               class="icon-btn"
-              onClick={() => (dl === 'done' ? removeDownload(t.url) : downloadRecitation(t.recitation, t.surah))}
+              onClick={() => (dl === 'done' ? removeDownloadSoftly(t.url) : downloadRecitation(t.recitation, t.surah))}
               aria-label={dl === 'done' ? 'حذف التحميل' : 'تحميل للاستماع بدون إنترنت'}
               title={dl === 'done' ? 'محمّلة — اضغط للحذف' : 'تحميل للاستماع بدون إنترنت'}
               disabled={typeof dl === 'number'}

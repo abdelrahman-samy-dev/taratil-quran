@@ -1,6 +1,6 @@
 /* ── Hadith: library ───────────────────────────────────────────────────── */
 .hadith-page {
-  --hadith-size: calc(1.22rem * var(--font-scale));
+  --hadith-size: 1.22rem;
 }
 
 .hd-daily-hadith {
@@ -56,13 +56,13 @@
 
 .hd-daily-text {
   position: relative;
-  font-size: calc(1.3rem * var(--font-scale));
+  font-size: 1.3rem;
 }
 
 @media (min-width: 1024px) {
   .hd-daily-text {
     max-width: none;
-    font-size: calc(1.4rem * var(--font-scale));
+    font-size: 1.4rem;
   }
 }
 
@@ -444,6 +444,8 @@
   text-align: start;
   overflow-wrap: anywhere;
   max-width: 78ch;
+  /* Keeps the line break before «رواه …» in the source. */
+  white-space: pre-line;
 }
 
 /* Texts that keep the book's paragraphs (رياض الصالحين: hadith, then al-Nawawi's notes). */

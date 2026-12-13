@@ -24,6 +24,7 @@ export interface CityResult {
   country?: string;
   country_code?: string;
   admin1?: string;
+  admin2?: string;
   timezone?: string;
   population?: number;
 }
@@ -44,13 +45,17 @@ export function cityToLocation(r: CityResult, source: PrayerLocation['source'] =
 }
 
 function searchUrl(q: string, lang: string) {
-  return `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=${lang}`;
+  return `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=20&language=${lang}`;
 }
+
+/** Places this small are hamlets: listed after places of unknown size. */
+const HAMLET = 1000;
 
 /**
  * Open-Meteo city search. Arabic names with the article «ال» are also searched
  * without it (the index often stores «منصورة» for المنصورة), then results are
- * merged and ranked by population so big cities come first.
+ * merged, ranked by population so big cities come first (hamlets last), and
+ * places the list would show the same way (name, region, country) appear once.
  */
 export async function searchCities(query: string, signal?: AbortSignal, lang = 'ar'): Promise<CityResult[]> {
   const q = query.trim();
@@ -71,12 +76,20 @@ export async function searchCities(query: string, signal?: AbortSignal, lang = '
       merged.push(r);
     }
   }
-  // Stable sort: known population first (desc), unknown keep the API order.
+  // Stable sort: known population first (desc), unknown keep the API order, hamlets last.
+  const size = (r: CityResult) => (r.population == null ? 0 : r.population < HAMLET ? -1 : r.population);
+  const shown = new Set<string>();
   return merged
     .map((r, i) => ({ r, i }))
-    .sort((a, b) => (b.r.population ?? 0) - (a.r.population ?? 0) || a.i - b.i)
-    .slice(0, 8)
-    .map((x) => x.r);
+    .sort((a, b) => size(b.r) - size(a.r) || a.i - b.i)
+    .map((x) => x.r)
+    .filter((r) => {
+      const k = `${r.name}|${r.admin1 ?? ''}|${r.country_code ?? r.country ?? ''}`;
+      if (shown.has(k)) return false;
+      shown.add(k);
+      return true;
+    })
+    .slice(0, 8);
 }
 
 export type GeoErrorCode = 'unsupported' | 'denied' | 'unavailable' | 'timeout';

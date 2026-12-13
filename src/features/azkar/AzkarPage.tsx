@@ -1,3 +1,5 @@
+import { usePageTitle } from '../../lib/title';
+import { NotFound } from '../../layout/NotFound';
 import { useSignal } from '@preact/signals';
 import { type ComponentChildren, Fragment } from 'preact';
 import { useCallback, useEffect, useMemo, useRef } from 'preact/hooks';
@@ -87,6 +89,8 @@ export default function AzkarPage() {
     const id = Number(params.id);
     return Number.isInteger(id) && id > 0 ? <HisnChapterPage id={id} /> : <HisnIndexPage />;
   }
+  // /azkar opens the category for this time of day; a wrong name or a stray id is not a page.
+  if ((params.cat && !getCategory(params.cat)) || params.id) return <NotFound />;
   const cat = getCategory(params.cat) ?? getCategory(suggestedCategory())!;
   return <AzkarView key={cat.id} cat={cat} tab={cat.id} />;
 }
@@ -103,6 +107,7 @@ interface ViewProps {
 
 /** One category of azkar: sticky progress header, the cards, and the done note. */
 export function AzkarView({ cat, tab, kicker, footer }: ViewProps) {
+  usePageTitle(cat.title);
   const targets = useMemo(() => cat.items.map((i) => i.count), [cat]);
 
   const counts = azkarToday.value.counts[cat.id];

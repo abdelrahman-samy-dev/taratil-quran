@@ -1,6 +1,6 @@
 import { ErrorBoundary, LocationProvider, Route, Router, lazy } from 'preact-iso';
 import { Shell } from './layout/Shell';
-import { Empty } from './ui/kit';
+import { NotFound } from './layout/NotFound';
 
 // Every screen is its own chunk; Home is small and loads with the shell.
 import Home from './features/home/HomePage';
@@ -20,16 +20,6 @@ const Search = lazy(() => import('./features/search/SearchPage'));
 const Settings = lazy(() => import('./features/settings/SettingsPage'));
 const Library = lazy(() => import('./features/library/LibraryPage'));
 const Learn = lazy(() => import('./features/learn/LearnPage'));
-
-function NotFound() {
-  return (
-    <Empty icon="info" title="الصفحة غير موجودة">
-      <a class="btn" href="/">
-        العودة للرئيسية
-      </a>
-    </Empty>
-  );
-}
 
 export function App() {
   return (

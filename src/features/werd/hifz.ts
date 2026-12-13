@@ -8,7 +8,7 @@
  *
  * Each day has three tasks:
  * - new: the next portion after what is already memorised;
- * - near review: everything memorised on the last five study days;
+ * - near review: everything memorised on the last five days with a new portion;
  * - far review: a rotating window over everything memorised before that.
  */
 import { signal } from '@preact/signals';
@@ -68,7 +68,7 @@ export interface Scope {
 
 export const SCOPES: Scope[] = [
   { id: 'amma', first: 114, last: 78, label: 'جزء عمّ', hint: 'من سورة الناس إلى سورة النبأ' },
-  { id: 'amma-tabarak', first: 114, last: 67, label: 'جزءا عمّ وتبارك', hint: 'من سورة الناس إلى سورة الملك' },
+  { id: 'amma-tabarak', first: 114, last: 67, label: 'جزء عمّ وجزء تبارك', hint: 'من سورة الناس إلى سورة الملك' },
   { id: 'all-back', first: 114, last: 1, label: 'القرآن كاملاً من آخره', hint: 'من سورة الناس إلى سورة الفاتحة' },
   { id: 'all', first: 1, last: 114, label: 'القرآن كاملاً من أوله', hint: 'من سورة الفاتحة إلى سورة الناس' },
 ];

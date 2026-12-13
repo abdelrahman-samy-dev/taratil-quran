@@ -380,7 +380,4 @@ export function highlight(text: string, terms: string[]): { t: string; hit: bool
   return out;
 }
 
-/** Display clean-up: drop invisible direction marks the source sprinkles around quotes. */
-export function cleanText(text: string): string {
-  return text.replace(/[‎‏]/g, '').replace(/\s{2,}/g, ' ');
-}
+export { cleanText } from './clean';

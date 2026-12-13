@@ -197,6 +197,12 @@ interface ApiRadio {
   url: string;
 }
 
+/**
+ * Stations the mp3quran catalogue still lists but whose stream is gone on both mirrors
+ * (checked 2026-12-13: 404). Their rows would only ever say «تعذر التشغيل».
+ */
+export const DEAD_STATIONS = new Set(['muftah_alsaltany', 'nourin_siddig']);
+
 const liveUrls = new Set(LIVE.flatMap((s) => s.urls.map((u) => u.replace(/^https?:\/\//, ''))));
 
 export function fromApi(radios: ApiRadio[]): Station[] {
@@ -206,6 +212,7 @@ export function fromApi(radios: ApiRadio[]): Station[] {
     if (!r?.url || !r.name) continue;
     const bare = r.url.trim().replace(/^https?:\/\//, '');
     if (liveUrls.has(bare) || seen.has(bare)) continue; // already in the live list / duplicate
+    if (DEAD_STATIONS.has(slugOf(r.url.trim()).toLowerCase())) continue;
     seen.add(bare);
     const name = cleanName(r.name);
     const subtitle = styleOf(r.url);

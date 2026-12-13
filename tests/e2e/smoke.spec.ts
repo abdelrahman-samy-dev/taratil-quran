@@ -388,3 +388,81 @@ test.describe('تلاواتي', () => {
     await context.setOffline(false);
   });
 });
+
+test.describe('review fixes (December 2026)', () => {
+  test('a wrong surah or azkar address is «not found», and each page names the tab', async ({ page }) => {
+    await page.goto('/tafsir/115');
+    await expect(page.getByText('الصفحة غير موجودة')).toBeVisible();
+    await expect(page).toHaveTitle('الصفحة غير موجودة — تراتيل');
+    await page.goto('/azkar/foo');
+    await expect(page.getByText('الصفحة غير موجودة')).toBeVisible();
+    await page.goto('/tafsir/2');
+    await expect(page).toHaveTitle('تفسير سورة البقرة — تراتيل');
+    await page.goto('/qibla');
+    await expect(page).toHaveTitle('اتجاه القبلة — تراتيل');
+  });
+
+  test('the Hafs page carries its real text for screen readers and the keyboard', async ({ page }) => {
+    await page.goto('/mushaf/50');
+    const pg = page.locator('.mp-page[data-page="50"]');
+    await expect(pg).toHaveClass(/ready/, { timeout: 20_000 });
+    await expect(pg.locator('.ln-a').first()).toHaveAttribute('aria-hidden', 'true');
+    const first = pg.locator('.mp-ayat button').first();
+    await expect(first).toContainText('الٓمٓ');
+    await first.focus();
+    await expect(pg.locator('.w.sel').first()).toBeVisible();
+    await first.press('Enter');
+    await expect(page.getByRole('dialog')).toContainText('سورة آل عمران');
+  });
+
+  test('a page whose font cannot load offers to try again', async ({ page }) => {
+    await page.route(/qurancdn|quran\.foundation/, (r) => r.abort());
+    await page.goto('/mushaf/77');
+    const retry = page.locator('.mp-page[data-page="77"]').getByRole('button', { name: 'إعادة المحاولة' });
+    await expect(retry).toBeVisible({ timeout: 20_000 });
+    await page.unroute(/qurancdn|quran\.foundation/);
+    await retry.click();
+    await expect(page.locator('.mp-page[data-page="77"]')).toHaveClass(/ready/, { timeout: 20_000 });
+  });
+
+  test('a tajweed colour explains its rule', async ({ page }) => {
+    await page.goto('/mushaf/50');
+    await page.getByRole('button', { name: 'إعدادات القراءة' }).click();
+    await page.getByRole('checkbox', { name: /ألوان التجويد/ }).check();
+    await page.getByRole('button', { name: 'قلقلة' }).click();
+    await expect(page.locator('.tj-about')).toContainText('قُطْبُ جَدٍ');
+  });
+
+  test('the reciter filter chip stays on screen beside the search', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/listen');
+    await page.locator('.reciter-card').click();
+    const chip = page.locator('.picker-tools .chip');
+    await expect(chip).toBeVisible();
+    const box = (await chip.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(360);
+  });
+
+  test('the streak sits beside the greeting without covering it', async ({ page }) => {
+    await page.addInitScript(() => {
+      const d = new Date();
+      const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      localStorage.setItem('taratil:log', JSON.stringify({ [k]: { pages: [1], azkar: [], listen: 0 } }));
+    });
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+    const pill = page.locator('.streak-pill');
+    await expect(pill).toBeVisible();
+    const p = (await pill.boundingBox())!;
+    const g = (await page.locator('.hero-greet').boundingBox())!;
+    expect(p.x + p.width <= g.x || g.x + g.width <= p.x).toBe(true);
+  });
+
+  test('the radio tabs show the live stations only under «مميزة»', async ({ page }) => {
+    await page.goto('/radio');
+    await expect(page.locator('.rd-live-grid')).toBeVisible();
+    await page.getByRole('tab', { name: 'التفسير' }).click();
+    await expect(page.locator('.rd-live-grid')).toHaveCount(0);
+  });
+});

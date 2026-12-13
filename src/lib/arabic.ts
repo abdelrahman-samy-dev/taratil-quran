@@ -2,12 +2,14 @@ const DIACRITICS = /[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
 
 /**
  * Normalises Arabic text for search: strips tashkeel, tatweel and Quranic marks,
- * unifies alef/hamza forms, taa marbuta and alef maqsura.
+ * unifies alef/hamza forms, taa marbuta and alef maqsura. The mushaf's «ءا» (as in
+ * ءَامَنُوا) is the usual «آ», so it folds to «ا» too.
  */
 export function normalizeArabic(text: string | null | undefined): string {
   if (!text) return '';
   return text
     .replace(DIACRITICS, '')
+    .replace(/ء(?=[إأآٱا])/g, '')
     .replace(/[إأآٱا]/g, 'ا')
     .replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي')

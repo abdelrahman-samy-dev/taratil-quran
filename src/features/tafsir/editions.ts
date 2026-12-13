@@ -21,20 +21,21 @@ export interface Edition {
 
 /**
  * Arabic tafsir editions. Most are served by alquran.cloud (all verified to respond).
- * Note: the source's `ar.miqbas` edition is labelled "تنوير المقباس" upstream,
- * but its text is Ibn Ashur's «التحرير والتنوير»; it is named here by its real content.
- * Al-Sa'di, Ibn Kathir and al-Tabari come from the tafsir_api dataset (quran.com's texts) on jsDelivr.
+ * Al-Sa'di, Ibn Kathir, al-Tabari and Ibn Ashur come from the tafsir_api dataset
+ * (quran.com's texts) on jsDelivr. Ibn Ashur keeps the id `ar.miqbas` (saved choices
+ * use it): alquran.cloud's edition of that name holds his text, mislabelled
+ * «تنوير المقباس», with 153 ayat missing (all of al-Kahf); tafsir_api's has them all.
  */
 export const EDITIONS: Edition[] = [
   { id: 'ar.muyassar', name: 'التفسير الميسر', short: 'الميسر', desc: 'مجمع الملك فهد · مختصر وواضح' },
   { id: 'ar.saddi', slug: 'ar-tafseer-al-saddi', name: 'تفسير السعدي', short: 'السعدي', desc: 'تيسير الكريم الرحمن · واضح ومتوسط' },
   { id: 'ar.jalalayn', name: 'تفسير الجلالين', short: 'الجلالين', desc: 'المحلي والسيوطي · موجز' },
   { id: 'ar.ibnkathir', slug: 'ar-tafsir-ibn-kathir', name: 'تفسير ابن كثير', short: 'ابن كثير', desc: 'تفسير القرآن العظيم · بالمأثور · مفصّل', long: true },
-  { id: 'ar.waseet', name: 'التفسير الوسيط', short: 'الوسيط', desc: 'مفصّل', long: true },
+  { id: 'ar.waseet', name: 'التفسير الوسيط', short: 'الوسيط', desc: 'محمد سيد طنطاوي · مفصّل', long: true },
   { id: 'ar.baghawi', name: 'تفسير البغوي', short: 'البغوي', desc: 'معالم التنزيل · مفصّل', long: true },
   { id: 'ar.qurtubi', name: 'تفسير القرطبي', short: 'القرطبي', desc: 'الجامع لأحكام القرآن · مطوّل', long: true },
   { id: 'ar.tabari', slug: 'ar-tafsir-al-tabari', name: 'تفسير الطبري', short: 'الطبري', desc: 'جامع البيان · بالمأثور · مطوّل', long: true },
-  { id: 'ar.miqbas', name: 'التحرير والتنوير', short: 'ابن عاشور', desc: 'الطاهر ابن عاشور · مطوّل', long: true },
+  { id: 'ar.miqbas', slug: 'ar-tafseer-tahrir-al-tanwir', name: 'التحرير والتنوير', short: 'ابن عاشور', desc: 'الطاهر ابن عاشور · مطوّل', long: true },
   ...translations([
     ['en.sahih', 'en', 'English', 'الإنجليزية', 'صحيح إنترناشونال'],
     ['en.mukhtasar', 'en', 'Mukhtasar', 'المختصر في التفسير (بالإنجليزية)', 'مركز تفسير للدراسات القرآنية', 'en-tafsir-al-mukhtasar'],

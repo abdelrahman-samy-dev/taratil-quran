@@ -119,21 +119,30 @@ export default function SearchPage() {
   const result = useMemo(() => (index.value ? searchIndex(index.value, term) : null), [index.value, term]);
   const tooShort = !!term && letterCount(term) < MIN_QUERY;
 
-  const hits = result ? [...result.exact, ...result.loose] : [];
+  const hits = result ? [...result.exact, ...result.loose, ...result.forms] : [];
   const total = hits.length;
   const visible = hits.slice(0, filled.value ? shown.value : Math.min(shown.value, FIRST_PAINT));
   const looseFrom = result ? result.exact.length : 0;
+  const formsFrom = result ? looseFrom + result.loose.length : 0;
 
   const rows: VNode[] = [];
   visible.forEach((i, k) => {
-    if (k === looseFrom && looseFrom > 0) {
+    if (k === looseFrom && looseFrom > 0 && result!.loose.length) {
       rows.push(
         <li key="loose" class="sr-divider" role="presentation">
           آيات فيها الكلمات نفسها بترتيب آخر
         </li>,
       );
     }
-    rows.push(<Result key={i} e={index.value![i]} terms={k >= looseFrom ? result!.terms : [result!.phrase]} />);
+    if (k === formsFrom && result!.forms.length) {
+      rows.push(
+        <li key="forms" class="sr-divider" role="presentation">
+          آيات فيها «{result!.stems.join(' ')}» بصيغ أخرى
+        </li>,
+      );
+    }
+    const terms = k >= formsFrom ? result!.stems : k >= looseFrom ? result!.terms : [result!.phrase];
+    rows.push(<Result key={i} e={index.value![i]} terms={terms} />);
   });
 
   const onPick = (e: MouseEvent) => {
@@ -234,7 +243,7 @@ export default function SearchPage() {
               )}
               {filled.value && total > visible.length && (
                 <button class="btn btn-ghost btn-block sr-more" onClick={() => (shown.value += PAGE)}>
-                  عرض المزيد ({arNum(Math.min(PAGE, total - visible.length))} من {arNum(total - visible.length)})
+                  عرض المزيد (بقي {arNum(total - visible.length)} من {arNum(total)})
                 </button>
               )}
             </section>

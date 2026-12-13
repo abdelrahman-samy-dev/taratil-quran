@@ -1,5 +1,5 @@
-/** fawazahmed0/hadith-api on jsDelivr (pinned to major version 1). The service worker caches it. */
-export const HADITH_API = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1';
+/** fawazahmed0/hadith-api on jsDelivr, pinned to one commit (2026-06-03) so the texts and their numbers can't change under the app (`@1` is a branch). The service worker caches it. */
+export const HADITH_API = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784';
 
 /** Arabic edition with diacritics, e.g. ara-bukhari. */
 export function editionUrl(slug: string): string {

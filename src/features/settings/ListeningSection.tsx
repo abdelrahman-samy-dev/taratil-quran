@@ -1,6 +1,6 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
-import { clearDownloads, downloads, removeDownload } from '../../audio/offline';
+import { clearDownloads, downloads, removeDownloadSoftly } from '../../audio/offline';
 import { RATES, rate, setRate } from '../../audio/player';
 import { ReciterPicker } from '../../audio/ReciterPicker';
 import { findRecitation, loadRecitations, recitations, recitationsError, setReciter } from '../../audio/reciters';
@@ -108,10 +108,7 @@ export function ListeningSection({ ask }: { ask: Ask }) {
                   <button
                     class="icon-btn set-del"
                     aria-label={`حذف ${d.title}`}
-                    onClick={async () => {
-                      await removeDownload(d.url);
-                      toast(`حُذفت ${d.title}`);
-                    }}
+                    onClick={() => removeDownloadSoftly(d.url, d.title)}
                   >
                     <Icon name="trash" size={18} />
                   </button>

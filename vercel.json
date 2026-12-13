@@ -5,7 +5,11 @@
   "installCommand": "npm ci",
   "rewrites": [
     { "source": "/api/push/:path*", "destination": "https://taratil-push.taratil-push.workers.dev/:path*" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/:section(mushaf|listen|tafsir|azkar|prayer|qibla|tasbeeh|asma|radio|hadith|werd|search|library|learn|settings)/:rest*",
+      "destination": "/index.html"
+    },
+    { "source": "/", "destination": "/index.html" }
   ],
   "headers": [
     {

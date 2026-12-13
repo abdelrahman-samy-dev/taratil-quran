@@ -27,7 +27,7 @@ import {
   downloadMany,
   downloads,
   downloadState,
-  removeDownload,
+  removeDownloadSoftly,
   removeDownloads,
   stopBatchDownload,
 } from '../../audio/offline';
@@ -351,7 +351,7 @@ function GroupSheet({ group: g, onClose }: { group?: DownloadGroup; onClose: () 
                 <button
                   type="button"
                   class="icon-btn"
-                  onClick={() => void removeDownload(i.url)}
+                  onClick={() => removeDownloadSoftly(i.url)}
                   aria-label={`حذف تحميل سورة ${chapter(i.surah).ar}`}
                 >
                   <Icon name="trash" size={18} />

@@ -44,7 +44,14 @@ export interface SearchResult {
   exact: number[];
   /** Positions containing every word but not the exact phrase. */
   loose: number[];
+  /** The words without a leading «ال» (الصبر → صبر), or the words themselves. */
+  stems: string[];
+  /** Positions found only through the stems: other forms of the words (صبر، الصابرين، اصبروا). */
+  forms: number[];
 }
+
+/** A word without its article, when enough is left to mean something (الصبر → صبر, not الله). */
+const stem = (t: string) => (t.length >= 5 && t.startsWith('ال') ? t.slice(2) : t);
 
 /** Letters only (no digits, marks or punctuation): the "at least 2 letters" rule. */
 export function letterCount(query: string): number {
@@ -55,15 +62,19 @@ export function searchIndex(index: readonly Entry[], query: string): SearchResul
   const phrase = normalizeArabic(query);
   if (letterCount(phrase) < MIN_QUERY) return null;
   const terms = phrase.split(' ').filter((t) => t.length >= MIN_QUERY);
+  const stems = terms.map(stem);
   const exact: number[] = [];
   const loose: number[] = [];
+  const forms: number[] = [];
   const multi = terms.length > 1;
+  const widen = stems.some((s, i) => s !== terms[i]);
   for (let i = 0; i < index.length; i++) {
     const n = index[i].n;
     if (n.includes(phrase)) exact.push(i);
     else if (multi && terms.every((t) => n.includes(t))) loose.push(i);
+    else if (widen && stems.every((t) => n.includes(t))) forms.push(i);
   }
-  return { phrase, terms, exact, loose };
+  return { phrase, terms, exact, loose, stems, forms };
 }
 
 // ── Highlighting ─────────────────────────────────────────────────────────
@@ -91,6 +102,7 @@ export function normalizeWithMap(text: string): { norm: string; map: number[] } 
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (DIACRITIC.test(ch)) continue;
+    if (ch === '\u0621' && /^[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]*[\u0625\u0623\u0622\u0671\u0627]/.test(text.slice(i + 1))) continue; // ءا → ا
     if (SPACE.test(ch)) {
       if (norm.length && norm[norm.length - 1] !== ' ') {
         norm += ' ';

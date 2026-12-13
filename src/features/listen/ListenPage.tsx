@@ -3,7 +3,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import { AddToListSheet } from '../../audio/AddToList';
 import type { QueueItem } from '../../audio/library';
-import { downloadRecitation, downloadState, removeDownload } from '../../audio/offline';
+import { downloadRecitation, downloadState, removeDownloadSoftly } from '../../audio/offline';
 import {
   currentAyah,
   fullPlayerOpen,
@@ -105,6 +105,9 @@ export default function ListenPage() {
           </span>
           <span class="btn btn-sm btn-saffron">كل القرّاء</span>
         </button>
+        {recitationsError.value && !recitations.value.length && (
+          <ErrorState text="تعذر تحميل قائمة القراء. تحقق من اتصالك بالإنترنت." onRetry={() => void loadRecitations().catch(() => {})} />
+        )}
 
         {showResume && (
           <button class="resume-card card" onClick={resumeLast}>
@@ -150,83 +153,85 @@ export default function ListenPage() {
         />
       </div>
 
-      {recitationsError.value && !recitations.value.length ? (
-        <ErrorState text="تعذر تحميل قائمة القراء. تحقق من اتصالك بالإنترنت." onRetry={() => void loadRecitations().catch(() => {})} />
-      ) : (
-        <ul class="surah-grid" aria-label="السور">
-          {list.map((c) => {
-            const available = !rec || rec.surahs.has(c.id);
-            const url = rec ? surahUrl(rec, c.id) : '';
-            const dl = url ? downloadState.value[url] : undefined;
-            const active = playingSurah === c.id;
-            return (
-              <li key={c.id} class={`surah-card card${active ? ' active' : ''}${available ? '' : ' unavailable'}`}>
-                <button
-                  class="surah-main"
-                  disabled={!available}
-                  onClick={() => (active ? toggle() : playSurah(c.id))}
-                  aria-label={`${active && isPlaying.value ? 'إيقاف' : 'تشغيل'} سورة ${c.ar}`}
-                >
-                  <span class="surah-num">
-                    <svg viewBox="0 0 40 40" aria-hidden="true">
-                      <path d={STAR} />
-                    </svg>
-                    <span>{active ? <EqualizerOrPlay /> : arNum(c.id)}</span>
-                  </span>
-                  <span class="surah-text">
-                    <span class="surah-name display">سورة {c.ar}</span>
-                    <span class="surah-meta">
-                      {available ? (
-                        <>
-                          {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
-                          {active && currentAyah.value > 0 && <> · الآية {arNum(currentAyah.value)}</>}
-                        </>
-                      ) : (
-                        'غير متاحة بصوت هذا القارئ'
-                      )}
-                    </span>
-                  </span>
-                </button>
-                {available && rec && (
-                  <button
-                    class="icon-btn"
-                    onClick={() => (adding.value = { rec: rec.id, surah: c.id })}
-                    aria-label={`أضف سورة ${c.ar} إلى قائمة`}
-                    title="أضف إلى قائمة"
-                  >
-                    <Icon name="listPlus" size={18} />
-                  </button>
-                )}
-                {available && rec && (
-                  <button
-                    class={`icon-btn dl-btn${dl === 'done' ? ' on' : ''}`}
-                    onClick={() => (dl === 'done' ? removeDownload(url) : downloadRecitation(rec, c.id))}
-                    disabled={typeof dl === 'number'}
-                    aria-label={dl === 'done' ? `حذف تحميل سورة ${c.ar}` : `تحميل سورة ${c.ar} للاستماع بدون إنترنت`}
-                    title={dl === 'done' ? 'محمّلة — اضغط للحذف' : 'تحميل للاستماع بدون إنترنت'}
-                  >
-                    {typeof dl === 'number' ? (
-                      <span class="dl-pct">{arNum(Math.round(dl * 100))}٪</span>
+      {/* The surahs are local: they stay listed when the reciters can't load, just not playable. */}
+      <ul class="surah-grid" aria-label="السور">
+        {list.map((c) => {
+          const offline = !rec && recitationsError.value;
+          const available = !offline && (!rec || rec.surahs.has(c.id));
+          const url = rec ? surahUrl(rec, c.id) : '';
+          const dl = url ? downloadState.value[url] : undefined;
+          const active = playingSurah === c.id;
+          return (
+            <li key={c.id} class={`surah-card card${active ? ' active' : ''}${available ? '' : ' unavailable'}`}>
+              <button
+                class="surah-main"
+                disabled={!available}
+                onClick={() => (active ? toggle() : playSurah(c.id))}
+                aria-label={`${active && isPlaying.value ? 'إيقاف' : 'تشغيل'} سورة ${c.ar}`}
+              >
+                <span class="surah-num">
+                  <svg viewBox="0 0 40 40" aria-hidden="true">
+                    <path d={STAR} />
+                  </svg>
+                  <span>{active ? <EqualizerOrPlay /> : arNum(c.id)}</span>
+                </span>
+                <span class="surah-text">
+                  <span class="surah-name display">سورة {c.ar}</span>
+                  <span class="surah-meta">
+                    {available ? (
+                      <>
+                        {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
+                        {active && currentAyah.value > 0 && <> · الآية {arNum(currentAyah.value)}</>}
+                      </>
+                    ) : offline ? (
+                      <>
+                        {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
+                      </>
                     ) : (
-                      <Icon name={dl === 'done' ? 'checkCircle' : 'download'} size={18} />
+                      'غير متاحة بصوت هذا القارئ'
                     )}
-                  </button>
-                )}
-                {active && (
-                  <button class="icon-btn" onClick={() => (fullPlayerOpen.value = true)} aria-label="فتح المشغل الكامل">
-                    <Icon name="maximize" size={18} />
-                  </button>
-                )}
-              </li>
-            );
-          })}
-          {!list.length && (
-            <li class="surah-empty">
-              {filter.value === 'offline' ? 'لم تحمّل أي سورة بصوت هذا القارئ بعد.' : 'لا توجد سورة بهذا الاسم.'}
+                  </span>
+                </span>
+              </button>
+              {available && rec && (
+                <button
+                  class="icon-btn"
+                  onClick={() => (adding.value = { rec: rec.id, surah: c.id })}
+                  aria-label={`أضف سورة ${c.ar} إلى قائمة`}
+                  title="أضف إلى قائمة"
+                >
+                  <Icon name="listPlus" size={18} />
+                </button>
+              )}
+              {available && rec && (
+                <button
+                  class={`icon-btn dl-btn${dl === 'done' ? ' on' : ''}`}
+                  onClick={() => (dl === 'done' ? removeDownloadSoftly(url, `سورة ${c.ar}`) : downloadRecitation(rec, c.id))}
+                  disabled={typeof dl === 'number'}
+                  aria-label={dl === 'done' ? `حذف تحميل سورة ${c.ar}` : `تحميل سورة ${c.ar} للاستماع بدون إنترنت`}
+                  title={dl === 'done' ? 'محمّلة — اضغط للحذف' : 'تحميل للاستماع بدون إنترنت'}
+                >
+                  {typeof dl === 'number' ? (
+                    <span class="dl-pct">{arNum(Math.round(dl * 100))}٪</span>
+                  ) : (
+                    <Icon name={dl === 'done' ? 'checkCircle' : 'download'} size={18} />
+                  )}
+                </button>
+              )}
+              {active && (
+                <button class="icon-btn" onClick={() => (fullPlayerOpen.value = true)} aria-label="فتح المشغل الكامل">
+                  <Icon name="maximize" size={18} />
+                </button>
+              )}
             </li>
-          )}
+          );
+        })}
+        {!list.length && (
+          <li class="surah-empty">
+            {filter.value === 'offline' ? 'لم تحمّل أي سورة بصوت هذا القارئ بعد.' : 'لا توجد سورة بهذا الاسم.'}
+          </li>
+        )}
         </ul>
-      )}
 
       <AddToListSheet item={adding.value} onClose={() => (adding.value = null)} />
 
