@@ -21,11 +21,6 @@ export function chapter(id: number): Chapter {
 
 export const placeLabel = (c: Chapter) => (c.place === 'madinah' ? 'مدنية' : 'مكية');
 
-/** Surah of the first verse on `page` (the first surah whose page range contains it). */
-export function chapterAtPage(page: number): Chapter {
-  return chapters.find((c) => c.pages[0] <= page && c.pages[1] >= page) ?? chapters[113];
-}
-
 /** First page of each juz (1..30). */
 export const JUZ_PAGES = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
 
@@ -61,8 +56,6 @@ export interface MushafPageData {
   k: string[];
   l: MushafLine[];
 }
-
-export const mushafPage = (p: number) => fetchJSON<MushafPageData>(`/data/mushaf/${p}.json`);
 
 /** The other narrations the King Fahd Complex prints, in the order of their readers. */
 export type OtherRiwaya = 'qalun' | 'warsh' | 'bazzi' | 'duri' | 'susi' | 'shubah';

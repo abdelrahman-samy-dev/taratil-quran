@@ -4,7 +4,8 @@
  */
 import { arNum } from '../../lib/arabic';
 import { addDays } from '../../lib/storage';
-import { chapters, TOTAL_PAGES, type Chapter } from '../../quran/data';
+import { TOTAL_PAGES, type Chapter } from '../../quran/data';
+import { surahsOnPages } from '../../quran/layout';
 import type { DayLog, Werd } from '../../state/progress';
 
 export type Plan = NonNullable<Werd['plan']>;
@@ -68,7 +69,7 @@ export function planPagesRead(plan: Plan, log: Record<string, DayLog>, before?: 
 
 /** Surahs that appear (even partly) on pages from..to. */
 export function surahsInRange(from: number, to: number): Chapter[] {
-  return chapters.filter((c) => c.pages[1] >= from && c.pages[0] <= to);
+  return surahsOnPages(from, to);
 }
 
 export function surahRangeLabel(list: Chapter[]): string {

@@ -3,7 +3,6 @@
  * highlighting, reference parsing ("٢:٢٥٥", "البقرة 255") and surah-name lookup.
  * No DOM access, so everything here is unit-tested.
  */
-import meta from '../../data/quran-meta.json';
 import { normalizeArabic } from '../../lib/arabic';
 import { chapters, type Chapter } from '../../quran/data';
 
@@ -307,23 +306,8 @@ export function parseReference(input: string): Reference | null {
 
 // ── Pages & positions ────────────────────────────────────────────────────
 
-const pageStarts: [number, number][] = (meta.pageStart as string[]).map((k) => {
-  const [s, a] = k.split(':').map(Number);
-  return [s, a];
-});
-
-/** Mushaf page (1–604) of an ayah, without loading the surah file. */
-export function pageOf(surah: number, ayah: number): number {
-  let lo = 0;
-  let hi = pageStarts.length - 1;
-  while (lo < hi) {
-    const mid = (lo + hi + 1) >> 1;
-    const [s, a] = pageStarts[mid];
-    if (s < surah || (s === surah && a <= ayah)) lo = mid;
-    else hi = mid - 1;
-  }
-  return lo + 1;
-}
+/** Mushaf page of an ayah, in the print being read. */
+export { pageOf } from '../../quran/layout';
 
 const offsets: number[] = [];
 {

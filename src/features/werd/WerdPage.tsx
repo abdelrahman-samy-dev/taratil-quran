@@ -1,7 +1,8 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
-import { chapterAtPage, TOTAL_PAGES } from '../../quran/data';
+import { TOTAL_PAGES } from '../../quran/data';
+import { chapterAtPage } from '../../quran/layout';
 import {
   bestStreak,
   lastDays,

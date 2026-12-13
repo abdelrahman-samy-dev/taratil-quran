@@ -2,7 +2,8 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useMemo } from 'preact/hooks';
 import meta from '../../data/quran-meta.json';
 import { arNum, normalizeArabic, parseArNum, plural } from '../../lib/arabic';
-import { chapter, chapterAtPage, chapters, parseKey, placeLabel } from '../../quran/data';
+import { chapter, chapters, parseKey, placeLabel } from '../../quran/data';
+import { chapterAtPage, pageOfKey } from '../../quran/layout';
 import { bookmarks } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
 import { Segmented } from '../../ui/kit';
@@ -145,7 +146,7 @@ export function IndexSheet({ open, onClose, onGo, page }: Props) {
               const c = b.key ? chapter(parseKey(b.key)[0]) : chapterAtPage(b.page);
               return (
                 <li key={b.id} class="picker-item">
-                  <button class="picker-main surah-option" onClick={() => go(b.page, b.key)}>
+                  <button class="picker-main surah-option" onClick={() => go(pageOfKey(b.key, b.page), b.key)}>
                     <span class="surah-option-num">
                       <Icon name="bookmarkFill" size={16} />
                     </span>
@@ -155,7 +156,7 @@ export function IndexSheet({ open, onClose, onGo, page }: Props) {
                         {b.key ? ` · الآية ${arNum(parseKey(b.key)[1])}` : ''}
                       </span>
                       <span class="picker-meta">
-                        <span class="tag tag-primary">{b.label}</span> صفحة {arNum(b.page)}
+                        <span class="tag tag-primary">{b.label}</span> صفحة {arNum(pageOfKey(b.key, b.page))}
                       </span>
                     </span>
                   </button>

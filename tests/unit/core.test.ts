@@ -2,7 +2,8 @@ import { describe, expect, it, beforeEach } from 'vitest';
 import { arNum, normalizeArabic, parseArNum, stripDiacritics } from '../../src/lib/arabic';
 import { addDays, dayKey, read, write, keys, NS } from '../../src/lib/storage';
 import { alignTimings, verseAt, type VerseTimings } from '../../src/audio/timing';
-import { chapterAtPage, chapters, juzAtPage, JUZ_PAGES } from '../../src/quran/data';
+import { chapters, juzAtPage, JUZ_PAGES } from '../../src/quran/data';
+import { chapterAtPage } from '../../src/quran/layout';
 
 describe('arabic helpers', () => {
   it('normalises hamza forms, taa marbuta, alef maqsura and tashkeel', () => {

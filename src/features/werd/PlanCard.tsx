@@ -3,7 +3,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
 import { addDays } from '../../lib/storage';
-import { chapterAtPage } from '../../quran/data';
+import { chapterAtPage } from '../../quran/layout';
 import { daysBetween, lastRead, log, planProgress, stats, today, werd, werdTarget } from '../../state/progress';
 import { Icon } from '../../ui/Icon';
 import { Progress } from '../../ui/kit';

@@ -4,13 +4,12 @@ import { useEffect, useRef } from 'preact/hooks';
 import { useLocation, useRoute } from 'preact-iso';
 import { changeRecitation, currentAyah, isPlaying, playSurah, toggle, track } from '../../audio/player';
 import { loadRecitations, readerFor, recitationRiwaya, recitations } from '../../audio/reciters';
-import meta from '../../data/quran-meta.json';
 import { arNum } from '../../lib/arabic';
 import { holdWakeLock } from '../../lib/device';
 import { persisted } from '../../lib/storage';
 import {
-  chapterAtPage,
-  mushafPage,
+  chapter,
+  juzAtPage,
   parseKey,
   RIWAYAT,
   riwayaEdition,
@@ -19,9 +18,9 @@ import {
   riwayaPage,
   riwayaPageOf,
   riwayaShort,
-  surahText,
   TOTAL_PAGES,
 } from '../../quran/data';
+import { chapterAtPage, edition, EDITION_HINT, EDITIONS, mushafPage, pageOf, quarterAtPage } from '../../quran/layout';
 import { prefs, setPref } from '../../state/prefs';
 import type { OtherRiwaya } from '../../quran/data';
 import { bookmarks, dayLog, lastRead, markPageRead, werdTarget, todayLog } from '../../state/progress';
@@ -91,6 +90,9 @@ export default function MushafPage() {
     if (query.k) {
       linked.value = query.k;
       tapped.value = null;
+      // A link made while reading the other print may name the page next to it.
+      const [s, a] = parseKey(query.k);
+      if (hafs && s >= 1 && s <= 114 && a >= 1 && a <= chapter(s).verses) page.value = pageOf(s, a);
     }
   }, [params.page, query.k]);
   useEffect(() => {
@@ -162,7 +164,7 @@ export default function MushafPage() {
   // Follow the recitation: highlight the ayah being recited and turn pages with it, when
   // the recording is in the narration on screen (verse numbers are in its count).
   const playingKey = useSignal<string | null>(null);
-  const versePages = useSignal<{ surah: number; riwaya: string; p: number[] } | null>(null);
+  const versePages = useSignal<{ surah: number; riwaya: string; ed: string; p: number[] } | null>(null);
   useSignalEffect(() => {
     const t = track.value;
     if (t?.kind !== 'surah' || !t.riwaya) {
@@ -170,13 +172,14 @@ export default function MushafPage() {
       return;
     }
     const { surah, riwaya: r } = t;
+    const ed = edition.value;
     const vp = versePages.value;
-    if (vp?.surah === surah && vp.riwaya === r) return;
+    if (vp?.surah === surah && vp.riwaya === r && vp.ed === ed) return;
     const pages =
       r === 'hafs'
-        ? surahText(surah).then((d) => d.p)
+        ? Promise.resolve(Array.from({ length: chapter(surah).verses }, (_, i) => pageOf(surah, i + 1, ed)))
         : riwayaIndex(r).then((ix) => Array.from({ length: ix.c[surah - 1] }, (_, i) => riwayaPageOf(ix, surah, i + 1)));
-    pages.then((p) => (versePages.value = { surah, riwaya: r, p })).catch(() => {});
+    pages.then((p) => (versePages.value = { surah, riwaya: r, ed, p })).catch(() => {});
   });
   useSignalEffect(() => {
     const t = track.value;
@@ -351,8 +354,8 @@ export default function MushafPage() {
   const first = shown.value[0];
   const c = chapterAtPage(first);
   usePageTitle(`سورة ${c.ar} · صفحة ${arNum(first)}`);
-  const juz = meta.juz.filter((j) => j.page <= first).pop()?.juz ?? 1;
-  const quarter = meta.quarters.filter((q) => q.page <= first).pop();
+  const juz = juzAtPage(first);
+  const quarter = quarterAtPage(first);
   const hizbLabel = !hafs
     ? `رواية ${riwayaShort(riwaya)}`
     : quarter
@@ -508,6 +511,18 @@ export default function MushafPage() {
           />
           <p class="setting-hint">{riwayaEdition(riwaya)}</p>
         </div>
+        {hafs && (
+          <div class="setting-block">
+            <span class="setting-label">طبعة المصحف</span>
+            <Segmented
+              label="طبعة المصحف"
+              value={edition.value}
+              options={EDITIONS.map((e) => ({ value: e.id, label: e.label }))}
+              onChange={(v) => setPref('mushafEdition', v)}
+            />
+            <p class="setting-hint">{EDITION_HINT}</p>
+          </div>
+        )}
         <div class="setting-block">
           <span class="setting-label">لون الصفحة</span>
           <div class="tone-picker" role="radiogroup" aria-label="لون الصفحة">
@@ -545,7 +560,7 @@ export default function MushafPage() {
           />
         </div>
         {!hafs && <RiwayaReader riwaya={riwaya} />}
-        {hafs && (
+        {hafs && edition.value === '1421' && (
           <>
             <Switch
               label="ألوان التجويد"

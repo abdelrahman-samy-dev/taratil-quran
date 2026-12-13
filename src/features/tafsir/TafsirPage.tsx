@@ -7,6 +7,7 @@ import { currentAyah, track } from '../../audio/player';
 import { arNum, parseArNum, plural } from '../../lib/arabic';
 import { persisted, read, write } from '../../lib/storage';
 import { BASMALA, chapter, placeLabel, surahText, type Chapter, type SurahText } from '../../quran/data';
+import { pageOf } from '../../quran/layout';
 import { prefs, setPref } from '../../state/prefs';
 import { Icon } from '../../ui/Icon';
 import { ErrorState, Progress, Segmented, Skeleton } from '../../ui/kit';
@@ -454,7 +455,7 @@ function SurahView(props: ViewProps) {
                   surah={surah}
                   n={n}
                   verse={text.v[n - 1]}
-                  page={text.p[n - 1]}
+                  page={pageOf(surah, n)}
                   juz={text.j[n - 1]}
                   tafsir={tafsir ? (tafsir[n - 1] ?? '') : props.tafsirFailed ? null : undefined}
                   expanded={expanded.value.has(n)}

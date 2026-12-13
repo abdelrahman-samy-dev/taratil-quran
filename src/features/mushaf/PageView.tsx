@@ -1,7 +1,8 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { arNum } from '../../lib/arabic';
-import { chapter, mushafPage, surahText, type MushafPageData, type OtherRiwaya, type RiwayaPageData, riwayaIndexesOfHafs, riwayaName, riwayaPage } from '../../quran/data';
+import { chapter, surahText, type MushafPageData, type OtherRiwaya, type RiwayaPageData, riwayaIndexesOfHafs, riwayaName, riwayaPage } from '../../quran/data';
+import { edition, mushafPage } from '../../quran/layout';
 import { prefs, resolvedTheme, type Riwaya } from '../../state/prefs';
 import {
   type FontKind,
@@ -57,14 +58,16 @@ interface Props {
 // Natural line width ÷ font-size for a full line, used to size pages 1–2 which have short lines.
 const FULL_LINE_RATIO = 15.6;
 
-// The basmala in the mushaf's own script: the four words of 1:1 from the page-1 QCF font.
+// The basmala in the mushaf's own script: the four words of 1:1 from the page-1 QCF font
+// of the print (v1 numbers its glyphs from U+FB51, v2 and the tajweed font from U+FC41).
 const BASMALA_TEXT = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
-const BASMALA_GLYPHS = ['\uFC41', '\uFC42', '\uFC43', '\uFC44'];
+const basmalaGlyphs = (kind: FontKind) =>
+  kind === 'v1' ? ['\uFB51', '\uFB52', '\uFB53', '\uFB54'] : ['\uFC41', '\uFC42', '\uFC43', '\uFC44'];
 
-/** Plain or tajweed font, and which of the tajweed palettes suits the page colour. */
+/** The print's font (the tajweed colours exist for the 1421 print), and which of the tajweed palettes suits the page colour. */
 export function mushafFont(): { kind: FontKind; look: TajweedLook } {
   const p = prefs.value;
-  const kind: FontKind = p.mushafTajweed ? 'tajweed' : 'v2';
+  const kind: FontKind = edition.value === '1405' ? 'v1' : p.mushafTajweed ? 'tajweed' : 'v2';
   const look: TajweedLook = resolvedTheme.value !== 'light' ? 'dark' : p.mushafTone === 'sepia' ? 'sepia' : 'light';
   return { kind, look };
 }
@@ -128,7 +131,7 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
     data.value = null;
     texts.value = {};
     fontReady.value = isFontReady(page, kind, look);
-    mushafPage(page)
+    mushafPage(page, kind === 'v1' ? '1405' : '1421')
       .then((d) => alive && (data.value = d))
       .catch(() => alive && (failed.value = true));
     loadPageFont(page, kind, look)
@@ -244,7 +247,7 @@ function HafsPageView({ page, selected, playing, onAyah, side = 'single' }: Prop
               // Until the page-1 font is here, the Uthmanic text stands in.
               return basmalaReady.value ? (
                 <div key={line.n} class="ln ln-b qcf" role="img" aria-label={BASMALA_TEXT} style={{ fontFamily: fontFamily(1, kind, look), fontPalette: palette }}>
-                  {BASMALA_GLYPHS.map((g) => (
+                  {basmalaGlyphs(kind).map((g) => (
                     <span key={g} aria-hidden="true">
                       {g}
                     </span>
