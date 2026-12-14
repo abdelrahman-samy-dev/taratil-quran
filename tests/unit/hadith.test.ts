@@ -5,13 +5,16 @@ import {
   arabicLetters,
   buildIndex,
   buildSections,
+  gapOf,
   highlight,
   indexOfAltNumber,
   indexOfNumber,
   matches,
+  prepareBook,
   queryTerms,
   search,
 } from '../../src/features/hadith/data';
+import { gapLabel, rangeLabel } from '../../src/features/hadith/format';
 import { gradeTone, translateGrade } from '../../src/features/hadith/grades';
 import { normalizeArabic } from '../../src/lib/arabic';
 
@@ -136,6 +139,92 @@ describe('numbers', () => {
     expect(indexOfAltNumber(m, 8)).toBe(0);
     expect(indexOfAltNumber(m, 1907)).toBe(2);
     expect(indexOfAltNumber(m, 5)).toBe(-1);
+  });
+});
+
+describe('numbers without text', () => {
+  // Like Sahih Muslim: an introduction that starts and ends with empty numbers,
+  // a book whose first numbers are empty (with a sub-number), one inside a book, one at the end.
+  const muslim = BOOKS.find((b) => b.slug === 'muslim')!;
+  const entry = (n: number, book: number, text = 'نص') => ({ hadithnumber: n, text, reference: { book, hadith: 1 } });
+  const raw = {
+    metadata: {
+      name: 'test',
+      sections: { '0': 'Introduction', '1': 'Faith', '2': 'Purification' },
+      section_details: {
+        '0': { hadithnumber_first: 1, hadithnumber_last: 5 },
+        '1': { hadithnumber_first: 7, hadithnumber_last: 8 },
+        '2': { hadithnumber_first: 9, hadithnumber_last: 13 },
+      },
+    },
+    hadiths: [
+      entry(1, 0, ''),
+      entry(2, 0, ' '),
+      entry(3, 0),
+      entry(4, 0, ''),
+      entry(5, 0, ''),
+      entry(6, 1),
+      entry(7, 1),
+      entry(8, 1),
+      entry(9, 1, ''),
+      entry(9.2, 1, ''),
+      entry(10, 2),
+      entry(11, 0, ''),
+      entry(12, 2),
+      entry(13, 2, ''),
+    ],
+  };
+  const book = prepareBook(muslim, raw);
+
+  it('keeps each run of empty numbers in its place', () => {
+    expect(book.hadiths.map((h) => h.n)).toEqual([3, 6, 7, 8, 10, 12]);
+    expect(book.gaps?.map((g) => [g.from, g.to, g.count, g.before])).toEqual([
+      [1, 2, 2, 0],
+      [4, 5, 2, 1],
+      [9, 9.2, 2, 4],
+      [11, 11, 1, 5],
+      [13, 13, 1, 6],
+    ]);
+  });
+
+  it('puts a run under the next heading only when that section starts at or before it', () => {
+    // Before the first hadith: under the first heading.
+    expect(book.gaps?.[0].opensSection).toBe(true);
+    // 4–5 end the introduction (Faith starts at 7 in the source).
+    expect(book.gaps?.[1].opensSection).toBe(false);
+    // 9–9.2 start Purification (it starts at 9 in the source); 11 and 13 are inside it.
+    expect(book.gaps?.[2].opensSection).toBe(true);
+    expect(book.gaps?.[3].opensSection).toBe(false);
+    expect(book.sections.map((s) => rangeLabel(s))).toEqual(['الأحاديث ١–٥', 'الأحاديث ٦–٨', 'الأحاديث ٩–١٣']);
+  });
+
+  it('keeps the range of a section when the source puts the run in none', () => {
+    // Like Nasa'i 3857–3938: between two books, and in neither of them.
+    const b = prepareBook(muslim, {
+      metadata: {
+        name: 'test',
+        sections: { '1': 'A', '2': 'B' },
+        section_details: { '1': { hadithnumber_first: 1, hadithnumber_last: 3 }, '2': { hadithnumber_first: 6, hadithnumber_last: 8 } },
+      },
+      hadiths: [entry(1, 1), entry(2, 1), entry(3, 1), entry(4, 0, ''), entry(5, 0, ''), entry(6, 2), entry(7, 2), entry(8, 2)],
+    });
+    expect(b.gaps?.map((g) => [g.from, g.to, g.before, g.opensSection])).toEqual([[4, 5, 3, false]]);
+    expect(b.sections.map((x) => rangeLabel(x))).toEqual(['الأحاديث ١–٣', 'الأحاديث ٦–٨']);
+  });
+
+  it('finds the run that holds a number', () => {
+    expect(gapOf(book.gaps, 16)).toBeUndefined();
+    expect(gapOf(book.gaps, 5)?.from).toBe(4);
+    expect(gapOf(book.gaps, 9.2)?.from).toBe(9);
+    expect(gapOf(book.gaps, 6)).toBeUndefined();
+    expect(gapOf(undefined, 1)).toBeUndefined();
+  });
+
+  it('says which numbers have no text', () => {
+    expect(gapLabel({ from: 907, to: 907, count: 1 })).toBe('الحديث ٩٠٧: نصّه غير متوفر في المصدر.');
+    expect(gapLabel({ from: 391, to: 391.2, count: 2 })).toBe('الحديثان ٣٩١ و٣٩١٫٢: نصّهما غير متوفر في المصدر.');
+    expect(gapLabel({ from: 5, to: 14, count: 10 })).toBe('الأحاديث من ٥ إلى ١٤ (١٠ أحاديث): نصوصها غير متوفرة في المصدر.');
+    expect(gapLabel({ from: 3857, to: 3938, count: 82 })).toContain('(٨٢ حديثًا)');
   });
 });
 

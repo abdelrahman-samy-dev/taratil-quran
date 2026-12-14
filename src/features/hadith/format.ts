@@ -21,6 +21,13 @@ export function bookCount(b: BookInfo): string {
   return b.missing ? `${n}، منها ${arNum(b.missing)} بلا نص في المصدر` : n;
 }
 
+/** «الحديث ٩٠٧: نصّه غير متوفر في المصدر.» for a run of numbers without text. */
+export function gapLabel(g: { from: number; to: number; count: number }): string {
+  if (g.count === 1) return `الحديث ${num(g.from)}: نصّه غير متوفر في المصدر.`;
+  if (g.count === 2) return `الحديثان ${num(g.from)} و${num(g.to)}: نصّهما غير متوفر في المصدر.`;
+  return `الأحاديث من ${num(g.from)} إلى ${num(g.to)} (${hadithCount(g.count)}): نصوصها غير متوفرة في المصدر.`;
+}
+
 export function compilerLine(b: BookInfo): string {
   return b.died ? `${b.compiler} (ت ${arNum(b.died)}هـ)` : b.compiler;
 }
