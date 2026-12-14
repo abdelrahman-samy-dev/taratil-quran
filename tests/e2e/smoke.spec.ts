@@ -624,6 +624,90 @@ test.describe('السيرة وقصص الأنبياء', () => {
   });
 });
 
+test.describe('شجرات النسب', () => {
+  test('opens the prophets tree from the seerah and a prophet’s story from the tree', async ({ page }) => {
+    await page.goto('/seerah');
+    await page.getByRole('link', { name: /^شجرة الأنبياء/ }).click();
+    await expect(page).toHaveURL(/\/seerah\/tree$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'شجرة الأنبياء' })).toBeVisible();
+    const tree = page.getByRole('list', { name: 'شجرة الأنبياء' });
+    await expect(tree.locator('.tr-card.is-prophet')).toHaveCount(24); // 25 named in the Quran; ذو الكفل has no lineage
+    await expect(page.getByRole('heading', { name: 'لم تذكر المصادر نسبه' })).toBeVisible();
+
+    await tree.getByRole('link', { name: 'قصة نوح عليه السلام' }).click();
+    await expect(page).toHaveURL(/\/seerah\/qisas\/3$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'نوح عليه السلام' })).toBeVisible({ timeout: 20_000 });
+  });
+
+  test('shows a link’s sources, the views where they disagree, and the passage in the book', async ({ page }) => {
+    await page.goto('/seerah/tree');
+    const sources = page.getByRole('button', { name: 'مصادر هود' });
+    await expect(sources).toHaveAttribute('aria-expanded', 'false');
+    await sources.click();
+    await expect(sources).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator(`#${await sources.getAttribute('aria-controls')}`);
+    await expect(panel).toContainText('مختلف فيه');
+    await expect(panel.locator('.tr-quote').first()).toContainText('هود بن شالخ');
+    await expect(panel).toContainText('البداية والنهاية، ج١');
+    const read = panel.getByRole('link', { name: 'اقرأ الموضع' });
+    await expect(read).toHaveAttribute('href', /^\/seerah\/qisas\/4\?p=\d+$/);
+    await read.click();
+    await expect(page).toHaveURL(/\/seerah\/qisas\/4\?p=\d+$/);
+
+    // The fathers between Idris and Nuh fold into one line, opened on demand.
+    await page.goto('/seerah/tree');
+    const nuh = page.locator('.tr-card', { has: page.getByRole('link', { name: 'قصة نوح عليه السلام' }) });
+    const between = nuh.getByRole('button', { name: /بينهما أبوان/ });
+    await between.click();
+    await expect(page.locator(`#${await between.getAttribute('aria-controls')}`)).toContainText('متوشلخ');
+  });
+
+  test('the nasab stops at ʿAdnan, marked disputed beyond, and folds by keyboard', async ({ page }) => {
+    await page.goto('/seerah/tree');
+    await page.getByRole('tab', { name: 'نسب النبي ﷺ' }).click();
+    await expect(page).toHaveURL(/\/seerah\/tree\/nasab$/);
+    const tree = page.getByRole('list', { name: 'نسب النبي ﷺ' });
+    const adnan = tree.locator('.tr-card', { hasText: 'عدنان' }).first();
+    await expect(adnan).toContainText('مختلف فيه');
+    await expect(adnan).toContainText('بينهما أجيال');
+    await expect(tree.locator('li.is-disputed > .tr-card', { hasText: 'عدنان' })).toHaveCount(1);
+
+    // «أعمامه» starts folded: Enter opens it, Space folds it again.
+    const uncles = page.getByRole('button', { name: 'ما تحت أعمامه' });
+    await expect(uncles).toHaveAttribute('aria-expanded', 'false');
+    await expect(tree.getByText('حمزة', { exact: true })).toBeHidden();
+    await uncles.focus();
+    await page.keyboard.press('Enter');
+    await expect(uncles).toHaveAttribute('aria-expanded', 'true');
+    await expect(tree.getByText('حمزة', { exact: true })).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(uncles).toHaveAttribute('aria-expanded', 'false');
+    await expect(tree.getByText('حمزة', { exact: true })).toBeHidden();
+    await expect(page.locator('.tr-credits')).toContainText('صحيح البخاري');
+  });
+
+  test('fits a 360px phone with everything open', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 780 });
+    for (const path of ['/seerah/tree', '/seerah/tree/nasab']) {
+      await page.goto(path);
+      await page.getByRole('button', { name: 'إظهار الكل' }).click();
+      const vias = await page.evaluate(() => {
+        const all = document.querySelectorAll<HTMLElement>('.tr-via-btn');
+        all.forEach((b) => b.click());
+        return all.length;
+      });
+      await expect(page.locator('.tr-via:not([hidden])')).toHaveCount(vias);
+      const width = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+      expect(width[0], path).toBeLessThanOrEqual(width[1]);
+      for (const card of await page.locator('.tr-card').all()) {
+        const box = (await card.boundingBox())!;
+        expect(box.x, path).toBeGreaterThanOrEqual(0);
+        expect(box.width, path).toBeGreaterThan(150);
+      }
+    }
+  });
+});
+
 test.describe('تعلّم القرآن', () => {
   test.beforeEach(async ({ page }) => {
     // Only the embed address is checked: keep YouTube itself out of the test.

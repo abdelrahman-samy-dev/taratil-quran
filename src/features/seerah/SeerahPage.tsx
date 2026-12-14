@@ -25,6 +25,7 @@ import {
   type VerseRef,
 } from './data';
 import './seerah.css';
+import { TreeLinks } from './tree/TreeLinks';
 
 /** Loads a value once per key, with retry. */
 function useLoad<T>(key: string, load: () => Promise<T>) {
@@ -261,6 +262,7 @@ function BookView({ id }: { id: BookId }) {
               </a>
             )}
           </div>
+          <TreeLinks />
           <div class="sr-tools">
             <label class="search-field">
               <Icon name="search" size={18} />

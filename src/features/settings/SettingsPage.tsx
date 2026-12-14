@@ -497,6 +497,25 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'شجرات النسب: ابن كثير، و«السيرة النبوية» لابن هشام، و«صحيح البخاري» (باب مبعث النبي ﷺ)، و«تاريخ الرسل والملوك» للطبري',
+    who: (
+      <span class="set-credit-links">
+        <a href="https://github.com/OpenITI/0225AH/tree/master/data/0213IbnHisham" target="_blank" rel="noopener noreferrer">
+          OpenITI: ابن هشام
+        </a>
+        <a href="https://github.com/OpenITI/0275AH/tree/master/data/0256Bukhari" target="_blank" rel="noopener noreferrer">
+          OpenITI: البخاري
+        </a>
+        <a href="https://github.com/OpenITI/0325AH/tree/master/data/0310Tabari" target="_blank" rel="noopener noreferrer">
+          OpenITI: الطبري
+        </a>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">
+          <bdi>CC BY-NC-SA 4.0</bdi>
+        </a>
+      </span>
+    ),
+  },
+  {
     what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط)',
     who: (
       <span class="set-credit-links">
