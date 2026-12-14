@@ -572,6 +572,9 @@ test.describe('رياض الصالحين', () => {
     await expect(run).toHaveClass(/hd-flash/);
     await expect(run).toBeInViewport();
     await expect(page.getByText('وهذا أقرب حديث بعده')).toHaveCount(0);
+    // The shown part now starts inside a book: its heading comes first, then the run.
+    await expect(rows.nth(0)).toHaveAttribute('id', 'sec-head-1');
+    await expect(rows.nth(1)).toHaveAttribute('id', 'gap-12');
 
     // So does a link to one.
     await page.goto('/hadith/muslim?n=2');

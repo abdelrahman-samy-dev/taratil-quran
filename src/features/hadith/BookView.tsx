@@ -357,12 +357,14 @@ function Reader({ book }: { book: Book }) {
       const g = gapAt.get(i);
       const newSection = multiSection && h.sec !== prevSec;
       // Numbers without text: at the end of the previous section, or under this one's heading.
-      if (g && !(newSection && g.opensSection)) items.push(gapRow(g));
+      // At the top of a window the heading repeats the current section, so a run inside it goes under it.
+      const underHead = !!g && newSection && (g.opensSection || (i > 0 && hadiths[i - 1].sec === h.sec));
+      if (g && !underHead) items.push(gapRow(g));
       if (newSection) {
         const from = prevSec === -1 ? Math.min(before + 1, h.sec) : prevSec + 1;
         for (let s = from; s <= h.sec; s++) items.push(<SectionHead key={`s${s}`} book={book} index={s} />);
       }
-      if (g && newSection && g.opensSection) items.push(gapRow(g));
+      if (g && underHead) items.push(gapRow(g));
       prevSec = h.sec;
       items.push(<HadithCard key={i} hadith={h} index={i} info={book.info} flash={flash.value === i} />);
     }
