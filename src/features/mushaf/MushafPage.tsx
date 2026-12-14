@@ -356,7 +356,9 @@ export default function MushafPage() {
 
   const first = shown.value[0];
   const c = chapterAtPage(first);
-  usePageTitle(`سورة ${c.ar}، صفحة ${arNum(first)}`);
+  // The tab names the page in the address (on a two-page spread that may be the left one).
+  const here = shown.value.includes(page.value) ? page.value : first;
+  usePageTitle(`سورة ${chapterAtPage(here).ar}، صفحة ${arNum(here)}`);
   const juz = juzAtPage(first);
   const quarter = quarterAtPage(first);
   const hizbLabel = !hafs
@@ -404,9 +406,12 @@ export default function MushafPage() {
     <div class={`mushaf mp-tone tone-${prefs.value.mushafTone}${chrome.value ? '' : ' chrome-off'}`}>
       <header class="mushaf-bar">
         <button class="mushaf-title" onClick={() => (indexOpen.value = true)} title="فهرس المصحف" aria-haspopup="dialog">
-          <span class="mushaf-surah display">سورة {c.ar}</span>
-          <span class="mushaf-meta">
-            الجزء {arNum(juz)}، {hizbLabel}
+          <span class="mushaf-head">
+            <span class="mushaf-surah display">سورة {c.ar}</span>
+            <span class="mushaf-meta">
+              الجزء {arNum(juz)}
+              {hizbLabel ? `، ${hizbLabel}` : ''}
+            </span>
           </span>
           <Icon name="chevronDown" size={18} />
         </button>
