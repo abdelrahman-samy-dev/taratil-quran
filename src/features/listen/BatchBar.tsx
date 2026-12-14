@@ -15,7 +15,7 @@ export function BatchBar() {
         <strong>يحمّل {b.label}</strong>
         <span>
           {arNum(b.done)} من {arNum(b.total)}
-          {b.surah ? ` · الآن سورة ${chapter(b.surah).ar}${part ? ` ${arNum(Math.round(part * 100))}٪` : ''}` : ''}
+          {b.surah ? `، الآن سورة ${chapter(b.surah).ar}${part ? ` ${arNum(Math.round(part * 100))}٪` : ''}` : ''}
         </span>
       </span>
       <span class="batch-track" aria-hidden="true">

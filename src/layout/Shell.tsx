@@ -86,7 +86,7 @@ export function Shell({ children }: { children: ComponentChildren }) {
         </nav>
         <p class="side-note">
           <span class="hand">صدقة جارية</span>
-          <span>عن جميع المسلمين · مجاني بلا إعلانات</span>
+          <span>عن جميع المسلمين، مجاني بلا إعلانات</span>
         </p>
       </aside>
 

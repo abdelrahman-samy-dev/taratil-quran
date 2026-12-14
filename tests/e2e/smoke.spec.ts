@@ -526,7 +526,7 @@ test.describe('رياض الصالحين', () => {
 
     // The text has no tashkeel; a query with it still matches.
     await page.getByRole('searchbox', { name: 'البحث في رياض الصالحين' }).fill('الْحَيَاءُ');
-    await expect(page.getByRole('status').filter({ hasText: /^[٠-٩]+ نتيجة لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('status').filter({ hasText: /^(?:نتيجة واحدة|نتيجتان|[٠-٩]+ (?:نتائج|نتيجة)) لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('.hadith-card mark').first()).toHaveText('الحياء');
   });
 
@@ -947,7 +947,7 @@ test.describe('معاني الكلمات', () => {
     expect(vi).toBeGreaterThanOrEqual(0);
     // «وَغَسَّاقٗا», the ayah's last word.
     await pg.locator(`.mp-lines [data-v="${vi}"][data-w="-1"]`).click();
-    const sheet = page.getByRole('dialog', { name: /سورة النبأ · الآية ٢٥/ });
+    const sheet = page.getByRole('dialog', { name: /سورة النبأ، الآية ٢٥/ });
     await expect(sheet.locator('.gh-hit')).toContainText('صديد أهل النار', { timeout: 15_000 });
     // The tapped word, letters only (the order of a letter's marks may differ between texts).
     const letters = (t: string | null) => (t ?? '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
@@ -964,7 +964,7 @@ test.describe('معاني الكلمات', () => {
     expect(vi).toBeGreaterThanOrEqual(0);
     // «وَنُذُرِ», the last word of 54:16, in the refrain «فكيف كان عذابي ونذر».
     await pg.locator(`.mp-lines [data-v="${vi}"][data-w="-1"]`).click();
-    const sheet = page.getByRole('dialog', { name: /سورة القمر · الآية ١٦/ });
+    const sheet = page.getByRole('dialog', { name: /سورة القمر، الآية ١٦/ });
     const hit = sheet.locator('.gh-hit');
     await expect(hit).toContainText('جمع نذير', { timeout: 15_000 });
     await expect(hit.locator('.gh-book')).toHaveText('غريب ابن قتيبة');

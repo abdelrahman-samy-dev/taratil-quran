@@ -171,7 +171,7 @@ export default function PrayerPage() {
 
         <div class="pr-hero-main">
           <div class="pr-hero-next" aria-live="polite" aria-atomic="true">
-            <span class="pr-hero-kicker">{next.tomorrow ? 'الصلاة القادمة · غدًا' : 'الصلاة القادمة'}</span>
+            <span class="pr-hero-kicker">{next.tomorrow ? 'الصلاة القادمة، غدًا' : 'الصلاة القادمة'}</span>
             <h2 id="pr-next-title" class="pr-hero-name">
               {next.label}
             </h2>
@@ -180,7 +180,7 @@ export default function PrayerPage() {
             </span>
             {deviceTime && (
               <span class="pr-hero-local">
-                <span>بتوقيت {loc.name}</span> · <span>يوافق {deviceTime.time} {deviceTime.period} بتوقيت جهازك</span>
+                <span>بتوقيت {loc.name}</span>، <span>يوافق {deviceTime.time} {deviceTime.period} بتوقيت جهازك</span>
               </span>
             )}
           </div>
@@ -234,7 +234,7 @@ export default function PrayerPage() {
           <span class="pr-qibla-text">
             <span class="pr-extra-title">اتجاه القبلة</span>
             <span class="hint">
-              {arNum(Math.round(bearing))}° من الشمال · {loc.name}
+              {arNum(Math.round(bearing))}° من الشمال، {loc.name}
             </span>
           </span>
           <Icon name="chevronLeft" size={20} />
@@ -243,8 +243,8 @@ export default function PrayerPage() {
 
       <p class="hint pr-foot">
         العصر: {s.madhab === 'hanafi' ? 'الحنفي' : 'الجمهور'}
-        {TIME_KEYS.some((k) => s.adjustments[k]) ? ' · مع تعديل يدوي' : ''} · بتوقيت {loc.name} المحلي
-        {' · '}
+        {TIME_KEYS.some((k) => s.adjustments[k]) ? '، مع تعديل يدوي' : ''}، بتوقيت {loc.name} المحلي
+        {'، '}
         <button class="pr-link" onClick={() => setSheet('settings')}>
           تغيير الإعدادات
         </button>

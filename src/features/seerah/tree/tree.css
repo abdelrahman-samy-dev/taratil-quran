@@ -197,8 +197,8 @@
   flex: none;
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--r-full);
   color: var(--text-3);
   transition:
@@ -272,6 +272,10 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.45em; /* below the Kufi letters that sit under the line */
   border-radius: 4px;
+  /* A taller tap area for a short name («نوح») without moving the line. */
+  display: inline-block;
+  padding-block: 8px;
+  margin-block: -8px;
 }
 
 .tr-name a:hover {
@@ -312,7 +316,7 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  min-height: 30px;
+  min-height: 36px;
   padding: 0 6px;
   border-radius: var(--r-sm);
   color: var(--accent);
@@ -331,7 +335,7 @@
 .tr-nasab {
   display: inline-flex;
   align-items: center;
-  min-height: 30px;
+  min-height: 36px;
   color: var(--primary);
   font-weight: 600;
   border-radius: var(--r-sm);

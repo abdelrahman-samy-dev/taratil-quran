@@ -139,7 +139,7 @@ export default function MinePage() {
             </h2>
             {count > 0 && (
               <p class="mine-sub">
-                {surahCount(count)} بصوت {plural(groups.length, 'قارئ واحد', 'قارئين', 'قرّاء', 'قارئًا')} · {bytes(total)}
+                {surahCount(count)} بصوت {plural(groups.length, 'قارئ واحد', 'قارئين', 'قرّاء', 'قارئًا')}، {bytes(total)}
               </p>
             )}
           </div>
@@ -170,8 +170,8 @@ export default function MinePage() {
                   <span class="mine-row-text">
                     <strong>{g.name}</strong>
                     <span>
-                      {g.style && <>{styleLabel(g)} · </>}
-                      {surahCount(g.items.length)} · {bytes(g.size)}
+                      {g.style && <>{styleLabel(g)}، </>}
+                      {surahCount(g.items.length)}، {bytes(g.size)}
                     </span>
                   </span>
                   {g.rec > 0 && <Icon name="chevronLeft" size={18} class="mine-chev" />}
@@ -254,7 +254,7 @@ function Playlists({ onOpen }: { onOpen: (id: string) => void }) {
                     <strong>{p.name}</strong>
                     <span>
                       {p.items.length ? surahCount(p.items.length) : 'فارغة'}
-                      {one ? ` · بصوت ${one.name}` : voices > 1 ? ` · ${plural(voices, 'صوت واحد', 'صوتان', 'أصوات', 'صوتًا')}` : ''}
+                      {one ? `، بصوت ${one.name}` : voices > 1 ? `، ${plural(voices, 'صوت واحد', 'صوتان', 'أصوات', 'صوتًا')}` : ''}
                     </span>
                   </span>
                   <Icon name="chevronLeft" size={18} class="mine-chev" />
@@ -295,8 +295,8 @@ function GroupSheet({ group: g, onClose }: { group?: DownloadGroup; onClose: () 
       {g && (
         <div class="mine-detail">
           <p class="mine-sub">
-            {rec ? `${rec.style} · ` : ''}
-            {surahCount(g.items.length)} · {bytes(g.size)}
+            {rec ? `${rec.style}، ` : ''}
+            {surahCount(g.items.length)}، {bytes(g.size)}
           </p>
           <div class="mine-actions">
             <button type="button" class="btn btn-primary btn-sm" onClick={() => playQueue(items, g.name)}>
@@ -387,7 +387,7 @@ function ListSheet({ list: p, onClose }: { list?: Playlist; onClose: () => void 
         <div class="mine-detail">
           <p class="mine-sub">
             {p.items.length ? surahCount(p.items.length) : 'القائمة فارغة'}
-            {p.items.length > 0 && <> · {saved === p.items.length ? 'كلها محمّلة' : `المحمّل منها ${arNum(saved)}`}</>}
+            {p.items.length > 0 && <>، {saved === p.items.length ? 'كلها محمّلة' : `المحمّل منها ${arNum(saved)}`}</>}
           </p>
 
           {editing.value ? (
@@ -453,7 +453,7 @@ function ListSheet({ list: p, onClose }: { list?: Playlist; onClose: () => void 
                       <span class="mine-item-num">{arNum(n + 1)}</span>
                       <span class="mine-item-text">
                         <strong>سورة {chapter(it.surah).ar}</strong>
-                        <span>{rec ? `${rec.name} · ${styleLabel(rec)}` : '…'}</span>
+                        <span>{rec ? `${rec.name}، ${styleLabel(rec)}` : '…'}</span>
                       </span>
                       {!editing.value && downloaded(it) && <Icon name="checkCircle" size={16} class="mine-saved" label="محمّلة" />}
                     </button>

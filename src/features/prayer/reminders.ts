@@ -62,7 +62,7 @@ function check(lastCheck: number, now: number) {
         fired.add(id);
         const text = `حان الآن وقت صلاة ${prayerLabel(key, day.friday)}`;
         toast(text, undefined, 8000);
-        void show(text, `${timeOfDay(t, loc.tz, prefs.value.hour12)} · ${loc.name}`, `prayer-${key}`);
+        void show(text, `${timeOfDay(t, loc.tz, prefs.value.hour12)}، ${loc.name}`, `prayer-${key}`);
       }
     }
   }

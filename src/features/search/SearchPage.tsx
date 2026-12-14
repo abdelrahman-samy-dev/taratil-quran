@@ -304,7 +304,7 @@ function Jump({ surah, ayah, entry }: { surah: number; ayah: number; entry?: Ent
         <Icon name="target" size={16} /> انتقال مباشر
       </span>
       <h2 class="sr-jump-title display">
-        سورة {c.ar} · الآية {arNum(ayah)}
+        سورة {c.ar}، الآية {arNum(ayah)}
       </h2>
       {entry ? <p class="quran-text sr-text">{entry.t}</p> : <Skeleton lines={1} />}
       <div class="sr-actions">
@@ -326,7 +326,7 @@ function SurahRow({ c }: { c: Chapter }) {
       <span class="sr-surah-text">
         <span class="sr-surah-name display">سورة {c.ar}</span>
         <span class="sr-surah-meta">
-          {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')} · صفحة {arNum(c.pages[0])}
+          {placeLabel(c)}، {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}، صفحة {arNum(c.pages[0])}
         </span>
       </span>
       <span class="sr-surah-acts">
@@ -352,7 +352,7 @@ const Result = memo(function Result({ e, terms }: { e: Entry; terms: string[] })
       <p class="quran-text sr-text">{segs.map((s, i) => (s.m ? <mark key={i}>{s.t}</mark> : s.t))}</p>
       <div class="sr-foot">
         <span class="sr-ref">
-          {name} · {arNum(e.a)}
+          {name}، {arNum(e.a)}
         </span>
         <span class="sr-item-acts">
           <a class="sr-act" href={mushafHref(e.s, e.a)} aria-label={`سورة ${name} الآية ${arNum(e.a)} في المصحف`}>

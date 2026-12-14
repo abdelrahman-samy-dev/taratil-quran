@@ -5,6 +5,7 @@
  * as in the book. Paragraphs use the seerah's format: a verse is «﴿…﴾⟦surah:from-to⟧».
  * The videos are src/data/sahaba-videos.json, from scripts/build-sahaba-videos.mjs.
  */
+import { plural } from '../../lib/arabic';
 import { fetchJSON } from '../../lib/net';
 import { persisted } from '../../lib/storage';
 import videos from '../../data/sahaba-videos.json';
@@ -65,6 +66,9 @@ export const groupOf = (ix: SahabaIndex, n: number) => ix.groups.find((g) => g.l
 
 /** Minutes to read, at an unhurried pace. */
 export const minutes = (words: number) => Math.max(1, Math.round(words / 130));
+/** «نحو ٥ دقائق قراءة», with the count's own wording. */
+export const readingTime = (words: number) =>
+  `نحو ${plural(minutes(words), 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة')} قراءة`;
 
 /** The entry last opened. */
 export const lastRead = persisted<number | null>('sahaba:last', null);

@@ -637,7 +637,7 @@ function AboutSection() {
         </span>
         <div>
           <p class="set-about-name hand">تراتيل</p>
-          <p class="setting-hint">الإصدار {arNum(APP_VERSION)} · مجاني ومفتوح المصدر، بلا إعلانات</p>
+          <p class="setting-hint">الإصدار {arNum(APP_VERSION)}، مجاني ومفتوح المصدر، بلا إعلانات</p>
         </div>
       </div>
 
@@ -675,7 +675,7 @@ function AboutSection() {
                 {p.name}
               </a>
               <span>
-                {p.author ? `${p.author} · ` : ''}
+                {p.author ? `${p.author}، ` : ''}
                 <bdi>{p.license}</bdi>
               </span>
             </li>
@@ -686,7 +686,7 @@ function AboutSection() {
                 {b.alt}
               </a>
               <span>
-                {b.author ? `${b.author} · ` : ''}
+                {b.author ? `${b.author}، ` : ''}
                 <bdi>{b.license}</bdi>
               </span>
             </li>

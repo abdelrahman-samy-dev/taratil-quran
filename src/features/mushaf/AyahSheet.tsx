@@ -162,7 +162,7 @@ export function AyahSheet({ ayahKey, page, riwaya = 'hafs', word = null, onClose
   const playingThisSurah = track.value?.kind === 'surah' && track.value.surah === s && track.value.riwaya === riwaya;
 
   return (
-    <Sheet open={open} onClose={onClose} title={`سورة ${c.ar} · الآية ${arNum(a)}`}>
+    <Sheet open={open} onClose={onClose} title={`سورة ${c.ar}، الآية ${arNum(a)}`}>
       <div class="ayah-sheet">
         {!hafs && <p class="ayah-sheet-riwaya">برواية {riwayaName(riwaya)}</p>}
         <p

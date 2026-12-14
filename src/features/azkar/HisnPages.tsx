@@ -236,7 +236,7 @@ export function HisnChapterPage({ id }: { id: number }) {
       tab="hisn"
       kicker={
         <a href="/azkar/hisn">
-          حصن المسلم{group ? ` · ${group.title}` : ''}
+          حصن المسلم{group ? `، ${group.title}` : ''}
         </a>
       }
       footer={

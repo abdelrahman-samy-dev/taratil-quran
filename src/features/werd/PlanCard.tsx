@@ -114,11 +114,11 @@ function PlanSetup() {
         class="werd-from"
         value={from.value}
         options={[
-          { value: 'start', label: 'من أول المصحف', hint: 'سورة الفاتحة · صفحة ١' },
+          { value: 'start', label: 'من أول المصحف', hint: 'سورة الفاتحة، صفحة ١' },
           {
             value: 'last',
             label: 'من حيث توقفت',
-            hint: canResume ? `سورة ${chapterAtPage(last).ar} · صفحة ${arNum(last)}` : 'لم تبدأ القراءة بعد',
+            hint: canResume ? `سورة ${chapterAtPage(last).ar}، صفحة ${arNum(last)}` : 'لم تبدأ القراءة بعد',
             disabled: !canResume,
           },
         ]}

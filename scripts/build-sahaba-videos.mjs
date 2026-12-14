@@ -92,7 +92,7 @@ const SERIES = [
     channel: 'القناة الرسمية للدكتور حازم شومان',
     author: 'د . حازم شومان - Dr . Hazem Shouman',
     playlist: 'PLVPp4tYPys9OPjfVMDPz6xCLSEdClH2TE',
-    note: 'دروس مسجدية ألقيت سنة 1437هـ، في كل حلقة سيرة صحابي.',
+    note: 'دروس مسجدية ألقيت سنة ١٤٣٧هـ، في كل حلقة سيرة صحابي.',
     music: 'spot-check',
     topic: named,
     episodes: [

@@ -30,7 +30,7 @@ export function MiniPlayer() {
           : t.id.startsWith('live-')
             ? 'بث مباشر'
             : 'بث متواصل'
-        : `${t.recitation.name}${currentAyah.value ? ` · الآية ${arNum(currentAyah.value)}` : ''}`;
+        : `${t.recitation.name}${currentAyah.value ? `، الآية ${arNum(currentAyah.value)}` : ''}`;
   const pct = !radio && duration.value ? (time.value / duration.value) * 100 : 0;
 
   return (

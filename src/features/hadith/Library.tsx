@@ -109,7 +109,7 @@ function DailyCard() {
         </h2>
         {d && (
           <span class="tag tag-accent">
-            {d.bookName} · الحديث {num(d.number)}
+            {d.bookName}، الحديث {num(d.number)}
           </span>
         )}
       </div>

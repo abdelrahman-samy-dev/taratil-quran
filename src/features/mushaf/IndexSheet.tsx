@@ -105,7 +105,7 @@ export function IndexSheet({ open, onClose, onGo, page }: Props) {
                   <span class="surah-option-text">
                     <span class="picker-name display">سورة {c.ar}</span>
                     <span class="picker-meta">
-                      {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
+                      {placeLabel(c)}، {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
                     </span>
                   </span>
                   <span class="ix-page">{arNum(c.pages[0])}</span>
@@ -128,7 +128,7 @@ export function IndexSheet({ open, onClose, onGo, page }: Props) {
                   <span class="surah-option-text">
                     <span class="picker-name">الجزء {arNum(j.juz)}</span>
                     <span class="picker-meta">
-                      من سورة {chapter(s).ar} · الآية {arNum(a)}
+                      من سورة {chapter(s).ar}، الآية {arNum(a)}
                     </span>
                   </span>
                   <span class="ix-page">{arNum(j.page)}</span>
@@ -153,7 +153,7 @@ export function IndexSheet({ open, onClose, onGo, page }: Props) {
                     <span class="surah-option-text">
                       <span class="picker-name">
                         سورة {c.ar}
-                        {b.key ? ` · الآية ${arNum(parseKey(b.key)[1])}` : ''}
+                        {b.key ? `، الآية ${arNum(parseKey(b.key)[1])}` : ''}
                       </span>
                       <span class="picker-meta">
                         <span class="tag tag-primary">{b.label}</span> صفحة {arNum(pageOfKey(b.key, b.page))}

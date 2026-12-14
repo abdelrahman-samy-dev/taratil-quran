@@ -25,31 +25,31 @@
 export const SOURCES = {
   bidaya: {
     title: 'البداية والنهاية',
-    author: 'ابن كثير (ت 774هـ)',
+    author: 'ابن كثير (ت ٧٧٤هـ)',
     edition: 'تحقيق عبد الله بن عبد المحسن التركي، دار هجر، الطبعة الأولى 1418هـ',
     app: 'qisas',
   },
   fusul: {
     title: 'الفصول في سيرة الرسول ﷺ',
-    author: 'ابن كثير (ت 774هـ)',
+    author: 'ابن كثير (ت ٧٧٤هـ)',
     edition: 'تحقيق محمد العيد الخطراوي ومحيي الدين مستو، مؤسسة علوم القرآن، الطبعة الثالثة 1403هـ',
     app: 'fusul',
   },
   hisham: {
     title: 'السيرة النبوية',
-    author: 'ابن هشام (ت 213هـ)',
+    author: 'ابن هشام (ت ٢١٣هـ)',
     edition: 'تحقيق مصطفى السقا وإبراهيم الأبياري وعبد الحفيظ الشلبي، مصطفى البابي الحلبي، الطبعة الثانية 1375هـ',
     url: 'https://raw.githubusercontent.com/OpenITI/0225AH/07def6018dda1882bb0029a256d624d5eff97be3/data/0213IbnHisham/0213IbnHisham.SiraNabawiyya/0213IbnHisham.SiraNabawiyya.Shamela0023833-ara1.completed',
   },
   bukhari: {
     title: 'صحيح البخاري',
-    author: 'البخاري (ت 256هـ)',
+    author: 'البخاري (ت ٢٥٦هـ)',
     edition: 'تحقيق محمد زهير الناصر، دار طوق النجاة، الطبعة الأولى 1422هـ',
     url: 'https://raw.githubusercontent.com/OpenITI/0275AH/bcd338b0a4d98cfda90ff189320ddc4142e0f992/data/0256Bukhari/0256Bukhari.Sahih/0256Bukhari.Sahih.Shamela0001681-ara1',
   },
   tabari: {
     title: 'تاريخ الرسل والملوك',
-    author: 'الطبري (ت 310هـ)',
+    author: 'الطبري (ت ٣١٠هـ)',
     edition: 'دار التراث، بيروت، الطبعة الثانية 1387هـ',
     url: 'https://raw.githubusercontent.com/OpenITI/0325AH/515c48147f3da852f6c2a0a8edc3f703a206a335/data/0310Tabari/0310Tabari.Tarikh/0310Tabari.Tarikh.Shamela0009783BK1-ara1.mARkdown',
   },

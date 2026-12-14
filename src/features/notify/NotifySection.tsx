@@ -142,7 +142,7 @@ export function NotifySection() {
 
       {next && (
         <p class="notify-next">
-          <Icon name="clock" size={16} /> أقرب تنبيه: <b>{next.title}</b> · {timeOfDay(new Date(next.at), undefined, prefs.value.hour12)}
+          <Icon name="clock" size={16} /> أقرب تنبيه: <b>{next.title}</b>، {timeOfDay(new Date(next.at), undefined, prefs.value.hour12)}
         </p>
       )}
 

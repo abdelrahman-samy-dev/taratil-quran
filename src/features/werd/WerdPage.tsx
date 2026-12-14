@@ -95,7 +95,7 @@ function TodayCard() {
             <Icon name="book" size={18} /> واصل القراءة
           </a>
           <span class="werd-continue-hint">
-            سورة {chapterAtPage(page).ar} · صفحة {arNum(page)}
+            سورة {chapterAtPage(page).ar}، صفحة {arNum(page)}
           </span>
         </div>
       </div>

@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { pause, status } from '../../audio/player';
+import { arNum } from '../../lib/arabic';
 import { photoFor } from '../../data/photos';
 import { Icon } from '../../ui/Icon';
 import { PageHeader, Segmented } from '../../ui/kit';
@@ -31,7 +32,7 @@ function VideoCard({ v, onPlay }: { v: LibVideo; onPlay: (v: LibVideo) => void }
         <span class="lib-play" aria-hidden="true">
           <Icon name="play" size={18} />
         </span>
-        {v.duration && <span class="lib-duration">{v.duration}</span>}
+        {v.duration && <span class="lib-duration">{arNum(v.duration)}</span>}
       </span>
       <span class="lib-meta">
         {avatar && <img class="lib-avatar" src={avatar} alt="" width={32} height={32} loading="lazy" decoding="async" />}

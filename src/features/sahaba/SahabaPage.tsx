@@ -23,6 +23,7 @@ import {
   loadIndex,
   loadSearch,
   minutes,
+  readingTime,
   playlistUrl,
   videosFor,
   type Bayt,
@@ -164,7 +165,7 @@ function Offline() {
   );
 }
 
-const playingOf = (s: Series, e: Episode): Playing => ({ id: e[0], title: e[1], sub: `${s.title} · ${e[5] ?? s.teacher}` });
+const playingOf = (s: Series, e: Episode): Playing => ({ id: e[0], title: e[1], sub: `${s.title}، ${e[5] ?? s.teacher}` });
 
 function VideoSheet({ playing, onClose }: { playing: Playing | null; onClose: () => void }) {
   const p = playing;
@@ -317,7 +318,7 @@ function EntryLink({ e, last, terms = [] }: { e: EntryInfo; last?: boolean; term
           <Icon name="play" size={12} label="لها دروس مرئية" />
         </span>
       )}
-      <span class="sr-chapter-m" title={`نحو ${arNum(minutes(e.w))} دقيقة قراءة`}>
+      <span class="sr-chapter-m" title={readingTime(e.w)}>
         {arNum(minutes(e.w))} د
       </span>
     </a>
@@ -477,7 +478,7 @@ function IndexView({ tab }: { tab: Tab }) {
               أرقامها فيه.
             </p>
             <p class="sr-book-meta">
-              {entries(all.length)} · لـ{arNum(WITH_VIDEOS.size)} منها دروس مرئية
+              {entries(all.length)}، لـ{arNum(WITH_VIDEOS.size)} منها دروس مرئية
             </p>
             {lastEntry && (
               <a class="btn btn-primary btn-sm sr-continue" href={`/sahaba/${lastEntry.n}`}>
@@ -602,11 +603,11 @@ function EntryView({ n }: { n: number }) {
         </a>
       </nav>
       <header class="sr-head">
-        <p class="page-kicker">{info && group ? `${group.t} · الترجمة ${arNum(n)} في الكتاب` : ' '}</p>
+        <p class="page-kicker">{info && group ? `${group.t}، الترجمة ${arNum(n)} في الكتاب` : ' '}</p>
         <h1 class="page-title">{info?.name ?? entry?.name ?? ' '}</h1>
         {info && (
           <p class="page-sub sh-head-meta">
-            <span>نحو {arNum(minutes(info.w))} دقيقة قراءة</span>
+            <span>{readingTime(info.w)}</span>
             {vids > 0 && (
               <a href="#videos" class="sh-head-vids">
                 <Icon name="play" size={14} /> {videoLessons(vids)}
