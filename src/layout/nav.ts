@@ -5,6 +5,8 @@ export type NavGroup = 'quran' | 'worship' | 'more';
 export interface NavItem {
   path: string;
   label: string;
+  /** The tab title when it says more than the label (what search results show). */
+  title?: string;
   short?: string;
   icon: IconName;
   group: NavGroup;
@@ -26,6 +28,7 @@ export const NAV: NavItem[] = [
   {
     path: '/listen',
     label: 'الاستماع',
+    title: 'الاستماع للقرآن الكريم',
     short: 'استماع',
     icon: 'headphones',
     group: 'quran',
@@ -57,9 +60,9 @@ export const NAV: NavItem[] = [
     blurb: 'بشرح موجز لكل اسم',
   },
   { path: '/werd', label: 'الورد والإنجازات', short: 'الورد', icon: 'target', group: 'worship', blurb: 'خطة الختمة وخطة الحفظ' },
-  { path: '/radio', label: 'إذاعات القرآن', short: 'الإذاعة', icon: 'radio', group: 'more', blurb: 'بث مباشر' },
+  { path: '/radio', label: 'إذاعات القرآن', title: 'إذاعات القرآن الكريم', short: 'الإذاعة', icon: 'radio', group: 'more', blurb: 'بث مباشر' },
   { path: '/library', label: 'المكتبة المرئية', short: 'المرئيات', icon: 'play', group: 'more', blurb: 'تلاوات ودروس وخطب' },
-  { path: '/hadith', label: 'الأحاديث', icon: 'library', group: 'more', blurb: 'كتب السنة' },
+  { path: '/hadith', label: 'الأحاديث', title: 'الأحاديث النبوية', icon: 'library', group: 'more', blurb: 'كتب السنة' },
   {
     path: '/seerah',
     label: 'السيرة وقصص الأنبياء',

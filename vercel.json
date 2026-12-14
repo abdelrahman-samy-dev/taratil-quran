@@ -7,8 +7,12 @@
     { "source": "/api/push/:path*", "destination": "https://taratil-push.taratil-push.workers.dev/:path*" },
     { "source": "/api/sync/:path*", "destination": "https://taratil-push.taratil-push.workers.dev/sync/:path*" },
     {
-      "source": "/:section(mushaf|listen|tafsir|azkar|prayer|qibla|tasbeeh|asma|radio|hadith|werd|search|library|learn|seerah|sahaba|settings)/:rest*",
-      "destination": "/index.html"
+      "source": "/:section(mushaf|listen|tafsir|azkar|prayer|qibla|tasbeeh|asma|radio|hadith|werd|search|library|learn|seerah|sahaba|settings)",
+      "destination": "/:section/index.html"
+    },
+    {
+      "source": "/:section(mushaf|listen|tafsir|azkar|prayer|qibla|tasbeeh|asma|radio|hadith|werd|search|library|learn|seerah|sahaba|settings)/:rest+",
+      "destination": "/:section/:rest+/index.html"
     },
     { "source": "/", "destination": "/index.html" }
   ],
