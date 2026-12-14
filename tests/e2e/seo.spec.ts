@@ -21,6 +21,7 @@ test.describe('صفحات محركات البحث', () => {
       expect(html, path).toContain(`<meta property="og:url" content="${url}" />`);
       expect(html.match(/<meta name="description" content="([^"]{40,})"/), path).not.toBeNull();
       expect(html, path).toMatch(/<div id="app"><div class="seo-page">.*<h1>/s);
+      expect(html, path).toContain('<meta name="google-site-verification" content="PU9mBj_DRKsR4h5HcqbLBEqFPOir-3g7WkWePM1kMeM" />');
       for (const m of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
         const data = JSON.parse(m[1]);
         expect(['WebSite', 'BreadcrumbList'], path).toContain(data['@type']);
