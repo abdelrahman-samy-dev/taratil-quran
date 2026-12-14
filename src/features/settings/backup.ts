@@ -10,9 +10,10 @@ export const APP_VERSION = '5.0.0';
 
 /**
  * Keys tied to this device, never exported or overwritten: the list of cached
- * audio files, and the sync link (its secret must not travel in a backup file).
+ * audio files, and the sync link (its secret must not travel in a backup file)
+ * with its state on this device.
  */
-const DEVICE_ONLY = new Set(['downloads', 'sync', 'sync:mtimes']);
+const DEVICE_ONLY = new Set(['downloads', 'sync', 'sync:mtimes', 'sync:ended']);
 /** Set by lib/migrate-v3.ts; must stay set or v3 leftovers would be imported again. */
 const MIGRATED = 'migrated:v3';
 const KEY_RE = /^[A-Za-z0-9_:.-]{1,120}$/;

@@ -20,6 +20,7 @@ import {
   startNew,
   startSync,
   syncBusy,
+  syncEnded,
   syncError,
   syncNow,
   syncState,
@@ -99,6 +100,18 @@ function NotLinked() {
 
   return (
     <>
+      {syncEnded.value && (
+        <div class="sync-ended" role="status">
+          <Icon name="info" size={18} />
+          <span>
+            توقفت المزامنة على هذا الجهاز لأن نسختك حُذفت من الخادم من جهاز آخر. بقي تقدّمك على هذا الجهاز كما هو، ولإعادة
+            المزامنة ابدأها من جديد أو اربط هذا الجهاز بكود.
+          </span>
+          <button class="btn btn-ghost" onClick={() => (syncEnded.value = false)}>
+            حسنًا
+          </button>
+        </div>
+      )}
       <p class="sync-intro">
         <Icon name="info" size={18} />
         <span>
@@ -217,8 +230,8 @@ function Linked({ st, ask }: { st: SyncState; ask: Ask }) {
       title: 'حذف نسختك من الخادم؟',
       body: (
         <p>
-          تُحذف النسخة المشفّرة من الخادم وتتوقف المزامنة على هذا الجهاز، ويبقى التقدّم على كل جهاز كما هو. إن بقيت أجهزة أخرى
-          مرتبطة فسترفع نسختها من جديد عند مزامنتها التالية، فأوقف المزامنة عليها أيضًا.
+          تُحذف النسخة المشفّرة من الخادم وتتوقف المزامنة على هذا الجهاز، ثم على أجهزتك الأخرى المرتبطة عند مزامنتها التالية.
+          ويبقى التقدّم على كل جهاز كما هو.
         </p>
       ),
       confirm: 'حذف من الخادم',
