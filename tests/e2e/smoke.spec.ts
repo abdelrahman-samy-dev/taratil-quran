@@ -808,6 +808,22 @@ test.describe('معاني الكلمات', () => {
     await expect(sheet.getByRole('link', { name: 'الموسوعة القرآنية' })).toHaveAttribute('href', 'https://quranpedia.net');
   });
 
+  test('a word only Ibn Qutayba explains shows his meaning, under his book\'s name', async ({ page }) => {
+    await page.goto('/mushaf/529');
+    const pg = page.locator('.mp-page[data-page="529"]');
+    await expect(pg).toHaveClass(/ready/, { timeout: 30_000 });
+    const vi = await pg.locator('.mp-ayat li').evaluateAll((lis) => lis.findIndex((li) => li.textContent!.trim().endsWith('﴿١٦﴾')));
+    expect(vi).toBeGreaterThanOrEqual(0);
+    // «وَنُذُرِ», the last word of 54:16, in the refrain «فكيف كان عذابي ونذر».
+    await pg.locator(`.mp-lines [data-v="${vi}"][data-w="-1"]`).click();
+    const sheet = page.getByRole('dialog', { name: /سورة القمر · الآية ١٦/ });
+    const hit = sheet.locator('.gh-hit');
+    await expect(hit).toContainText('جمع نذير', { timeout: 15_000 });
+    await expect(hit.locator('.gh-book')).toHaveText('غريب ابن قتيبة');
+    // Its text, at a pinned commit.
+    await expect(sheet.getByRole('link', { name: 'OpenITI' })).toHaveAttribute('href', /^https:\/\/github\.com\/OpenITI\/0300AH\/blob\/[0-9a-f]{40}\//);
+  });
+
   test('search finds a word\'s meaning, and its link opens the tafsir with the meanings open', async ({ page }) => {
     await page.goto('/search?q=' + encodeURIComponent('غساق'));
     const section = page.getByRole('region', { name: 'معاني الكلمات' });

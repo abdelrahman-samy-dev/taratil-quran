@@ -1,4 +1,4 @@
-import { BOOK_SHORT, entryWords, type GharibEntry } from '../../quran/gharib';
+import { BOOK_SHORT, CC_BY_NC_SA, entryWords, type GharibEntry, QUTAYBA_SOURCE } from '../../quran/gharib';
 import './gharib.css';
 
 /** A meaning's text, its quotations of the Quran (﴿…﴾) in the mushaf's script. */
@@ -25,7 +25,7 @@ interface Props {
 }
 
 /**
- * Words of an ayah and their meanings. A word both books explain is shown once, with
+ * Words of an ayah and their meanings. A word two books explain is shown once, with
  * each book's meaning under it.
  */
 export function GharibList({ verse, entries }: Props) {
@@ -55,9 +55,17 @@ export function GharibList({ verse, entries }: Props) {
 export function GharibCredit() {
   return (
     <p class="gh-credit">
-      من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» للسجستاني، بنص{' '}
+      من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» للسجستاني بنص{' '}
       <a href="https://quranpedia.net" target="_blank" rel="noopener noreferrer">
         الموسوعة القرآنية
+      </a>
+      ، و«تفسير غريب القرآن» لابن قتيبة بتحقيق أحمد صقر بنص{' '}
+      <a href={QUTAYBA_SOURCE} target="_blank" rel="noopener noreferrer">
+        OpenITI
+      </a>{' '}
+      برخصة{' '}
+      <a href={CC_BY_NC_SA} target="_blank" rel="noopener noreferrer">
+        <bdi>CC BY-NC-SA 4.0</bdi>
       </a>
       .
     </p>

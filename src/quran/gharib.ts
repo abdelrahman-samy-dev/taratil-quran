@@ -3,26 +3,34 @@ import type { MushafPageData } from './data';
 
 /**
  * «معاني الكلمات»: the meanings of the uncommon words of an ayah, from al-Tibyan (Ibn al-Haim)
- * and Nuzhat al-Qulub (al-Sijistani), in Quranpedia's text (scripts/build-gharib.mjs).
- * An entry covers the words from…to of the ayah, counted in our Hafs text (quran/text).
+ * and Nuzhat al-Qulub (al-Sijistani) in Quranpedia's text, and Ibn Qutayba's Tafsir Gharib
+ * al-Quran in OpenITI's (scripts/build-gharib.mjs). An entry covers the words from…to of
+ * the ayah, counted in our Hafs text (quran/text).
  */
-export type GharibEntry = [ayah: number, from: number, to: number, book: 0 | 1, meaning: string];
+export type GharibBook = 0 | 1 | 2;
+export type GharibEntry = [ayah: number, from: number, to: number, book: GharibBook, meaning: string];
 
 /** One row of the search file: the words are written out, so search needs no other file. */
-export type GharibRow = [surah: number, ayah: number, words: string, book: 0 | 1, meaning: string];
+export type GharibRow = [surah: number, ayah: number, words: string, book: GharibBook, meaning: string];
 
 export interface GharibIndex {
+  /** Where books 0 and 1 come from (Quranpedia); book 2 names its own source. */
   source: string;
   url: string;
   version: { meanings: string; nuzha: string };
-  books: { name: string; author: string; died: number }[];
+  books: { name: string; author: string; died: number; editor?: string; source?: string; url?: string; license?: string }[];
   /** Entries per surah (index 0 = surah 1). */
   n: number[];
   /** Ayat whose words the mushaf page splits otherwise: the text words [from, to] under each page word. */
   align: Record<string, [number, number][]>;
 }
 
-export const BOOK_SHORT = ['التبيان', 'نزهة القلوب'] as const;
+export const BOOK_SHORT = ['التبيان', 'نزهة القلوب', 'غريب ابن قتيبة'] as const;
+
+/** Ibn Qutayba's text (book 2): the OpenITI file the build reads, and its licence. */
+export const QUTAYBA_SOURCE =
+  'https://github.com/OpenITI/0300AH/blob/fd63638f690c1989966d9cc7612145fca19d878b/data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.GharibQuran/0276IbnQutaybaDinawari.GharibQuran.Shamela0003259-ara1';
+export const CC_BY_NC_SA = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar';
 
 export const gharibIndex = () => fetchJSON<GharibIndex>('/data/gharib/index.json');
 export const gharibSurah = (s: number) => fetchJSON<GharibEntry[]>(`/data/gharib/${s}.json`);

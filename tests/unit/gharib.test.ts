@@ -4,12 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { chapters, type MushafPageData } from '../../src/quran/data';
 import {
   ayahEntries,
+  BOOK_SHORT,
   entriesOn,
   entryWords,
   type GharibEntry,
   type GharibIndex,
   type GharibRow,
   gharibWords,
+  QUTAYBA_SOURCE,
   searchGharib,
   tappedWords,
   textWordsOf,
@@ -36,7 +38,7 @@ describe('the meanings', () => {
         const at = `${s}:${a} ${from}-${to}`;
         expect(a >= 1 && a <= chapters[i].verses, at).toBe(true);
         expect(0 <= from && from <= to && to < gharibWords(verse(s, a)).length, at).toBe(true);
-        expect([0, 1], at).toContain(book);
+        expect([0, 1, 2], at).toContain(book);
         expect(a > prev[0] || (a === prev[0] && from >= prev[1]), at).toBe(true);
         prev = [a, from];
         expect(meaning.trim().length, at).toBeGreaterThan(1);
@@ -48,23 +50,64 @@ describe('the meanings', () => {
     });
   });
 
-  it('cover most of the Quran, with the source and its versions', () => {
+  it('cover most of the Quran, with the sources and their versions', () => {
     const total = ix.n.reduce((x, y) => x + y, 0);
-    expect(total).toBeGreaterThan(2900);
-    expect(new Set(lists.flatMap((l, i) => l.map((e) => `${i + 1}:${e[0]}`))).size).toBeGreaterThan(2000);
+    expect(total).toBeGreaterThan(4500);
+    expect(new Set(lists.flatMap((l, i) => l.map((e) => `${i + 1}:${e[0]}`))).size).toBeGreaterThan(2850);
     expect(ix.url).toBe('https://quranpedia.net');
     expect(ix.version.meanings).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(ix.version.nuzha).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(ix.books.map((b) => b.author)).toEqual(['ابن الهائم', 'أبو بكر السجستاني']);
+    expect(ix.books.map((b) => b.author)).toEqual(['ابن الهائم', 'أبو بكر السجستاني', 'ابن قتيبة']);
+    // Ibn Qutayba's text is OpenITI's, at the commit the app links to.
+    expect(ix.books[2]).toMatchObject({ source: 'OpenITI', url: QUTAYBA_SOURCE, license: 'CC BY-NC-SA 4.0', editor: 'أحمد صقر' });
+    expect(QUTAYBA_SOURCE).toMatch(/\/OpenITI\/0300AH\/blob\/[0-9a-f]{40}\//);
+    expect(BOOK_SHORT).toHaveLength(ix.books.length);
+  });
+
+  it('Ibn Qutayba only fills words the other two books leave out', () => {
+    let n = 0;
+    lists.forEach((list, i) => {
+      for (const e of list) {
+        if (e[3] !== 2) continue;
+        n++;
+        const at = `${i + 1}:${e[0]} ${e[1]}-${e[2]}`;
+        expect(list.some((x) => x[3] < 2 && x[0] === e[0] && x[1] <= e[2] && e[1] <= x[2]), at).toBe(false);
+        // The OpenITI marks are gone: braces became ﴿…﴾, footnote numbers and page marks dropped.
+        expect(e[4], at).not.toMatch(/[{}~#|]|PageV|\(\d+\)|[A-Za-z0-9]/);
+        expect(e[4].split('[').length, at).toBe(e[4].split(']').length);
+        expect(e[4].split('﴿').length, at).toBe(e[4].split('﴾').length);
+        // A meaning that only points to the author's other book is not kept.
+        expect(e[4], at).not.toMatch(/^(?:وهذا |قد )?(?:مفسر|مبين|ذكرناه)/);
+      }
+    });
+    expect(n).toBeGreaterThan(1400);
+  });
+
+  it('Ibn Qutayba: a refrain on each of its places, and the mended typos', () => {
+    const on = (s: number, a: number) => ayahEntries(lists[s - 1], a).filter((e) => e[3] === 2);
+    // 54:16, 18, 21, 30: «فكيف كان عذابي ونذر», given once with all four places.
+    for (const a of [16, 18, 21, 30]) {
+      expect(on(54, a).map((e) => entryWords(verse(54, a), e[1], e[2]))).toContain('فَكَيۡفَ كَانَ عَذَابِي وَنُذُرِ');
+    }
+    // 19:11: «أي صلوا» (the OpenITI text has «صلو»).
+    expect(on(19, 11).map((e) => e[4]).join(' ')).toContain('أي صلوا ﴿بكرة وعشيا﴾');
+    // 54:54: a verse with «ما وراءها» (the OpenITI text has «ماوراءها»).
+    expect(on(54, 54).map((e) => e[4]).join(' ')).toContain('من دونها ما وراءها');
   });
 
   it('are all in the search file, with their words written out', () => {
     expect(rows).toHaveLength(ix.n.reduce((x, y) => x + y, 0));
-    const at = new Map(lists.flatMap((l, i) => l.map((e) => [`${i + 1}:${e[0]}:${e[3]}:${e[4]}`, e] as const)));
+    // Two words of an ayah may have the same meaning («كرها» twice in 46:15: «أي مشقة»).
+    const at = new Map<string, GharibEntry[]>();
+    lists.forEach((l, i) =>
+      l.forEach((e) => {
+        const k = `${i + 1}:${e[0]}:${e[3]}:${e[4]}`;
+        at.set(k, [...(at.get(k) ?? []), e]);
+      }),
+    );
     for (const [s, a, words, book, meaning] of rows) {
-      const e = at.get(`${s}:${a}:${book}:${meaning}`);
-      expect(e, `${s}:${a} ${words}`).toBeDefined();
-      expect(withoutPauses(words)).toBe(entryWords(verse(s, a), e![1], e![2]));
+      const es = at.get(`${s}:${a}:${book}:${meaning}`) ?? [];
+      expect(es.map((e) => entryWords(verse(s, a), e[1], e[2])), `${s}:${a} ${words}`).toContain(withoutPauses(words));
     }
   });
 

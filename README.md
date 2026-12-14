@@ -55,7 +55,7 @@
 - تسعة تفاسير: الميسر، السعدي، الجلالين، ابن كثير، الوسيط، البغوي، القرطبي، الطبري، والتحرير والتنوير. والآية التي لا نص لها في الكتاب المختار يظهر تحتها التفسير الميسر.
 - **ترجمة معاني القرآن** بست عشرة لغة، منها الإنجليزية والفرنسية والأردية والإندونيسية والتركية، ومعها «المختصر في التفسير» وتفسير ابن كثير بالإنجليزية.
 - تكبير خط الآيات وتصغيره، ولكل آية أزرار للاستماع منها وفتحها في المصحف ونسخها ومشاركتها.
-- **معاني الكلمات:** المس كلمة غريبة في المصحف ليظهر معناها، من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» للسجستاني (أكثر من ٣٠٠٠ كلمة في أكثر من ٢١٠٠ آية). وتظهر معاني كلمات كل آية في التفسير، ويبحث فيها البحث.
+- **معاني الكلمات:** المس كلمة غريبة في المصحف ليظهر معناها، من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» للسجستاني و«تفسير غريب القرآن» لابن قتيبة (أكثر من ٤٦٠٠ كلمة في أكثر من ٢٩٠٠ آية). وتظهر معاني كلمات كل آية في التفسير، ويبحث فيها البحث.
 - **وضع التسميع:** تُخفى الآيات، وتكشف كل آية بلمسة بعد أن تسمّعها، مع خيار إظهار الكلمة الأولى من كل آية.
 - **التسميع على أكثر من سورة:** تختار سورة البداية وسورة النهاية (أو جزء عمّ أو جزء تبارك بلمسة)، بالترتيب من أول المصحف أو من آخره، فتُعرض الآيات مخفية وتنتقل من السورة إلى التي تليها مع عدّاد للنطاق كله. ويحفظ التطبيق موضعك، فتكمل التسميع من حيث توقفت.
 - **البحث في القرآن** بالكلمة أو باسم السورة أو رقم الآية (مثل ٢:٢٥٥). يجد الكلمة بإملائها المعتاد وبرسم المصحف («ءامنوا» و«آمنوا»)، ويعرض صيغها الأخرى («الصبر» ثم «الصابرين» و«اصبروا»)، ومعه معاني الكلمات المطابقة.
@@ -110,6 +110,7 @@
 - التلاوات ومواضع الآيات والإذاعات: [mp3quran.net](https://mp3quran.net).
 - التفاسير والترجمات: [alquran.cloud](https://alquran.cloud) و[spa5k/tafsir_api](https://github.com/spa5k/tafsir_api) (نصوص Quran.com).
 - معاني الكلمات من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» لأبي بكر السجستاني: [الموسوعة القرآنية Quranpedia.net](https://quranpedia.net)، بيانات معاني الكلمات بإصدار 2026-12-12 وكتاب «نزهة القلوب» بإصدار 2026-08-10. يُبنى بـ `node scripts/build-gharib.mjs`، وكل معنى يُربط بكلماته في نص المصحف.
+- معاني الكلمات من «تفسير غريب القرآن» لابن قتيبة (بتحقيق أحمد صقر)، لما لم يفسّره الكتابان السابقان: [OpenITI](https://github.com/OpenITI/0300AH/blob/fd63638f690c1989966d9cc7612145fca19d878b/data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.GharibQuran/0276IbnQutaybaDinawari.GharibQuran.Shamela0003259-ara1) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar))، والنص مثبت على إيداع محدد في المستودع. ويُصحَّح فيه قبل البناء عدد قليل من أخطاء الكتابة، كل واحد منها مذكور في السكربت مع سببه.
 - الأحاديث: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api).
 - شرح الأحاديث: [موسوعة الأحاديث النبوية](https://hadeethenc.com/ar/home) (HadeethEnc.com)، الإصدار 1.8.0 بتاريخ 2026-10-14، منشور كما هو دون تعديل حسب شروط الموسوعة. يُبنى بـ `node scripts/build-sharh.mjs`، ويُربط كل شرح بأحاديث الكتب بمطابقة النص (`--check` يعرض أضعف الروابط لمراجعتها).
 - قصص الأنبياء («البداية والنهاية» بتحقيق عبد الله التركي، دار هجر) و«الفصول في السيرة» (بتحقيق الخطراوي ومستو) لابن كثير: [OpenITI](https://github.com/OpenITI/0775AH/tree/master/data/0774IbnKathir) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)). يُبنى بـ `node scripts/build-seerah.mjs`، وكل آية مقتبسة يُبحث عنها في نص المصحف فتُعرض بكلماته مع موضعها (`--check` يعرض ما لم يُطابق).
@@ -170,7 +171,7 @@ npm run build        # production build in dist/
 npm run e2e          # browser tests against the production build
 npm run data:quran   # regenerate Quran data from the Quran.com API (not needed at runtime)
 node scripts/build-mushaf-1405.mjs   # the 1405 print's pages, after data:quran
-node scripts/build-gharib.mjs        # word meanings (Quranpedia dumps)
+node scripts/build-gharib.mjs        # word meanings (Quranpedia dumps, OpenITI)
 node scripts/build-sharh.mjs         # hadith explanations (HadeethEnc)
 node scripts/build-seerah.mjs        # prophets' stories and seerah (OpenITI)
 npm run icons        # regenerate app icons and the social preview from public/icons/icon.svg
