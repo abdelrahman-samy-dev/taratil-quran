@@ -664,6 +664,9 @@ input[type='range']::-moz-range-thumb {
 
 .empty-title {
   font-weight: 700;
+  /* The same look as a <p> when it is the 404's h1. */
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .skeleton-block {

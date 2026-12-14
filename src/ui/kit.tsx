@@ -131,13 +131,25 @@ export function Switch({
   );
 }
 
-export function Empty({ icon = 'info', title, children }: { icon?: IconName; title: string; children?: ComponentChildren }) {
+/** A page that is only this message (the 404) passes `heading`, so its title is the page's h1. */
+export function Empty({
+  icon = 'info',
+  title,
+  heading,
+  children,
+}: {
+  icon?: IconName;
+  title: string;
+  heading?: boolean;
+  children?: ComponentChildren;
+}) {
+  const Title = heading ? 'h1' : 'p';
   return (
     <div class="empty">
       <span class="empty-icon">
         <Icon name={icon} size={28} />
       </span>
-      <p class="empty-title">{title}</p>
+      <Title class="empty-title">{title}</Title>
       {children && <div class="empty-body">{children}</div>}
     </div>
   );

@@ -358,7 +358,8 @@ export default function MushafPage() {
   const c = chapterAtPage(first);
   // The tab names the page in the address (on a two-page spread that may be the left one).
   const here = shown.value.includes(page.value) ? page.value : first;
-  usePageTitle(`سورة ${chapterAtPage(here).ar}، صفحة ${arNum(here)}`);
+  const heading = `سورة ${chapterAtPage(here).ar}، صفحة ${arNum(here)}`;
+  usePageTitle(heading);
   const juz = juzAtPage(first);
   const quarter = quarterAtPage(first);
   const hizbLabel = !hafs
@@ -404,6 +405,8 @@ export default function MushafPage() {
 
   return (
     <div class={`mushaf mp-tone tone-${prefs.value.mushafTone}${chrome.value ? '' : ' chrome-off'}`}>
+      {/* The page itself is the content; its heading is for screen readers. */}
+      <h1 class="sr-only">{heading}</h1>
       <header class="mushaf-bar">
         <button class="mushaf-title" onClick={() => (indexOpen.value = true)} title="فهرس المصحف" aria-haspopup="dialog">
           <span class="mushaf-head">

@@ -1079,4 +1079,13 @@ test.describe('review fixes (December 2026)', () => {
     await expect(meta).toContainText('الجزء ٢٧، الحزب');
     expect(await meta.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   });
+
+  test('the 404 and the mushaf each have one main heading for screen readers', async ({ page }) => {
+    await page.goto('/nope');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText('الصفحة غير موجودة');
+    await page.goto('/mushaf/50');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText('سورة آل عمران، صفحة ٥٠');
+  });
 });

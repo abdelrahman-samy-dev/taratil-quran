@@ -5,7 +5,7 @@ import { Empty } from '../ui/kit';
 export function NotFound() {
   usePageTitle('الصفحة غير موجودة');
   return (
-    <Empty icon="info" title="الصفحة غير موجودة">
+    <Empty icon="info" title="الصفحة غير موجودة" heading>
       <a class="btn" href="/">
         العودة للرئيسية
       </a>
