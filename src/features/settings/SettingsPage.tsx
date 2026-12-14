@@ -6,6 +6,7 @@ import { RECITER_PHOTOS } from '../../data/photos';
 import { arNum } from '../../lib/arabic';
 import { hijriDate, timeOfDay } from '../../lib/format';
 import { RIWAYAT, riwayaEdition } from '../../quran/data';
+import { CC_BY_NC_SA, QUTAYBA_SOURCE } from '../../quran/gharib';
 import { edition, EDITION_HINT, EDITIONS } from '../../quran/layout';
 import { DEFAULT_PREFS, prefs, setPref, type MushafEdition, type MushafTone, type Riwaya, type Shape, type Theme } from '../../state/prefs';
 import { Icon, type IconName } from '../../ui/Icon';
@@ -467,6 +468,19 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
       <a href="https://quranpedia.net" target="_blank" rel="noopener noreferrer">
         الموسوعة القرآنية Quranpedia.net
       </a>
+    ),
+  },
+  {
+    what: 'معاني الكلمات من «تفسير غريب القرآن» لابن قتيبة (بتحقيق أحمد صقر)',
+    who: (
+      <span class="set-credit-links">
+        <a href={QUTAYBA_SOURCE} target="_blank" rel="noopener noreferrer">
+          OpenITI
+        </a>
+        <a href={CC_BY_NC_SA} target="_blank" rel="noopener noreferrer">
+          <bdi>CC BY-NC-SA 4.0</bdi>
+        </a>
+      </span>
     ),
   },
   {

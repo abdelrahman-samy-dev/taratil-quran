@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds «غريب القرآن»: the meanings of the uncommon words of each ayah, from two
+ * Builds «غريب القرآن»: the meanings of the uncommon words of each ayah, from three
  * classical books, tied to the words they explain:
  *   public/data/gharib/{1..114}.json   [ayah, from, to, book, meaning][]  (word indices in quran/text)
  *   public/data/gharib/index.json      { source, url, version, books, n: entries per surah, align }
@@ -11,25 +11,36 @@
  * [from, to] of each word on the page, so a tap on the page finds its meaning.
  *   node scripts/build-gharib.mjs
  *
- * Books (classical, no rights claimed on them; the digital text is Quranpedia's):
+ * Books (classical, no rights claimed on them):
  *   0  «التبيان في تفسير غريب القرآن» — ابن الهائم (ت ٨١٥ هـ), from Quranpedia's meanings
  *      dump (each ayah's words with their meaning).
  *   1  «نزهة القلوب» — أبو بكر السجستاني (ت ٣٣٠ هـ), from Quranpedia's book dump. Ibn al-Haim
  *      built his book on it (his «زه» marks its passages), so it only fills words
  *      al-Tibyan leaves out.
+ *   2  «تفسير غريب القرآن» — ابن قتيبة الدينوري (ت ٢٧٦ هـ), from the OpenITI corpus: the
+ *      Shamela text of the edition by أحمد صقر, at a pinned commit (QUTAYBA below). It only
+ *      fills words neither book above explains.
  * Left out on purpose: Makhlouf's «كلمات القرآن» and al-Khudayri's «السراج» (rights
- * held by their heirs and publisher), and Quranpedia's «تذكرة الأريب» (its digital
- * text has too many typing errors to show as the Quran's explanation).
+ * held by their heirs and publisher); «تذكرة الأريب» of Ibn al-Jawzi (its digital texts,
+ * Quranpedia's and OpenITI's alike, drop hamzas and have too many typing errors to show
+ * as the Quran's explanation); Zayd ibn Ali's «غريب القرآن» and Abu Ubayda's «مجاز القرآن»
+ * in Quranpedia's text (many typing errors in a sample, and the Majaz is mostly grammar);
+ * Abu Hayyan's «تحفة الأريب» (in alphabetical order: most words cannot be tied to one ayah).
  *
- * Source: https://quranpedia.net/dumps. Licence (in each dump's `license`): free inside apps
- * and websites; republishing the data as a downloadable dataset (as this repository does)
- * requires crediting Quranpedia.net with a link and the dump's version, which index.json,
- * the app and the README give.
+ * Sources and licences:
+ *   - https://quranpedia.net/dumps (books 0 and 1). Licence (in each dump's `license`): free
+ *     inside apps and websites; republishing the data as a downloadable dataset (as this
+ *     repository does) requires crediting Quranpedia.net with a link and the dump's
+ *     version, which index.json, the app and the README give.
+ *   - OpenITI (book 2), CC BY-NC-SA 4.0: the app and the README credit the book, its editor,
+ *     OpenITI and the licence, and index.json names the file and commit.
  *
  * Every entry is placed on the words it explains in our Hafs text (the same words as
  * the mushaf glyphs, see quran/text). The book quotes the words in plain spelling, so
  * they are compared by consonants only; an entry that is not found in its own ayah is
- * dropped (the dumps misplace some), never moved.
+ * dropped (the dumps misplace some), never moved. (Ibn Qutayba's edition numbers a few
+ * ayat one to three off ours: a quotation that is surely the Quran's is looked for in
+ * the nearest ayat too, see qutaybaPlace.)
  */
 import { gunzipSync } from 'node:zlib';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -41,6 +52,31 @@ const DUMPS = 'https://quranpedia.net/dumps';
 const OUT = join(ROOT, 'public/data/gharib');
 const TIBYAN = 327; // book id in meanings.json
 const NUZHA = 27760; // tafsir-book dump id
+const QUTAYBA = {
+  commit: 'fd63638f690c1989966d9cc7612145fca19d878b', // OpenITI/0300AH
+  file: 'data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.GharibQuran/0276IbnQutaybaDinawari.GharibQuran.Shamela0003259-ara1',
+};
+const QUTAYBA_RAW = `https://raw.githubusercontent.com/OpenITI/0300AH/${QUTAYBA.commit}/${QUTAYBA.file}`;
+const QUTAYBA_PAGE = `https://github.com/OpenITI/0300AH/blob/${QUTAYBA.commit}/${QUTAYBA.file}`;
+
+/**
+ * Typing slips in the OpenITI text of Ibn Qutayba, mended before it is read: [the text,
+ * the mended text, why]. Found by comparing its words with the book's other digitization
+ * (the edition of سعيد اللحام, OpenITI Shamela0023621 and Quranpedia's book 341), which
+ * has the mended reading — all but the last, which both have.
+ */
+const QUTAYBA_FIXES = [
+  ['لا يحلمنكم بغض قوم', 'لا يحملنكم بغض قوم', '5:2 «ولا يجرمنكم»: two letters swapped'],
+  ['غير مثلا لأنقس', 'غير مثل الأنقس', '6:7, a verse: the alif went over the space (the next line: «أراد: غير مثل النقس»)'],
+  ['ويقال: نزع بيننا: إذا أفسد', 'ويقال: نزغ بيننا: إذا أفسد', '7:200 «ينزغنك»: غين typed as عين'],
+  ['القوم كانوا أنجيه ... واصطربت', 'القوم كانوا أنجيه ... واضطربت', '12:80, a verse: ضاد typed as صاد'],
+  ['أي صلو {بكرة وعشيا}', 'أي صلوا {بكرة وعشيا}', '19:11 «سبحوا»: the final alif dropped'],
+  ['لأنه يقاله له يوم', 'لأنه يقال له يوم', '30:27: a stray ه'],
+  ['القوس: الذارع؛', 'القوس: الذراع؛', '53:9: two letters swapped (the same line: «قدر ذراعين»)'],
+  ['يقال: ضرت في الحكم', 'يقال: ضزت في الحكم', '53:22 «ضيزى» (ضاز يضيز): زاي typed as راء'],
+  ['من دونها ماوراءها', 'من دونها ما وراءها', '54:54, a verse: the space between two words lost'],
+  ['و"والوجد": المقدرة', 'و"الوجد": المقدرة', '65:6 «وجدكم»: the و written twice (in both digitizations)'],
+];
 
 async function dump(name) {
   const res = await fetch(`${DUMPS}/${name}`);
@@ -338,6 +374,183 @@ function nuzha(book, texts) {
   return out;
 }
 
+/** Ibn Qutayba's names of the surahs that differ from ours (src/data/chapters.json). */
+const QUTAYBA_SURAHS = { الحمد: 1, 'بني إسرائيل': 17, المؤمن: 40, الدهر: 76, الانشراح: 94, اللهب: 111 };
+
+/** A paragraph that opens with a quotation: «{…}», «و (…)», «وقوله: {…}», «ثم قال: {…}», «[قوله: {…}». */
+const QUOTE_LEAD = /^\[?\s*(?:و\s*)?(?:(?:و?قوله|ثم قال|وقال|قال|وكذلك(?:\s+قوله)?|وكذا)(?:\s+(?:تعالى|عز وجل|جل وعز|سبحانه))?\s*:?\s*)?(?:\{([^{}]+)\}|\(([^()]+)\))\s*/;
+/** A second headword inside a paragraph: «… و (الوابل) : أشد المطر». */
+const QUOTE_MID = /(?<=^|\s)و\s*(?:\{([^{}]+)\}|\(([^()]+)\))\s*:/g;
+/** A meaning that only points to the author's «تأويل مشكل القرآن» or to an earlier place explains nothing here. */
+const POINTER = /^(?:وهذا |هذا |وقد |قد )?(?:مفسر|مبين|مبينة|ذكرناه|ذكرته|ذكرتها|بينت معنى هذه الآية)(?:\s+(?:فيما تقدم|في\s.*))?\.?$/;
+/**
+ * Not a meaning but the quotation run on: «{ورحمة} لكم», «{وهم لا يشعرون} بها», and a
+ * particle glossed by one word («{في} خلق {السماوات والأرض}»).
+ */
+const RUN_ON = /^(?:لكم|لهم|له|لها|به|بها|بهم|عليه|عليها|عليهم|منه|منها|فيه|فيها)\.?$/;
+
+/**
+ * The edition's square brackets mark words its editor added; a few lost their partner in
+ * the digital text («{فليملل وليه بالعدل} أي] : ولي الحق»): those are dropped.
+ */
+function unbracket(s) {
+  const drop = new Set();
+  const open = [];
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '[') open.push(i);
+    else if (s[i] === ']') {
+      if (open.length) open.pop();
+      else drop.add(i);
+    }
+  }
+  for (const i of open) drop.add(i);
+  return s
+    .split('')
+    .filter((_, i) => !drop.has(i))
+    .join('');
+}
+
+/** «الصيب» for «كَصَيِّبٖ»: Ibn Qutayba often names a word with the article the ayah has not. */
+const noArticle = (h) => h.replace(/^(و?)ال(?=\S{2,})/, '$1');
+
+/** Where `head` is in the given ayat of the surah, as or without the article: { ayah, at } or null. */
+function qutaybaFind(texts, surah, ayat, head) {
+  for (const h of new Set([head, noArticle(head)])) {
+    for (const a of ayat) {
+      const v = texts[surah][a - 1];
+      const at = v ? locate(words(v), h) : null;
+      if (at) return { ayah: a, at };
+    }
+  }
+  return null;
+}
+
+/**
+ * The ayah and words a headword quotes. The book heads its entries with ayah numbers; a
+ * few are one to three off ours (or a group's paragraphs run on into the next ayat), so
+ * a quotation in braces, the edition's mark of the Quran's words, is looked for in the
+ * nearest ayat too, and so is a quotation of several words in parentheses. A single word
+ * in parentheses may be the author's own («(أحدهما)»), so it must be in the numbered ayat
+ * themselves. A quotation over several ayat («فجعلناهن أبكارا * عربا أترابا») explains
+ * its last words.
+ */
+function qutaybaPlace(texts, surah, ayat, head, braced) {
+  const h = head
+    .split('*')
+    .pop()
+    .replace(/\[[^\]]*\]/g, ' ')
+    .trim();
+  if (!h) return null;
+  const here = qutaybaFind(texts, surah, ayat, h);
+  if (here || !(braced || /\s/.test(h))) return here;
+  const lo = Math.min(...ayat);
+  const hi = Math.max(...ayat);
+  for (let d = 1; d <= 3; d++) {
+    const near = qutaybaFind(texts, surah, [hi + d, lo - d].filter((a) => a >= 1 && a <= texts[surah].length), h);
+    if (near) return { ...near, near: true };
+  }
+  return null;
+}
+
+/**
+ * Ibn Qutayba, «تفسير غريب القرآن», OpenITI mARkdown: «### | سورة البقرة» and «### | 7- »
+ * (or «17-18- ») head each surah and ayah; «# » starts a paragraph and «~~» runs one on;
+ * «PageV01P038» and «ms014» mark pages. A paragraph may begin with its own ayah numbers
+ * («# 6 و7- {ذو مرة}»; a refrain with all its places: «# 16، 18، 21، 30- {فكيف كان عذابي
+ * ونذر}»). The quoted words are in braces (the Quran's words) or parentheses, followed by
+ * the meaning; a paragraph with no quotation of its ayah (more on the word, a verse of
+ * poetry, another ayah quoted) runs on the meaning before it. The author's introduction
+ * and his chapters on the Names and on words that recur come before the surahs and are
+ * left out, as is the closing narration after the last surah.
+ */
+function qutayba(raw, texts) {
+  const lines = raw.split(/\r?\n/);
+  const start = lines.findIndex((l) => /^### \| سورة الحمد/.test(l));
+  check(start > 0, 'Ibn Qutayba: no «سورة الحمد»');
+  const blocks = []; // { surah, ayat, all, paras }
+  let surah = 0;
+  let block = null;
+  for (const line of lines.slice(start)) {
+    // Page marks, and the footnote numbers (the edition's footnotes are not in the text).
+    const l = line.replace(/PageV\d+P\d+|\bms\d+\b|\(\s*\d+\s*\)/g, ' ').trimEnd();
+    let m;
+    if ((m = /^### \| سورة (.+)$/.exec(l))) {
+      const name = m[1].trim();
+      const s = QUTAYBA_SURAHS[name] ?? SURAH_NAMES.findIndex((n, i) => i >= surah && light(n) === light(name)) + 1;
+      check(s > surah, `Ibn Qutayba: surah «${name}» after ${surah}`);
+      surah = s;
+      block = null;
+    } else if ((m = /^### \| ([0-9][0-9\s-]*)$/.exec(l))) {
+      const ns = m[1].split('-').map(Number).filter(Boolean);
+      const ayat = [];
+      for (let a = Math.min(...ns); a <= Math.max(...ns); a++) ayat.push(a);
+      blocks.push((block = { surah, ayat, all: false, paras: [] }));
+    } else if (/^###/.test(l)) block = null;
+    else if (!block) continue;
+    else if (surah === 114 && /^# (?:\(قال أبو محمد\)|والحمد لله وحده)/.test(l)) break;
+    else if ((m = /^# (\d+(?:\s*[و،]\s*\d+)*)\s*-?\s*(?=[{(])/.exec(l))) {
+      blocks.push((block = { surah, ayat: m[1].split(/\s*[و،]\s*/).map(Number), all: true, paras: [l.slice(m[0].length)] }));
+    } else if (l.startsWith('# ') || (l.startsWith('~~') && !block.paras.length)) block.paras.push(l.slice(2));
+    else if (l.startsWith('~~')) block.paras[block.paras.length - 1] += ` ${l.slice(2)}`;
+  }
+  check(surah === 114, 'Ibn Qutayba: the surahs did not all come');
+
+  const out = [];
+  const stats = { quoted: 0, placed: 0, near: 0 };
+  for (const b of blocks) {
+    let cur = null;
+    for (const p of b.paras) {
+      const m = QUOTE_LEAD.exec(p);
+      const head = m && (m[1] ?? m[2]).trim();
+      // A refrain the paragraph numbers with all its ayat goes on each of them that has it.
+      const places = !m
+        ? []
+        : b.all && b.ayat.length > 1
+          ? b.ayat.map((a) => qutaybaPlace(texts, b.surah, [a], head, false)).filter(Boolean)
+          : [qutaybaPlace(texts, b.surah, b.ayat, head, m[1] !== undefined)].filter(Boolean);
+      if (m && m[1] !== undefined) stats.quoted++;
+      if (places.length) {
+        if (m[1] !== undefined) stats.placed++;
+        if (places[0].near) stats.near++;
+        // «[{فما وهنوا} أي ضعفوا]»: the editor's brackets stay round what is left of them.
+        const body = p.slice(m[0].length);
+        out.push((cur = { surah: b.surah, places, text: head, body: m[0].startsWith('[') ? `[${body.replace(/^[\s؛:،]+/, '')}` : body }));
+      } else if (cur) cur.body += ` ${p}`;
+    }
+  }
+
+  // Split «… و (الوابل) : أشد المطر» off as its own entry when the word is in the ayah.
+  const entries = [];
+  for (const e of out) {
+    let from = 0;
+    let cur = e;
+    for (const m of e.body.matchAll(QUOTE_MID)) {
+      const head = (m[1] ?? m[2]).trim();
+      if (e.places.length > 1 || light(head) === light(cur.text)) continue;
+      const at = qutaybaFind(texts, e.surah, [e.places[0].ayah], head);
+      if (!at) continue;
+      entries.push({ ...cur, body: e.body.slice(from, m.index) });
+      cur = { surah: e.surah, places: [at], text: head };
+      from = m.index + m[0].length;
+    }
+    entries.push({ ...cur, body: e.body.slice(from) });
+  }
+
+  const result = [];
+  for (const e of entries) {
+    const meaning = unbracket(
+      e.body
+        .replace(/\{([^{}]*)\}/g, (_, q) => `﴿${q.replace(/\s+/g, ' ').trim()}﴾`) // the Quran's words, as the other books mark them
+        .replace(/\*\s*\*\s*\*/g, ' ') // section marks
+        .replace(/;/g, '؛')
+        .replace(/,/g, '،') // a few verses are punctuated with Latin marks
+        .replace(/^[\s؛!؟]+/, ''), // «{أفعيينا بالخلق الأول} !؟ أي …»: the quotation's own marks
+    );
+    for (const { ayah, at } of e.places) result.push({ surah: e.surah, ayah, at, text: e.text, meaning });
+  }
+  return { entries: result, stats };
+}
+
 // ---- Build ----------------------------------------------------------------------
 
 const texts = {};
@@ -384,8 +597,16 @@ const nuzhaBook = await dump(`tafsir-book-${NUZHA}.json.gz`);
 const version = meanings.license.version;
 const nuzhaVersion = nuzhaBook.license.version;
 
+const qutaybaRes = await fetch(QUTAYBA_RAW);
+check(qutaybaRes.ok, `Ibn Qutayba: HTTP ${qutaybaRes.status}`);
+let qutaybaText = await qutaybaRes.text();
+for (const [from, to, why] of QUTAYBA_FIXES) {
+  check(qutaybaText.split(from).length === 2, `Ibn Qutayba: «${from}» is not in the text once (${why})`);
+  qutaybaText = qutaybaText.replace(from, to);
+}
+
 const per = Array.from({ length: 115 }, () => []);
-const stats = { tibyan: [0, 0], nuzha: [0, 0, 0] };
+const stats = { tibyan: [0, 0], nuzha: [0, 0, 0], qutayba: [0, 0, 0] };
 /** One meaning per book and word: a second one for the same words joins the first. */
 const add = (s, e) => {
   const same = per[s].find((x) => x[0] === e[0] && x[1] === e[1] && x[2] === e[2] && x[3] === e[3]);
@@ -415,10 +636,28 @@ for (const e of nuzha(nuzhaBook, texts)) {
   add(e.surah, [e.ayah, at[0], at[1], 1, dropXref(e.meaning)]);
 }
 
+const q = qutayba(qutaybaText, texts);
+for (const e of q.entries) {
+  stats.qutayba[0]++;
+  const meaning = dropXref(e.meaning);
+  const particle = skeleton(e.text).length < 2 && !/\s/.test(meaning);
+  if (!meaning || POINTER.test(meaning) || RUN_ON.test(meaning) || particle) continue;
+  stats.qutayba[1]++;
+  const covered = per[e.surah].some(([a, f, t, b]) => b < 2 && a === e.ayah && f <= e.at[1] && e.at[0] <= t);
+  if (covered) continue;
+  stats.qutayba[2]++;
+  add(e.surah, [e.ayah, e.at[0], e.at[1], 2, meaning]);
+}
+
 console.log(`التبيان: ${stats.tibyan[1]} of ${stats.tibyan[0]} placed`);
 console.log(`نزهة القلوب: ${stats.nuzha[1]} of ${stats.nuzha[0]} placed, ${stats.nuzha[2]} on words al-Tibyan leaves out`);
+console.log(
+  `تفسير غريب القرآن: ${q.stats.placed} of ${q.stats.quoted} quotations in braces placed (${q.stats.near} in an ayah next to the numbered one); ` +
+    `${stats.qutayba[1]} entries with a meaning, ${stats.qutayba[2]} on words the other books leave out`,
+);
 check(stats.tibyan[1] / stats.tibyan[0] > 0.95, 'al-Tibyan: fewer than 95% of entries placed');
 check(stats.nuzha[1] / stats.nuzha[0] > 0.85, 'Nuzhat al-Qulub: fewer than 85% of entries placed');
+check(q.stats.placed / q.stats.quoted > 0.95, 'Ibn Qutayba: fewer than 95% of quotations placed');
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -442,10 +681,21 @@ writeFileSync(
     books: [
       { name: 'التبيان في تفسير غريب القرآن', author: 'ابن الهائم', died: 815 },
       { name: 'نزهة القلوب', author: 'أبو بكر السجستاني', died: 330 },
+      {
+        name: 'تفسير غريب القرآن',
+        author: 'ابن قتيبة',
+        died: 276,
+        editor: 'أحمد صقر',
+        source: 'OpenITI',
+        url: QUTAYBA_PAGE,
+        license: 'CC BY-NC-SA 4.0',
+      },
     ],
     n,
     align,
   }),
 );
 writeFileSync(join(OUT, 'search.json'), JSON.stringify(search));
-console.log(`✓ ${n.reduce((x, y) => x + y, 0)} meanings on ${ayat} ayat (Quranpedia ${version} / ${nuzhaVersion})`);
+console.log(
+  `✓ ${n.reduce((x, y) => x + y, 0)} meanings on ${ayat} ayat (Quranpedia ${version} / ${nuzhaVersion}, OpenITI ${QUTAYBA.commit.slice(0, 7)})`,
+);
