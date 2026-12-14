@@ -141,7 +141,7 @@ function TasmeeSetup({ bad, from, to }: { bad: boolean; from: number; to: number
         <p class="tz-preview">
           <Icon name="info" size={18} />
           <span>
-            {countSurahs(parts.length)} · {countAyat(total)}
+            {countSurahs(parts.length)}، {countAyat(total)}
             {parts.length > 1 && (
               <>
                 ، تبدأ بسورة {chapter(first.value).ar} وتنتهي بسورة {chapter(last.value).ar}
@@ -352,7 +352,7 @@ function TasmeeRange({ r, parts }: { r: string; parts: Part[] }) {
         <span class="tf-kicker">تسميع</span>
         <p class="tz-title display">{title}</p>
         <span class="tf-meta">
-          {n > 1 ? `${countSurahs(n)} · ` : ''}
+          {n > 1 ? `${countSurahs(n)}، ` : ''}
           {countAyat(total)}
         </span>
         <a class="chip tz-change" href={setupHref}>

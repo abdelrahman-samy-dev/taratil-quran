@@ -122,7 +122,7 @@ export const ReadCard = memo(function ReadCard({
         <span class="tf-ayah-ref">
           <span class="tf-ayah-no">الآية {arNum(n)}</span>
           <span class="tf-ayah-meta">
-            صفحة {arNum(page)} · الجزء {arNum(juz)}
+            صفحة {arNum(page)}، الجزء {arNum(juz)}
           </span>
         </span>
         <div class="tf-actions" role="group" aria-label={`إجراءات الآية ${arNum(n)}`}>

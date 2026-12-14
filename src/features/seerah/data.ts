@@ -4,6 +4,7 @@
  * per chapter. A paragraph is plain text where a verse is written
  * «﴿…﴾⟦surah:from-to⟧», the verse in the mushaf's words with «۝N» after each ayah.
  */
+import { plural } from '../../lib/arabic';
 import { fetchJSON } from '../../lib/net';
 import { persisted } from '../../lib/storage';
 
@@ -50,6 +51,9 @@ export const chaptersOf = (ix: BookIndex) => ix.parts.flatMap((p) => p.ch);
 
 /** Minutes to read, at an unhurried pace. */
 export const minutes = (words: number) => Math.max(1, Math.round(words / 130));
+/** «نحو ٥ دقائق قراءة», with the count's own wording. */
+export const readingTime = (words: number) =>
+  `نحو ${plural(minutes(words), 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة')} قراءة`;
 
 /** The chapter last opened in each book. */
 export const lastRead = persisted<Partial<Record<BookId, number>>>('seerah:last', {});

@@ -73,7 +73,7 @@ function HomeAyah() {
         )}
       </p>
       <p class="home-ayah-ref">
-        سورة {chapter(s).ar} · الآية {arNum(a)}
+        سورة {chapter(s).ar}، الآية {arNum(a)}
       </p>
       {tafsir.value && (
         <p class="home-ayah-tafsir">
@@ -192,7 +192,7 @@ function HomeHero({ season }: { season?: Season }) {
         </p>
         {mine && (
           <p class="hero-place-tz">
-            <span>بتوقيت {loc.name}</span> · <span>يوافق {mine.time} {mine.period} بتوقيت جهازك</span>
+            <span>بتوقيت {loc.name}</span>، <span>يوافق {mine.time} {mine.period} بتوقيت جهازك</span>
           </p>
         )}
       </div>
@@ -233,7 +233,7 @@ export default function HomePage() {
             <span class="read-kicker">تابع القراءة</span>
             <h2 class="read-title">سورة {c.ar}</h2>
             <p class="read-meta">
-              صفحة {arNum(page)} · الجزء {arNum(juzAtPage(page))}
+              صفحة {arNum(page)}، الجزء {arNum(juzAtPage(page))}
             </p>
             <div class="read-actions">
               <a class="btn btn-saffron" href={`/mushaf/${page}`}>

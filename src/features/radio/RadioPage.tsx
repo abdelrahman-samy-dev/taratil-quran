@@ -240,7 +240,7 @@ const LiveCard = memo(function LiveCard({ station: s, state, fav }: { station: S
         <span class="rd-live-title">{live.title}</span>
         <span class="rd-live-place">
           <Icon name="mapPin" size={14} /> {live.place}
-          {live.place.includes(live.country) ? '' : ` · ${live.country}`}
+          {live.place.includes(live.country) ? '' : `، ${live.country}`}
         </span>
         <span class={`rd-play lg${state === 'loading' ? ' loading' : ''}`} aria-hidden="true">
           <PlayGlyph state={state} size={22} />
@@ -252,7 +252,7 @@ const LiveCard = memo(function LiveCard({ station: s, state, fav }: { station: S
 });
 
 const StationRow = memo(function StationRow({ station: s, state, fav }: { station: Station; state: RowState; fav: boolean }) {
-  const sub = s.live ? `بث مباشر · ${s.live.country}` : (s.subtitle ?? 'بث متواصل');
+  const sub = s.live ? `بث مباشر، ${s.live.country}` : (s.subtitle ?? 'بث متواصل');
   const photo = photoForName(s.name);
   return (
     <div class={`rd-row is-${state}`}>

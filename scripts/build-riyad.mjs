@@ -34,6 +34,13 @@
  * where the surrounding numbers leave no doubt (see CORRECTIONS). The number
  * inside the باب is not shown in the app, so its own slips (e.g. «1/19» for
  * 7/19, «2/612» opening باب 285) are left alone.
+ *
+ * Text: the file's typing slips are corrected after parsing by the fixes in
+ * scripts/data/riyad-fixes.json (see applyFixes). Each one was found by
+ * comparing the text word by word with two other digital copies of the book
+ * and checked against a printed copy; anything that could be a real
+ * difference between editions, or a spelling habit, is left as the file has
+ * it.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -41,6 +48,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public', 'data', 'riyad.json');
+const FIXES = join(ROOT, 'scripts', 'data', 'riyad-fixes.json');
 
 /** Pinned to the commit that was reviewed (same bytes as master on 2026-12-10). */
 const COMMIT = '6dca5e250b9e4405b93c4a5e73cfffdef5d7fef7';
@@ -275,6 +283,42 @@ export function parseRiyad(src, corrections = CORRECTIONS) {
   };
 }
 
+/**
+ * Applies the text fixes, in order, to the parsed book (in place) and returns
+ * it. A fix is { at, from, to, p, why }:
+ *   at   where: `h:N` hadith N, `t:N` / `i:N` the title / intro of باب N,
+ *        `preface` the author's preface (the intro of the first group);
+ *   from the text exactly as the file has it, which must occur exactly once
+ *        there (enough of the context is included to make it unique);
+ *   to   the corrected text;
+ *   p    the page of the printed copy it was checked on: «رياض الصالحين»,
+ *        tahqiq د. ماهر ياسين الفحل, دار ابن كثير، الطبعة الأولى 1428هـ/2007م.
+ *        Only the wording was compared; nothing else of that edition is used;
+ *   why  the kind of slip (letter, joined words, split word, missing word …).
+ * Throws when a fix names an unknown place or its `from` is not found exactly
+ * once, so a change in the source can never apply a fix in the wrong spot.
+ */
+export function applyFixes(kutub, fixes) {
+  const places = new Map([['preface', [kutub[0], 'i']]]);
+  for (const k of kutub) {
+    for (const b of k.abwab) {
+      places.set(`t:${b.n}`, [b, 't']);
+      if (b.i !== undefined) places.set(`i:${b.n}`, [b, 'i']);
+      for (const h of b.h) places.set(`h:${h[0]}`, [h, 1]);
+    }
+  }
+  for (const f of fixes) {
+    const place = places.get(f.at);
+    if (!place || typeof place[0][place[1]] !== 'string') throw new Error(`fix for an unknown place: ${f.at}`);
+    const [obj, key] = place;
+    const found = obj[key].split(f.from).length - 1;
+    if (!f.from || found !== 1) throw new Error(`fix ${f.at} «${f.from}»: found ${found} times, expected once`);
+    obj[key] = obj[key].replace(f.from, () => f.to);
+    if (!obj[key].trim()) throw new Error(`fix ${f.at} leaves an empty text`);
+  }
+  return kutub;
+}
+
 async function download(url) {
   for (let attempt = 1; ; attempt++) {
     try {
@@ -292,10 +336,13 @@ async function main() {
   const fileArg = process.argv.indexOf('--file');
   const src = fileArg > 0 ? readFileSync(process.argv[fileArg + 1], 'utf8') : await download(SOURCE_URL);
   const { kutub, notes } = parseRiyad(src);
+  const fixes = JSON.parse(readFileSync(FIXES, 'utf8'));
+  applyFixes(kutub, fixes);
   writeFileSync(OUT, `${JSON.stringify({ source: SOURCE, kutub })}\n`);
   const abwab = kutub.flatMap((k) => k.abwab);
   const hadiths = abwab.flatMap((b) => b.h);
   for (const n of notes) console.log(`  ${n}`);
+  console.log(`  ${fixes.length} text fixes applied`);
   console.log(
     `riyad.json: ${kutub.length} groups, ${abwab.length} أبواب (${abwab.filter((b) => !b.h.length).length} without hadith), ` +
       `${hadiths.length} hadith (${hadiths[0][0]}–${hadiths[hadiths.length - 1][0]})`,

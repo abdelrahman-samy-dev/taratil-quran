@@ -1,0 +1,487 @@
+/* «شجرات النسب»: a vertical tree, read from the top down. A parent's children hang from
+   one rail on the inline-start side; an only child continues straight down without a new
+   indent (when no sibling rail runs past it), so a long line of descent stays narrow on a
+   phone. Lines never cross: every child is drawn inside its parent's list. */
+
+.tr-page {
+  --tr-line: var(--border-strong);
+  --tr-dispute: var(--accent-bright);
+  --tr-indent: 18px; /* a branch's children */
+  --tr-rail: 10px; /* the rail, from the start of the parent's card */
+  --tr-gap: 10px; /* between a card and the next */
+  --tr-mid: 26px; /* from the top of a card to the middle of its first row */
+}
+
+.tr-page [hidden] {
+  display: none !important;
+}
+
+.tr-intro {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.tr-intro p {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.8;
+}
+
+.tr-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+.tr-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tr-key {
+  display: inline-block;
+  width: 26px;
+  border-top: 2px solid var(--tr-line);
+}
+
+.tr-key.is-gap {
+  border-top-style: dotted;
+}
+
+.tr-key.is-disputed {
+  border-top: 2px dashed var(--tr-dispute);
+}
+
+.tr-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── The tree ─────────────────────────────────────────────────────────── */
+
+.tr-tree,
+.tr-kids,
+.tr-unplaced-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tr-kids {
+  padding-inline-start: var(--tr-indent);
+}
+
+.tr-kids > li {
+  position: relative;
+  padding-top: var(--tr-gap);
+}
+
+/* The rail: down the side of every child but the last, and to the middle of the last. */
+.tr-kids > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--tr-rail) - var(--tr-indent));
+  top: 0;
+  bottom: 0;
+  border-inline-start: 2px solid var(--tr-line);
+}
+
+.tr-kids > li:last-child::before {
+  bottom: auto;
+  height: calc(var(--tr-gap) + var(--tr-mid));
+}
+
+/* The tick from the rail to the child's card. */
+.tr-kids > li::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--tr-rail) - var(--tr-indent));
+  top: calc(var(--tr-gap) + var(--tr-mid) - 1px);
+  width: calc(var(--tr-indent) - var(--tr-rail));
+  border-top: 2px solid var(--tr-line);
+}
+
+.tr-kids > li.is-gap::after {
+  border-top-style: dotted;
+}
+
+.tr-kids > li.is-disputed::after {
+  border-top: 2px dashed var(--tr-dispute);
+}
+
+/* The last child's piece of the rail is its own: drawn like its tick. */
+.tr-kids > li.is-gap:last-child::before {
+  border-inline-start-style: dotted;
+}
+
+.tr-kids > li.is-disputed:last-child::before {
+  border-inline-start: 2px dashed var(--tr-dispute);
+}
+
+/* An only child: straight down from the parent's card, no indent. */
+.tr-kids.is-line {
+  padding-inline-start: 0;
+}
+
+.tr-kids.is-line > li:last-child::before {
+  inset-inline-start: var(--tr-rail);
+  height: var(--tr-gap);
+}
+
+.tr-kids.is-line > li::after {
+  display: none;
+}
+
+.tr-kids.is-line > li.is-gap,
+.tr-kids.is-line > li.is-disputed {
+  padding-top: 24px;
+}
+
+.tr-kids.is-line > li.is-gap:last-child::before {
+  height: 24px;
+  border-inline-start-style: dotted;
+}
+
+.tr-kids.is-line > li.is-disputed:last-child::before {
+  height: 24px;
+  border-inline-start: 2px dashed var(--tr-dispute);
+}
+
+/* ── A person ─────────────────────────────────────────────────────────── */
+
+.tr-card {
+  position: relative;
+  padding-block: 4px;
+  padding-inline: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.tr-card.is-prophet {
+  border-inline-start: 3px solid var(--accent-bright);
+}
+
+.tr-card.is-seal {
+  border-color: var(--primary);
+  border-inline-start-width: 3px;
+  background: var(--primary-soft);
+}
+
+.tr-card.is-group {
+  border-style: dashed;
+  background: transparent;
+}
+
+.tr-card.is-spouse {
+  background: var(--surface-2);
+}
+
+.tr-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+}
+
+.tr-fold,
+.tr-src-btn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-full);
+  color: var(--text-3);
+  transition:
+    background var(--fast),
+    color var(--fast);
+}
+
+.tr-fold:hover,
+.tr-src-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.tr-fold:focus-visible,
+.tr-src-btn:focus-visible,
+.tr-via-btn:focus-visible,
+.tr-name a:focus-visible,
+.tr-nasab:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* Folded: the chevron points along the reading direction. */
+.tr-fold .icon {
+  transition: transform var(--fast) var(--ease);
+}
+
+.tr-fold[aria-expanded='false'] .icon {
+  transform: rotate(90deg);
+}
+
+.tr-fold.is-leaf {
+  width: 8px;
+}
+
+.tr-src-btn.on {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.tr-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-block: 4px;
+}
+
+.tr-role {
+  color: var(--text-3);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.tr-name {
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tr-card.is-prophet .tr-name,
+.tr-card.is-seal .tr-name {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+}
+
+.tr-name a {
+  color: var(--primary-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em; /* below the Kufi letters that sit under the line */
+  border-radius: 4px;
+  /* A taller tap area for a short name («نوح») without moving the line. */
+  display: inline-block;
+  padding-block: 8px;
+  margin-block: -8px;
+}
+
+.tr-name a:hover {
+  text-decoration-color: currentColor;
+}
+
+.tr-hon,
+.tr-aka {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+.tr-count {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* The second line: the generations between, and whether the link is disputed. */
+.tr-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 0 0 6px;
+  padding-inline-start: 38px;
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.tr-via-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tr-via-btn:hover {
+  background: var(--accent-soft);
+}
+
+.tr-via-btn[aria-expanded='true'] .icon {
+  transform: rotate(180deg);
+}
+
+.tr-nasab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--primary);
+  font-weight: 600;
+  border-radius: var(--r-sm);
+}
+
+.tr-via {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  margin-inline-start: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.tr-via li + li::before {
+  content: '←';
+  margin-inline: 6px;
+  color: var(--text-3);
+}
+
+/* The sources of a link */
+.tr-src {
+  margin: 2px 0 4px;
+  padding: 10px 8px 4px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.tr-src-body {
+  display: grid;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text-2);
+}
+
+.tr-src-body section {
+  display: grid;
+  gap: 6px;
+}
+
+.tr-src-body p {
+  margin: 0;
+}
+
+.tr-src-h {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tr-dispute {
+  color: var(--text);
+}
+
+.tr-cites {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.tr-quote {
+  margin: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--border-strong);
+  font-family: var(--font-naskh);
+  font-size: 1.02rem;
+  line-height: 1.95;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.tr-where {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.tr-where cite {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.tr-where a {
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tr-same {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+/* ── Below the tree ───────────────────────────────────────────────────── */
+
+.tr-unplaced {
+  display: grid;
+  gap: 8px;
+}
+
+.tr-unplaced-list {
+  display: grid;
+  gap: 8px;
+}
+
+.tr-credits {
+  margin-top: 8px;
+  color: var(--text-3);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.tr-credits-h {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.tr-credits ul {
+  margin: 0 0 6px;
+  padding-inline-start: 18px;
+}
+
+.tr-credits p {
+  margin: 0;
+}
+
+.tr-credits a {
+  color: var(--primary);
+}
+
+.tr-credits bdi {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-fold .icon {
+    transition: none;
+  }
+}

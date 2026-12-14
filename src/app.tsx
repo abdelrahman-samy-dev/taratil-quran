@@ -22,6 +22,8 @@ const Settings = lazy(() => import('./features/settings/SettingsPage'));
 const Library = lazy(() => import('./features/library/LibraryPage'));
 const Learn = lazy(() => import('./features/learn/LearnPage'));
 const Seerah = lazy(() => import('./features/seerah/SeerahPage'));
+const SeerahTree = lazy(() => import('./features/seerah/tree/TreePage'));
+const Sahaba = lazy(() => import('./features/sahaba/SahabaPage'));
 
 export function App() {
   return (
@@ -52,9 +54,12 @@ export function App() {
             <Route path="/library" component={Library} />
             <Route path="/learn" component={Learn} />
             <Route path="/learn/:course" component={Learn} />
+            <Route path="/seerah/tree/:which?" component={SeerahTree} />
             <Route path="/seerah" component={Seerah} />
             <Route path="/seerah/:book" component={Seerah} />
             <Route path="/seerah/:book/:n" component={Seerah} />
+            <Route path="/sahaba" component={Sahaba} />
+            <Route path="/sahaba/:n" component={Sahaba} />
             <Route path="/settings" component={Settings} />
             <Route default component={NotFound} />
           </Router>

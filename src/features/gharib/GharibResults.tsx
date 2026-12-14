@@ -70,7 +70,7 @@ export function GharibResults({ term }: { term: string }) {
                 <a class="sr-act" href={`/tafsir/${s}?a=${a}`} aria-label={`معنى «${withoutPauses(words)}» في تفسير سورة ${name} الآية ${arNum(a)}`}>
                   <Icon name="scroll" size={18} />
                   <span>
-                    {name} · {arNum(a)}
+                    {name}، {arNum(a)}
                   </span>
                 </a>
               </div>

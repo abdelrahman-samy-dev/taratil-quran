@@ -54,7 +54,7 @@ export function ListeningSection({ ask }: { ask: Ask }) {
           <span class="setting-label">القارئ الافتراضي</span>
           <span class="setting-hint">
             {current
-              ? `${current.name} · ${current.style}`
+              ? `${current.name}، ${current.style}`
               : recitationsError.value
                 ? 'تعذر تحميل قائمة القراء الآن'
                 : 'جارٍ تحميل اسم القارئ…'}
@@ -81,7 +81,7 @@ export function ListeningSection({ ask }: { ask: Ask }) {
           <h3 class="set-sub">التلاوات المحمّلة</h3>
           {list.length > 0 && (
             <span class="tag">
-              {arNum(list.length)} · {bytes(total)}
+              {arNum(list.length)}، {bytes(total)}
             </span>
           )}
         </div>

@@ -3,6 +3,7 @@ import { useEffect } from 'preact/hooks';
 import { useRoute } from 'preact-iso';
 import { pause, status } from '../../audio/player';
 import { arNum, plural } from '../../lib/arabic';
+import { usePageTitle } from '../../lib/title';
 import { Icon } from '../../ui/Icon';
 import { Empty, PageHeader, Progress, Segmented } from '../../ui/kit';
 import { Sheet } from '../../ui/Sheet';
@@ -114,7 +115,7 @@ function CourseCard({ c }: { c: Course }) {
           <span class="learn-card-progress">
             <Progress value={seen} max={c.episodes.length} label={`التقدّم في ${c.title}`} />
             <span>
-              {next === null ? 'فتحتَ كل الدروس' : `${arNum(seen)} من ${arNum(c.episodes.length)} · التالي: ${c.episodes[next][1]}`}
+              {next === null ? 'فتحتَ كل الدروس' : `${arNum(seen)} من ${arNum(c.episodes.length)}، التالي: ${c.episodes[next][1]}`}
             </span>
           </span>
         ) : (
@@ -131,7 +132,7 @@ function Courses({ group }: { group: CourseGroup }) {
     <section class="learn-section">
       <p class="learn-intro">
         {group === 'tajweed'
-          ? 'ابدأ بالتجويد المصوّر أو بتحفة الأطفال، ثم الجزرية. والمصحف المعلّم للتطبيق: يقرأ الشيخ وتردّد بعده.'
+          ? 'ابدأ بدورة «تعلّم التجويد» القصيرة أو بالتجويد المصوّر أو بتحفة الأطفال، ثم الجزرية. والمصحف المعلّم للتطبيق: يقرأ الشيخ وتردّد بعده.'
           : 'أصول الروايات الأخرى، بعد إتقان رواية حفص. والروايات نفسها في المصحف: من إعدادات القراءة ← الرواية.'}
       </p>
       <div class="learn-grid">
@@ -153,7 +154,7 @@ function Mutun({ onPlay }: { onPlay: (p: Playing) => void }) {
             <button
               type="button"
               class="learn-matn card"
-              onClick={() => onPlay({ id: m.id, title: m.title, sub: `قراءة د. أيمن رشدي سويد · ${m.author}` })}
+              onClick={() => onPlay({ id: m.id, title: m.title, sub: `قراءة د. أيمن رشدي سويد، ${m.author}` })}
             >
               <span class="learn-matn-thumb">
                 <img src={thumb(m.id)} alt="" loading="lazy" decoding="async" />
@@ -212,6 +213,7 @@ function Home() {
 
 function CourseView({ c }: { c: Course }) {
   const playing = useSignal<Playing | null>(null);
+  usePageTitle(c.title);
   const online = useOnline();
   const seen = new Set(learnProgress.value[c.key]?.seen ?? []);
   const last = learnProgress.value[c.key]?.last;
@@ -225,7 +227,7 @@ function CourseView({ c }: { c: Course }) {
     playing.value = {
       id: e[0],
       title: e[1],
-      sub: `الدرس ${arNum(i + 1)} من ${arNum(c.episodes.length)} · ${c.teacher}`,
+      sub: `الدرس ${arNum(i + 1)} من ${arNum(c.episodes.length)}، ${c.teacher}`,
       course: c,
       index: i,
     };
@@ -238,7 +240,7 @@ function CourseView({ c }: { c: Course }) {
       <a class="learn-back" href="/learn">
         <Icon name="chevronRight" size={18} /> كل الدورات
       </a>
-      <PageHeader title={c.title} subtitle={`${c.teacher} · ${lessons(c.episodes.length)}`} />
+      <PageHeader title={c.title} subtitle={`${c.teacher}، ${lessons(c.episodes.length)}`} />
       <p class="learn-course-note">{c.note}</p>
       {!online && <Offline />}
 

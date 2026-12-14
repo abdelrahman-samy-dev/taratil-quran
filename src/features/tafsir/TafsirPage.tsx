@@ -31,7 +31,8 @@ function lastSurah(): number {
 
 function pagesLabel(c: Chapter): string {
   const [a, b] = c.pages;
-  return a === b ? `صفحة ${arNum(a)}` : `الصفحات ${arNum(a)}–${arNum(b)}`;
+  // Word joiners keep the range on one line («٢–٤٩» never breaks after the dash).
+  return a === b ? `صفحة ${arNum(a)}` : `الصفحات ${arNum(a)}\u2060–\u2060${arNum(b)}`;
 }
 
 /** /tafsir opens the last surah read; /tafsir/<n> needs n to be a surah (1–114). */
@@ -130,7 +131,7 @@ function TafsirPage() {
             <Icon name="chevronDown" size={20} />
           </span>
           <span class="tf-meta">
-            {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')} · {pagesLabel(c)}
+            {placeLabel(c)}، {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}، {pagesLabel(c)}
           </span>
         </button>
         {next ? (

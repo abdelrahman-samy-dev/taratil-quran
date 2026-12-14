@@ -46,7 +46,7 @@ export function Library() {
       </div>
 
       <p class="hint hadith-credit">
-        النصوص من مشروع <bdi>hadith-api</bdi> المفتوح المصدر، ونص «رياض الصالحين» من مشروع <bdi>OpenITI</bdi>، والأحكام
+        النصوص من مشروع <bdi>hadith-api</bdi> المفتوح المصدر، ونص «رياض الصالحين» من مشروع <bdi>OpenITI</bdi> بعد تصحيح أخطاء رقمنته على طبعة مطبوعة، والأحكام
         منسوبة إلى أصحابها المذكورين مع كل حديث.
       </p>
     </div>
@@ -109,7 +109,7 @@ function DailyCard() {
         </h2>
         {d && (
           <span class="tag tag-accent">
-            {d.bookName} · الحديث {num(d.number)}
+            {d.bookName}، الحديث {num(d.number)}
           </span>
         )}
       </div>

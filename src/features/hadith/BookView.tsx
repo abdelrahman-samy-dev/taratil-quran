@@ -4,7 +4,7 @@ import { useSignal } from '@preact/signals';
 import { Fragment, type JSX } from 'preact';
 import { useEffect, useMemo, useRef } from 'preact/hooks';
 import { useRoute } from 'preact-iso';
-import { arNum, normalizeArabic, parseArNum } from '../../lib/arabic';
+import { arNum, normalizeArabic, parseArNum, plural } from '../../lib/arabic';
 import { bytes } from '../../lib/format';
 import { Icon } from '../../ui/Icon';
 import { Sheet } from '../../ui/Sheet';
@@ -71,7 +71,7 @@ function BookLoader({ info }: { info: BookInfo }) {
       <a class="hadith-back" href="/hadith">
         <Icon name="chevronRight" size={18} /> كل كتب الحديث
       </a>
-      <PageHeader title={info.name} subtitle={`${compilerLine(info)} · ${bookCount(info)}`} />
+      <PageHeader title={info.name} subtitle={`${compilerLine(info)}، ${bookCount(info)}`} />
       {info.credit && <BookCredit credit={info.credit} />}
     </>
   );
@@ -156,7 +156,7 @@ function SectionHead({ book, index }: { book: Book; index: number }) {
         <h3 class="hadith-section-head hd-bab-head">
           <span>{label}</span>
           <small>
-            الباب {arNum(s.id)} · {rangeLabel(s)}
+            الباب {arNum(s.id)}، {rangeLabel(s)}
           </small>
         </h3>
         {s.intro && <p class="hd-intro">{s.intro}</p>}
@@ -437,7 +437,7 @@ function Reader({ book }: { book: Book }) {
             </div>
           ) : results.length ? (
             <span>
-              {results.length === 1 ? 'نتيجة واحدة' : `${arNum(results.length)} نتيجة`} لـ «{q.value}»
+              {plural(results.length, 'نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة')} لـ «{q.value}»
             </span>
           ) : null}
         </div>
@@ -566,7 +566,7 @@ function SectionsList({ book, current, onPick }: { book: Book; current: number; 
                 <span class="hd-section-text">
                   <span class="hd-section-name">{labels[i]}</span>
                   <span class="hd-section-range">
-                    {s.end > s.start ? `${rangeLabel(s)} · ${hadithCount(s.end - s.start)}` : rangeLabel(s)}
+                    {s.end > s.start ? `${rangeLabel(s)}، ${hadithCount(s.end - s.start)}` : rangeLabel(s)}
                   </span>
                 </span>
               </button>

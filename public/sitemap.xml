@@ -20,6 +20,10 @@
   <url><loc>https://taratil-quran.vercel.app/learn</loc></url>
   <url><loc>https://taratil-quran.vercel.app/seerah</loc></url>
   <url><loc>https://taratil-quran.vercel.app/seerah/fusul</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/tree</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/seerah/tree/nasab</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/videos</loc></url>
   <url><loc>https://taratil-quran.vercel.app/tafsir/1</loc></url>
   <url><loc>https://taratil-quran.vercel.app/tafsir/2</loc></url>
   <url><loc>https://taratil-quran.vercel.app/tafsir/3</loc></url>
@@ -149,6 +153,7 @@
   <url><loc>https://taratil-quran.vercel.app/learn/musawwar-swaid</loc></url>
   <url><loc>https://taratil-quran.vercel.app/learn/mufid-swaid</loc></url>
   <url><loc>https://taratil-quran.vercel.app/learn/tuhfa-azhar</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/learn/tajweed-hamed</loc></url>
   <url><loc>https://taratil-quran.vercel.app/learn/jazariyya-aradi</loc></url>
   <url><loc>https://taratil-quran.vercel.app/learn/muallim-hafs</loc></url>
   <url><loc>https://taratil-quran.vercel.app/learn/warsh-aradi</loc></url>
@@ -256,4 +261,160 @@
   <url><loc>https://taratil-quran.vercel.app/seerah/fusul/74</loc></url>
   <url><loc>https://taratil-quran.vercel.app/seerah/fusul/75</loc></url>
   <url><loc>https://taratil-quran.vercel.app/seerah/fusul/76</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/2</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/3</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/4</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/5</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/6</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/7</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/8</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/9</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/10</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/11</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/12</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/13</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/14</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/15</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/16</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/17</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/18</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/19</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/20</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/21</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/22</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/23</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/24</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/25</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/26</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/27</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/28</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/29</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/30</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/31</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/32</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/33</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/34</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/35</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/36</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/37</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/38</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/39</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/40</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/41</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/42</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/43</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/44</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/45</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/46</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/47</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/48</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/49</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/50</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/51</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/52</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/53</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/54</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/55</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/56</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/57</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/58</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/59</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/60</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/61</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/62</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/63</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/64</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/65</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/66</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/67</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/68</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/69</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/70</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/71</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/72</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/73</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/74</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/75</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/76</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/77</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/78</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/79</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/80</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/81</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/82</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/83</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/84</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/85</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/86</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/87</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/88</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/89</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/90</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/91</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/92</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/93</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/94</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/95</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/96</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/97</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/98</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/99</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/100</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/101</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/102</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/103</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/104</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/105</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/106</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/107</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/108</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/109</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/110</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/111</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/112</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/113</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/114</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/115</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/116</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/117</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/118</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/119</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/120</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/121</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/122</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/123</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/124</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/125</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/126</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/127</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/128</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/129</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/130</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/131</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/132</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/133</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/134</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/135</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/136</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/137</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/138</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/139</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/140</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/141</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/142</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/143</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/144</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/145</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/146</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/147</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/148</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/149</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/150</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/151</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/152</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/153</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/154</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/155</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/156</loc></url>
+  <url><loc>https://taratil-quran.vercel.app/sahaba/157</loc></url>
 </urlset>

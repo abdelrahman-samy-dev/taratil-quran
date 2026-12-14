@@ -59,7 +59,7 @@ export function SurahPicker({ open, onClose, onPick, current, title = 'اختر 
               <span class="surah-option-text">
                 <span class="picker-name display">سورة {c.ar}</span>
                 <span class="picker-meta">
-                  {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')} · صفحة {arNum(c.pages[0])}
+                  {placeLabel(c)}، {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}، صفحة {arNum(c.pages[0])}
                 </span>
               </span>
             </button>

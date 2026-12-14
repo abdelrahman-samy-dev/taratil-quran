@@ -526,7 +526,7 @@ test.describe('رياض الصالحين', () => {
 
     // The text has no tashkeel; a query with it still matches.
     await page.getByRole('searchbox', { name: 'البحث في رياض الصالحين' }).fill('الْحَيَاءُ');
-    await expect(page.getByRole('status').filter({ hasText: /^[٠-٩]+ نتيجة لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('status').filter({ hasText: /^(?:نتيجة واحدة|نتيجتان|[٠-٩]+ (?:نتائج|نتيجة)) لـ «الْحَيَاءُ»$/ })).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('.hadith-card mark').first()).toHaveText('الحياء');
   });
 
@@ -624,6 +624,144 @@ test.describe('السيرة وقصص الأنبياء', () => {
   });
 });
 
+test.describe('شجرات النسب', () => {
+  test('opens the prophets tree from the seerah and a prophet’s story from the tree', async ({ page }) => {
+    await page.goto('/seerah');
+    await page.getByRole('link', { name: /^شجرة الأنبياء/ }).click();
+    await expect(page).toHaveURL(/\/seerah\/tree$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'شجرة الأنبياء' })).toBeVisible();
+    const tree = page.getByRole('list', { name: 'شجرة الأنبياء' });
+    await expect(tree.locator('.tr-card.is-prophet')).toHaveCount(24); // 25 named in the Quran; ذو الكفل has no lineage
+    await expect(page.getByRole('heading', { name: 'لم تذكر المصادر نسبه' })).toBeVisible();
+
+    await tree.getByRole('link', { name: 'قصة نوح عليه السلام' }).click();
+    await expect(page).toHaveURL(/\/seerah\/qisas\/3$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'نوح عليه السلام' })).toBeVisible({ timeout: 20_000 });
+  });
+
+  test('shows a link’s sources, the views where they disagree, and the passage in the book', async ({ page }) => {
+    await page.goto('/seerah/tree');
+    const sources = page.getByRole('button', { name: 'مصادر هود' });
+    await expect(sources).toHaveAttribute('aria-expanded', 'false');
+    await sources.click();
+    await expect(sources).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator(`#${await sources.getAttribute('aria-controls')}`);
+    await expect(panel).toContainText('مختلف فيه');
+    await expect(panel.locator('.tr-quote').first()).toContainText('هود بن شالخ');
+    await expect(panel).toContainText('البداية والنهاية، ج١');
+    const read = panel.getByRole('link', { name: 'اقرأ الموضع' });
+    await expect(read).toHaveAttribute('href', /^\/seerah\/qisas\/4\?p=\d+$/);
+    await read.click();
+    await expect(page).toHaveURL(/\/seerah\/qisas\/4\?p=\d+$/);
+
+    // The fathers between Idris and Nuh fold into one line, opened on demand.
+    await page.goto('/seerah/tree');
+    const nuh = page.locator('.tr-card', { has: page.getByRole('link', { name: 'قصة نوح عليه السلام' }) });
+    const between = nuh.getByRole('button', { name: /بينهما أبوان/ });
+    await between.click();
+    await expect(page.locator(`#${await between.getAttribute('aria-controls')}`)).toContainText('متوشلخ');
+  });
+
+  test('the nasab stops at ʿAdnan, marked disputed beyond, and folds by keyboard', async ({ page }) => {
+    await page.goto('/seerah/tree');
+    await page.getByRole('tab', { name: 'نسب النبي ﷺ' }).click();
+    await expect(page).toHaveURL(/\/seerah\/tree\/nasab$/);
+    const tree = page.getByRole('list', { name: 'نسب النبي ﷺ' });
+    const adnan = tree.locator('.tr-card', { hasText: 'عدنان' }).first();
+    await expect(adnan).toContainText('مختلف فيه');
+    await expect(adnan).toContainText('بينهما أجيال');
+    await expect(tree.locator('li.is-disputed > .tr-card', { hasText: 'عدنان' })).toHaveCount(1);
+
+    // «أعمامه» starts folded: Enter opens it, Space folds it again.
+    const uncles = page.getByRole('button', { name: 'ما تحت أعمامه' });
+    await expect(uncles).toHaveAttribute('aria-expanded', 'false');
+    await expect(tree.getByText('حمزة', { exact: true })).toBeHidden();
+    await uncles.focus();
+    await page.keyboard.press('Enter');
+    await expect(uncles).toHaveAttribute('aria-expanded', 'true');
+    await expect(tree.getByText('حمزة', { exact: true })).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(uncles).toHaveAttribute('aria-expanded', 'false');
+    await expect(tree.getByText('حمزة', { exact: true })).toBeHidden();
+    await expect(page.locator('.tr-credits')).toContainText('صحيح البخاري');
+  });
+
+  test('fits a 360px phone with everything open', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 780 });
+    for (const path of ['/seerah/tree', '/seerah/tree/nasab']) {
+      await page.goto(path);
+      await page.getByRole('button', { name: 'إظهار الكل' }).click();
+      const vias = await page.evaluate(() => {
+        const all = document.querySelectorAll<HTMLElement>('.tr-via-btn');
+        all.forEach((b) => b.click());
+        return all.length;
+      });
+      await expect(page.locator('.tr-via:not([hidden])')).toHaveCount(vias);
+      const width = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+      expect(width[0], path).toBeLessThanOrEqual(width[1]);
+      for (const card of await page.locator('.tr-card').all()) {
+        const box = (await card.boundingBox())!;
+        expect(box.x, path).toBeGreaterThanOrEqual(0);
+        expect(box.width, path).toBeGreaterThan(150);
+      }
+    }
+  });
+});
+
+test.describe('سير الصحابة', () => {
+  test.beforeEach(async ({ page }) => {
+    // Only the embed address is checked: keep YouTube itself out of the test.
+    await page.context().route(/youtube-nocookie\.com|youtube\.com|ytimg\.com/, (r) => r.abort());
+  });
+
+  test('lists the companions by class, reads one with its ayat, poetry and videos, then continues from it', async ({ page }) => {
+    await page.goto('/sahaba');
+    await expect(page.locator('.sh-entry')).toHaveCount(156, { timeout: 20_000 });
+    await expect(page.getByRole('heading', { level: 2, name: /^الصحابيات/ })).toBeVisible();
+    await page.locator('.sh-entry', { hasText: 'زيد بن حارثة' }).click();
+    await expect(page).toHaveURL(/\/sahaba\/13$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'زيد بن حارثة' })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.page-kicker')).toContainText('الطبقة الأولى');
+    await expect(page.getByRole('link', { name: 'تفسير الأحزاب: ٤٠' }).first()).toHaveAttribute('href', '/tafsir/33?a=40');
+    await expect(page.locator('.sh-bayt').first()).toBeVisible();
+    await expect(page.locator('.sr-pager-link.is-next')).toContainText('سالم مولى أبي حذيفة');
+
+    await page.locator('.sh-vid').first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+
+    await page.getByRole('navigation', { name: 'مسار الصفحة' }).getByRole('link', { name: 'سير الصحابة' }).click();
+    await expect(page.getByRole('link', { name: /أكمل: زيد بن حارثة/ })).toBeVisible();
+  });
+
+  test('finds a companion by name and a word in the text', async ({ page }) => {
+    await page.goto('/sahaba');
+    await page.getByRole('searchbox', { name: 'البحث في سير الصحابة' }).fill('بلال');
+    await expect(page.getByRole('region', { name: 'في الأسماء' }).locator('.sh-entry')).toContainText(['بلال بن رباح']);
+    await expect(page.locator('.sr-count')).toContainText('«بلال»', { timeout: 30_000 });
+    await page.locator('.sr-hit').first().click();
+    await expect(page).toHaveURL(/\/sahaba\/\d+\?p=\d+&q=/);
+    await expect(page.locator('.sr-text mark').first()).toBeInViewport({ timeout: 20_000 });
+  });
+
+  test('plays a lesson from the videos tab and links it to the text', async ({ page }) => {
+    await page.goto('/sahaba');
+    await page.getByRole('tab', { name: 'الدروس المرئية' }).click();
+    await expect(page).toHaveURL(/\/sahaba\/videos$/);
+    const series = page.locator('.sh-series').first();
+    await series.locator('summary').click();
+    await series.locator('.sh-ep').nth(1).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/);
+    await page.keyboard.press('Escape');
+    await series.locator('.sh-ep-text').first().click();
+    await expect(page).toHaveURL(/\/sahaba\/\d+$/);
+    await expect(page.locator('#videos')).toBeAttached({ timeout: 20_000 });
+  });
+});
+
 test.describe('تعلّم القرآن', () => {
   test.beforeEach(async ({ page }) => {
     // Only the embed address is checked: keep YouTube itself out of the test.
@@ -650,6 +788,16 @@ test.describe('تعلّم القرآن', () => {
     await expect(page.locator('.learn-lesson.seen')).toHaveCount(2);
     await page.reload();
     await expect(page.getByRole('button', { name: 'تابع: الدرس ٣' })).toBeVisible();
+  });
+
+  test('lists the short tajweed course with clean lesson labels', async ({ page }) => {
+    await page.goto('/learn');
+    await page.locator('a.learn-card[href="/learn/tajweed-hamed"]').click();
+    await expect(page).toHaveURL(/\/learn\/tajweed-hamed$/);
+    await expect(page.locator('.learn-lesson')).toHaveCount(6);
+    await expect(page.locator('.learn-lesson-label').first()).toHaveText('الدرس الأول');
+    await page.getByRole('button', { name: 'ابدأ الدرس الأول' }).click();
+    await expect(page.getByRole('dialog').locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/);
   });
 });
 
@@ -799,13 +947,29 @@ test.describe('معاني الكلمات', () => {
     expect(vi).toBeGreaterThanOrEqual(0);
     // «وَغَسَّاقٗا», the ayah's last word.
     await pg.locator(`.mp-lines [data-v="${vi}"][data-w="-1"]`).click();
-    const sheet = page.getByRole('dialog', { name: /سورة النبأ · الآية ٢٥/ });
+    const sheet = page.getByRole('dialog', { name: /سورة النبأ، الآية ٢٥/ });
     await expect(sheet.locator('.gh-hit')).toContainText('صديد أهل النار', { timeout: 15_000 });
     // The tapped word, letters only (the order of a letter's marks may differ between texts).
     const letters = (t: string | null) => (t ?? '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
     expect(letters(await sheet.locator('.gh-hit .gh-word').textContent())).toBe('وغساقا');
     expect(letters(await sheet.locator('.gh-mark').textContent())).toBe('وغساقا');
     await expect(sheet.getByRole('link', { name: 'الموسوعة القرآنية' })).toHaveAttribute('href', 'https://quranpedia.net');
+  });
+
+  test('a word only Ibn Qutayba explains shows his meaning, under his book\'s name', async ({ page }) => {
+    await page.goto('/mushaf/529');
+    const pg = page.locator('.mp-page[data-page="529"]');
+    await expect(pg).toHaveClass(/ready/, { timeout: 30_000 });
+    const vi = await pg.locator('.mp-ayat li').evaluateAll((lis) => lis.findIndex((li) => li.textContent!.trim().endsWith('﴿١٦﴾')));
+    expect(vi).toBeGreaterThanOrEqual(0);
+    // «وَنُذُرِ», the last word of 54:16, in the refrain «فكيف كان عذابي ونذر».
+    await pg.locator(`.mp-lines [data-v="${vi}"][data-w="-1"]`).click();
+    const sheet = page.getByRole('dialog', { name: /سورة القمر، الآية ١٦/ });
+    const hit = sheet.locator('.gh-hit');
+    await expect(hit).toContainText('جمع نذير', { timeout: 15_000 });
+    await expect(hit.locator('.gh-book')).toHaveText('غريب ابن قتيبة');
+    // Its text, at a pinned commit.
+    await expect(sheet.getByRole('link', { name: 'OpenITI' })).toHaveAttribute('href', /^https:\/\/github\.com\/OpenITI\/0300AH\/blob\/[0-9a-f]{40}\//);
   });
 
   test('search finds a word\'s meaning, and its link opens the tafsir with the meanings open', async ({ page }) => {

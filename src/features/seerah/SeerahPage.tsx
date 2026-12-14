@@ -18,6 +18,7 @@ import {
   loadChapter,
   loadIndex,
   minutes,
+  readingTime,
   plainText,
   segments,
   type BookId,
@@ -25,6 +26,7 @@ import {
   type VerseRef,
 } from './data';
 import './seerah.css';
+import { TreeLinks } from './tree/TreeLinks';
 
 /** Loads a value once per key, with retry. */
 function useLoad<T>(key: string, load: () => Promise<T>) {
@@ -206,7 +208,7 @@ function ChapterList({ ix }: { ix: BookIndex }) {
                 <a class={`sr-chapter${c.n === last ? ' is-last' : ''}`} href={`/seerah/${ix.id}/${c.n}`}>
                   <span class="sr-chapter-n">{arNum(c.n)}</span>
                   <span class="sr-chapter-t">{c.t}</span>
-                  <span class="sr-chapter-m" title={`نحو ${arNum(minutes(c.w))} دقيقة قراءة`}>
+                  <span class="sr-chapter-m" title={readingTime(c.w)}>
                     {arNum(minutes(c.w))} د
                   </span>
                 </a>
@@ -252,8 +254,8 @@ function BookView({ id }: { id: BookId }) {
             <p class="sr-book-meta">
               {id === 'qisas'
                 ? plural(chaptersOf(ix).length, 'قصة واحدة', 'قصتان', 'قصص', 'قصةً')
-                : plural(chaptersOf(ix).length, 'فصل واحد', 'فصلان', 'فصول', 'فصلًا')}{' '}
-              · {info.blurb}
+                : plural(chaptersOf(ix).length, 'فصل واحد', 'فصلان', 'فصول', 'فصلًا')}
+             ، {info.blurb}
             </p>
             {lastChapter && (
               <a class="btn btn-primary btn-sm sr-continue" href={`/seerah/${id}/${lastChapter.n}`}>
@@ -261,6 +263,7 @@ function BookView({ id }: { id: BookId }) {
               </a>
             )}
           </div>
+          <TreeLinks />
           <div class="sr-tools">
             <label class="search-field">
               <Icon name="search" size={18} />
@@ -331,7 +334,7 @@ function ChapterView({ id, n }: { id: BookId; n: number }) {
       <header class="sr-head">
         <p class="page-kicker">{info ? `${id === 'qisas' ? 'القصة' : 'الفصل'} ${arNum(n)} من ${arNum(chs.length)}` : ' '}</p>
         <h1 class="page-title">{info?.t ?? ch?.t ?? ' '}</h1>
-        {info && <p class="page-sub">نحو {arNum(minutes(info.w))} دقيقة قراءة</p>}
+        {info && <p class="page-sub">{readingTime(info.w)}</p>}
       </header>
       {!ch ? (
         <Skeleton lines={10} />

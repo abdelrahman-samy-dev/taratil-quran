@@ -1,0 +1,51 @@
+/* The way into «شجرات النسب» on the seerah's book page: a pair of cards in the look of the
+   chapter list, with their own class so they are not counted as chapters. */
+
+.tr-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.tr-entry:hover {
+  border-color: var(--border-strong);
+  background: var(--paper);
+}
+
+.tr-entry:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.tr-entry-i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tr-entry-t {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.5;
+}
+
+.tr-entry-t small {
+  color: var(--text-3);
+  font-size: 0.8rem;
+}

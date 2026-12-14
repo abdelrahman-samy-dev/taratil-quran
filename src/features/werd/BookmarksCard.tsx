@@ -90,7 +90,7 @@ export function BookmarksCard() {
                           <span class="werd-bm-name">سورة {name}</span>
                           <span class="werd-bm-meta">
                             صفحة {arNum(pageOfKey(b.key, b.page))}
-                            {ayah > 0 && ` · الآية ${arNum(ayah)}`}
+                            {ayah > 0 && `، الآية ${arNum(ayah)}`}
                           </span>
                         </span>
                       </a>

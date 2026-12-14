@@ -356,13 +356,13 @@ export default function MushafPage() {
 
   const first = shown.value[0];
   const c = chapterAtPage(first);
-  usePageTitle(`سورة ${c.ar} · صفحة ${arNum(first)}`);
+  usePageTitle(`سورة ${c.ar}، صفحة ${arNum(first)}`);
   const juz = juzAtPage(first);
   const quarter = quarterAtPage(first);
   const hizbLabel = !hafs
     ? `رواية ${riwayaShort(riwaya)}`
     : quarter
-    ? `الحزب ${arNum(quarter.hizb)}${quarter.rub % 4 === 2 ? ' · ربع' : quarter.rub % 4 === 3 ? ' · نصف' : quarter.rub % 4 === 0 ? ' · ثلاثة أرباع' : ''}`
+    ? `الحزب ${arNum(quarter.hizb)}${quarter.rub % 4 === 2 ? '، ربع' : quarter.rub % 4 === 3 ? '، نصف' : quarter.rub % 4 === 0 ? '، ثلاثة أرباع' : ''}`
     : '';
   const pageMarked = bookmarks.value.some((b) => !b.key && shown.value.includes(b.page));
   const readToday = todayLog.value.pages.length;
@@ -406,7 +406,7 @@ export default function MushafPage() {
         <button class="mushaf-title" onClick={() => (indexOpen.value = true)} title="فهرس المصحف" aria-haspopup="dialog">
           <span class="mushaf-surah display">سورة {c.ar}</span>
           <span class="mushaf-meta">
-            الجزء {arNum(juz)} · {hizbLabel}
+            الجزء {arNum(juz)}، {hizbLabel}
           </span>
           <Icon name="chevronDown" size={18} />
         </button>
@@ -620,8 +620,8 @@ function RiwayaReader({ riwaya }: { riwaya: OtherRiwaya }) {
             return (
               <option key={r.id} value={r.id}>
                 {r.name}
-                {style !== plain ? ` · ${style.replace(`${riwayaName(riwaya)} `, '').replace(/^- /, '')}` : ''}
-                {r.timed ? ' · تظليل دقيق' : ''}
+                {style !== plain ? `، ${style.replace(`${riwayaName(riwaya)} `, '').replace(/^- /, '')}` : ''}
+                {r.timed ? '، تظليل دقيق' : ''}
               </option>
             );
           })}

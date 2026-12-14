@@ -120,10 +120,10 @@ export function FullPlayer() {
             <div class="fp-title">
               <h2>سورة {c.ar}</h2>
               <p>
-                {t.riwaya && t.riwaya !== 'hafs' && <>برواية {riwayaName(t.riwaya)} · </>}
+                {t.riwaya && t.riwaya !== 'hafs' && <>برواية {riwayaName(t.riwaya)}، </>}
                 {placeLabel(c)}
                 {(t.riwaya === 'hafs' || pageOf.value?.surah === t.surah) && (
-                  <> · {plural(pageOf.value?.surah === t.surah ? pageOf.value.count : c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}</>
+                  <>، {plural(pageOf.value?.surah === t.surah ? pageOf.value.count : c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}</>
                 )}
                 {!t.riwaya && (
                   <span class="tag" title="التطبيق لا يعرض مصحف هذه الرواية بعد، فلا تُظلَّل الآيات">
@@ -196,7 +196,7 @@ export function FullPlayer() {
             </button>
             <span>
               صفحة {arNum(viewPage.value)}
-              <small> · من {arNum(firstPage)} إلى {arNum(lastPage)}</small>
+              <small>، من {arNum(firstPage)} إلى {arNum(lastPage)}</small>
             </span>
             <button
               class="icon-btn"

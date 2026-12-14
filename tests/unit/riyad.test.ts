@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CORRECTIONS, parseHeader, parseRiyad } from '../../scripts/build-riyad.mjs';
+import { CORRECTIONS, applyFixes, parseHeader, parseRiyad, type TextFix } from '../../scripts/build-riyad.mjs';
 import { bookBySlug } from '../../src/features/hadith/catalog';
 import { buildIndex, indexOfNumber, search } from '../../src/features/hadith/data';
 import { rangeLabel, sectionLabel } from '../../src/features/hadith/format';
@@ -13,6 +13,8 @@ const data = JSON.parse(raw.toString('utf8')) as RiyadData;
 const abwab = data.kutub.flatMap((k) => k.abwab);
 const hadiths = abwab.flatMap((b) => b.h);
 const text = (n: number) => hadiths.find((h) => h[0] === n)?.[1] ?? '';
+const FIXES = JSON.parse(readFileSync(join(process.cwd(), 'scripts', 'data', 'riyad-fixes.json'), 'utf8')) as TextFix[];
+const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 
 /** A small file in the OpenITI format with the cases the real one has. */
 const SAMPLE = `######OpenITI#
@@ -87,6 +89,32 @@ describe('riyad parser', () => {
     expect(parseHeader('346- ')).toEqual({ n: 346, raw: '346', inBab: false });
     expect(parseHeader('foo')).toBeNull();
   });
+
+  it('applies text fixes in order, each to exactly one spot', () => {
+    const { kutub } = parseRiyad(SAMPLE, fix);
+    applyFixes(kutub, [
+      { at: 'preface', from: 'عبادا فطنا', to: 'عبادا فطنا' },
+      { at: 't:1', from: 'باب الإخلاص', to: 'باب الإخلاص والنية' },
+      { at: 'i:1', from: 'ليعبدوا الله}', to: 'ليعبدوا الله مخلصين}' },
+      { at: 'h:2', from: 'جيش الكعبة', to: 'جيش الكعبة،' },
+      { at: 'h:2', from: 'الكعبة،"', to: 'الكعبة"' },
+      { at: 'h:3', from: ' في غزاة', to: '' },
+    ]);
+    const [bab1] = kutub[0].abwab;
+    expect(bab1.t).toBe('باب الإخلاص والنية');
+    expect(bab1.i).toContain('ليعبدوا الله مخلصين} [البينة: 5]');
+    expect(bab1.h[1][1]).toMatch(/^وعن عائشة قالت: "يغزو جيش الكعبة" متفق عليه\./);
+    expect(bab1.h[2]).toEqual([3, 'وعن جابر قال: كنا مع النبي.']);
+  });
+
+  it('refuses a text fix that is missing, ambiguous or aimed at no place', () => {
+    const { kutub } = parseRiyad(SAMPLE, fix);
+    expect(() => applyFixes(kutub, [{ at: 'h:1', from: 'غير موجود', to: 'x' }])).toThrow(/found 0 times/);
+    expect(() => applyFixes(kutub, [{ at: 'h:1', from: 'ال', to: 'x' }])).toThrow(/found 5 times/);
+    expect(() => applyFixes(kutub, [{ at: 'h:99', from: 'عمر', to: 'x' }])).toThrow(/unknown place/);
+    expect(() => applyFixes(kutub, [{ at: 'i:2', from: 'الحياء', to: 'x' }])).toThrow(/unknown place/);
+    expect(() => applyFixes(kutub, [{ at: 'h:4', from: kutub[1].abwab[0].h[0][1], to: ' ' }])).toThrow(/empty/);
+  });
 });
 
 describe('riyad.json (al-Arnaʾūṭ numbering)', () => {
@@ -135,6 +163,38 @@ describe('riyad.json (al-Arnaʾūṭ numbering)', () => {
     expect(all).not.toMatch(/PageV|ms\d|~~|%~%|#|\|/);
     expect(all).not.toMatch(/[ً-ْ]/);
     expect(hadiths.some((h) => /^\d/.test(h[1]))).toBe(false);
+  });
+
+  it('carries every text fix exactly once, and only those changes', () => {
+    expect(FIXES.length).toBeGreaterThan(300);
+    for (const f of FIXES) {
+      expect(f.at).toMatch(/^(preface|[hit]:\d+)$/);
+      expect(f.from).not.toBe(f.to);
+      expect(f.p).toBeGreaterThanOrEqual(1);
+      expect(f.p).toBeLessThanOrEqual(552);
+      expect(f.why).toBeTruthy();
+    }
+    // Undo them last to first: each corrected text must be found exactly once.
+    const source = applyFixes(
+      clone(data.kutub),
+      [...FIXES].reverse().map(({ at, from, to }) => ({ at, from: to, to: from })),
+    );
+    // Applying them again to that text (what the build does) must give the shipped file.
+    expect(applyFixes(clone(source), FIXES)).toEqual(data.kutub);
+    const numbers = source.flatMap((k) => k.abwab.flatMap((b) => b.h.map((h) => h[0])));
+    expect(numbers).toEqual(Array.from({ length: 1896 }, (_, i) => i + 1));
+  });
+
+  it('has the corrected wording where the file had slips', () => {
+    expect(text(1)).toContain('وأبو الحسين مسلم بن الحجاج');
+    expect(text(21)).toContain('بشيء أبدا، فأجمعت صدقه، وأصبح رسول الله صلى الله عليه وسلم قادما');
+    expect(text(97)).toContain('الصحة والفراغ "رواه البخاري.');
+    expect(text(413)).toContain('صببت');
+    expect(text(439)).toMatch(/رواه مسلم\.$/);
+    expect(text(446)).toMatch(/^وعن ابن مسعود/);
+    expect(abwab[10].i).toContain('هو خيرا وأعظم أجرا} [المزمل: 20]');
+    expect(abwab[37].t).toMatch(/^باب وجوب أمره أهله/);
+    expect(data.kutub[0].i).toContain('{وما خلقت الجن والإنس إلا ليعبدون');
   });
 
   it('credits the source and its licence', () => {

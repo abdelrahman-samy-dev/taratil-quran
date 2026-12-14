@@ -286,7 +286,7 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
     <section class="card werd-card hifz" aria-labelledby="hifz-title">
       <Head
         title="خطة الحفظ"
-        sub={`${scopeLabel(plan)} · ${amountLabel(plan.daily, DAILY_PRESETS)} كل يوم`}
+        sub={`${scopeLabel(plan)}، ${amountLabel(plan.daily, DAILY_PRESETS)} كل يوم`}
         side={<span class="tag tag-primary werd-day-tag">حفظت {arNum(pct)}٪</span>}
       />
 
@@ -364,7 +364,7 @@ function HifzActive({ plan, w, ask }: { plan: HifzPlan; w: LineWeights; ask: Ask
 
       <footer class="werd-plan-foot">
         <span class="hint">
-          بدأت {dayLabel(plan.start)} · أيام الحفظ: {arNum(studyDays(plan))}
+          بدأت {dayLabel(plan.start)}، أيام الحفظ: {arNum(studyDays(plan))}
         </span>
         {complete ? (
           <button class="btn btn-sm" onClick={fresh}>
@@ -402,8 +402,8 @@ function TaskBlock(props: {
       <span class="werd-portion-kicker">{props.kicker}</span>
       <p class="hifz-range">{rangeLabel(seq, task.from, task.to)}</p>
       <p class="werd-portion-surahs">
-        {countAyat(ayat)} · {linesLabel(linesIn(seq, w, task.from, task.to))}
-        {props.note ? ` · ${props.note}` : ''}
+        {countAyat(ayat)}، {linesLabel(linesIn(seq, w, task.from, task.to))}
+        {props.note ? `، ${props.note}` : ''}
       </p>
       <div class="hifz-links">
         <button class="btn btn-sm btn-ghost" onClick={openMushaf}>

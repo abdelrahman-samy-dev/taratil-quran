@@ -145,7 +145,7 @@ export default function ListenPage() {
               <span class="reciter-label">تابع الاستماع</span>
               <span class="reciter-name">سورة {chapter(last.surah).ar}</span>
               <span class="reciter-style">
-                {findRecitation(last.recitation)?.name} · من <span class="ltr-num">{clock(last.time)}</span>
+                {findRecitation(last.recitation)?.name}، من <span class="ltr-num">{clock(last.time)}</span>
               </span>
             </span>
           </button>
@@ -242,7 +242,7 @@ export default function ListenPage() {
                           ? 'محمّلة'
                           : typeof dl === 'number'
                             ? `يجري تحميلها ${arNum(Math.round(dl * 100))}٪`
-                            : `${placeLabel(c)} · ${plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}`}
+                            : `${placeLabel(c)}، ${plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}`}
                     </span>
                   </span>
                 </button>
@@ -268,12 +268,12 @@ export default function ListenPage() {
                   <span class="surah-meta">
                     {available ? (
                       <>
-                        {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
-                        {active && currentAyah.value > 0 && <> · الآية {arNum(currentAyah.value)}</>}
+                        {placeLabel(c)}، {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
+                        {active && currentAyah.value > 0 && <>، الآية {arNum(currentAyah.value)}</>}
                       </>
                     ) : offline ? (
                       <>
-                        {placeLabel(c)} · {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
+                        {placeLabel(c)}، {plural(c.verses, 'آية واحدة', 'آيتان', 'آيات', 'آية')}
                       </>
                     ) : (
                       'غير متاحة بصوت هذا القارئ'

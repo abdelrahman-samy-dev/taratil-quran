@@ -5,7 +5,7 @@
     <a href="https://taratil-quran.vercel.app/"><img src="https://img.shields.io/badge/Open_the_app-taratil--quran.vercel.app-2f4fb0?style=for-the-badge" alt="Open the app"></a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-5.0.0-2f4fb0?style=flat-square" alt="Version 5.0.0">
+    <img src="https://img.shields.io/badge/version-6.0.0-2f4fb0?style=flat-square" alt="Version 6.0.0">
     <img src="https://img.shields.io/badge/PWA-offline_ready-1f3786?style=flat-square" alt="PWA">
     <img src="https://img.shields.io/badge/price-free-d9a032?style=flat-square" alt="Free">
     <img src="https://img.shields.io/badge/made_by-Abdelrahman_Samy-d9a032?style=flat-square" alt="Made by Abdelrahman Samy">
@@ -14,7 +14,7 @@
 
 <div dir="rtl" align="right">
 
-<p align="center"><b>مصحف المدينة، تلاوات مع تظليل الآية، التفسير ومعاني الكلمات والترجمة، الحديث والسيرة، الأذكار، مواقيت الصلاة والقبلة<br>في تطبيق واحد خفيف يعمل بدون إنترنت</b></p>
+<p align="center"><b>مصحف المدينة، تلاوات مع تظليل الآية، التفسير ومعاني الكلمات والترجمة، الحديث والسيرة وسير الصحابة، الأذكار، مواقيت الصلاة والقبلة<br>في تطبيق واحد خفيف يعمل بدون إنترنت</b></p>
 
 <p align="center">
 تراتيل مجاني بالكامل، بلا إعلانات ولا اشتراكات ولا تسجيل دخول.<br>
@@ -55,14 +55,14 @@
 - تسعة تفاسير: الميسر، السعدي، الجلالين، ابن كثير، الوسيط، البغوي، القرطبي، الطبري، والتحرير والتنوير. والآية التي لا نص لها في الكتاب المختار يظهر تحتها التفسير الميسر.
 - **ترجمة معاني القرآن** بست عشرة لغة، منها الإنجليزية والفرنسية والأردية والإندونيسية والتركية، ومعها «المختصر في التفسير» وتفسير ابن كثير بالإنجليزية.
 - تكبير خط الآيات وتصغيره، ولكل آية أزرار للاستماع منها وفتحها في المصحف ونسخها ومشاركتها.
-- **معاني الكلمات:** المس كلمة غريبة في المصحف ليظهر معناها، من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» للسجستاني (أكثر من ٣٠٠٠ كلمة في أكثر من ٢١٠٠ آية). وتظهر معاني كلمات كل آية في التفسير، ويبحث فيها البحث.
+- **معاني الكلمات:** المس كلمة غريبة في المصحف ليظهر معناها، من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» للسجستاني و«تفسير غريب القرآن» لابن قتيبة (أكثر من ٤٦٠٠ كلمة في أكثر من ٢٩٠٠ آية). وتظهر معاني كلمات كل آية في التفسير، ويبحث فيها البحث.
 - **وضع التسميع:** تُخفى الآيات، وتكشف كل آية بلمسة بعد أن تسمّعها، مع خيار إظهار الكلمة الأولى من كل آية.
 - **التسميع على أكثر من سورة:** تختار سورة البداية وسورة النهاية (أو جزء عمّ أو جزء تبارك بلمسة)، بالترتيب من أول المصحف أو من آخره، فتُعرض الآيات مخفية وتنتقل من السورة إلى التي تليها مع عدّاد للنطاق كله. ويحفظ التطبيق موضعك، فتكمل التسميع من حيث توقفت.
 - **البحث في القرآن** بالكلمة أو باسم السورة أو رقم الآية (مثل ٢:٢٥٥). يجد الكلمة بإملائها المعتاد وبرسم المصحف («ءامنوا» و«آمنوا»)، ويعرض صيغها الأخرى («الصبر» ثم «الصابرين» و«اصبروا»)، ومعه معاني الكلمات المطابقة.
 
 ### تعلّم القرآن
 
-- **تجويد رواية حفص:** شرح الجزرية والتجويد المصوّر والمفيد مع د. أيمن سويد، والجزرية مع الشيخ عدنان العرضي، وتحفة الأطفال من الجامع الأزهر، والمصحف المعلّم للشيخ الحصري.
+- **تجويد رواية حفص:** شرح الجزرية والتجويد المصوّر والمفيد مع د. أيمن سويد، والجزرية مع الشيخ عدنان العرضي، وتحفة الأطفال من الجامع الأزهر، و«تعلّم التجويد بطريقة عملية مبسّطة» مع الشيخ علاء حامد (ستة لقاءات للمبتدئ)، والمصحف المعلّم للشيخ الحصري.
 - **أصول الروايات:** روايتا ورش والدوري وتطبيقات على القرّاء السبعة مع الشيخ عدنان العرضي، والمصحف المعلّم برواية ورش للشيخ الحصري.
 - **المتون** بصوت د. أيمن سويد: الجزرية، والمفيد، والشاطبية، والدرّة، والطيّبة.
 - يحفظ التطبيق ما فتحته من كل دورة، ويقترح عليك الدرس التالي.
@@ -90,6 +90,8 @@
 - **رياض الصالحين** للنووي بتحقيق الشيخ شعيب الأرنؤوط، مرتّبًا على أبوابه.
 - **شرح الحديث:** قرابة ٣٨٠٠ حديث في هذه الكتب لها شرح من «موسوعة الأحاديث النبوية»: الشرح ومعاني الكلمات والفوائد والدرجة والتخريج.
 - **السيرة وقصص الأنبياء:** «قصص الأنبياء» من «البداية والنهاية» لابن كثير (من آدم إلى عيسى عليهم السلام، ٢٥ قصة)، و«الفصول في سيرة الرسول ﷺ» له (٧٦ فصلًا)، مع البحث فيهما. الآيات فيهما بنص المصحف، ولكل آية رابط إلى تفسيرها.
+- **شجرات النسب:** «شجرة الأنبياء» من آدم عليه السلام، فيها الأنبياء المذكورون في القرآن في مواضعهم من النسب، و«نسب النبي ﷺ» إلى عدنان مع أمه وأعمامه وعماته وأزواجه وأولاده. لكل صلة نصّ مصدرها وموضعه (الجزء والصفحة، ورابط إلى الموضع في الكتاب داخل التطبيق إن كان فيه)، وما اختلفت فيه المصادر معلَّم بخط متقطع وبكلمة «مختلف فيه» مع الأقوال. وما بعد عدنان لا يُسرد لأنه مختلف فيه.
+- **سير الصحابة:** تراجم ١٥٦ من الصحابة والصحابيات من «صفة الصفوة» لابن الجوزي، بلفظ الكتاب وعلى ترتيب طبقاته، مع البحث بالاسم وفي النصوص، والآيات بنص المصحف مع روابط تفسيرها. ومعها ١٤٤ درسًا مرئيًّا في سيرهم من خمس سلاسل، ولـ٧٨ ترجمة منها حلقات تظهر في صفحتها.
 - **المكتبة المرئية:** تلاوات، ودروس في تعلّم التجويد، ودروس وبودكاست، وخطب، تُشاهَد داخل التطبيق، مع روابط لمواقع مفيدة.
 
 ### وأيضًا
@@ -110,9 +112,12 @@
 - التلاوات ومواضع الآيات والإذاعات: [mp3quran.net](https://mp3quran.net).
 - التفاسير والترجمات: [alquran.cloud](https://alquran.cloud) و[spa5k/tafsir_api](https://github.com/spa5k/tafsir_api) (نصوص Quran.com).
 - معاني الكلمات من «التبيان في تفسير غريب القرآن» لابن الهائم و«نزهة القلوب» لأبي بكر السجستاني: [الموسوعة القرآنية Quranpedia.net](https://quranpedia.net)، بيانات معاني الكلمات بإصدار 2026-12-12 وكتاب «نزهة القلوب» بإصدار 2026-08-10. يُبنى بـ `node scripts/build-gharib.mjs`، وكل معنى يُربط بكلماته في نص المصحف.
+- معاني الكلمات من «تفسير غريب القرآن» لابن قتيبة (بتحقيق أحمد صقر)، لما لم يفسّره الكتابان السابقان: [OpenITI](https://github.com/OpenITI/0300AH/blob/fd63638f690c1989966d9cc7612145fca19d878b/data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.GharibQuran/0276IbnQutaybaDinawari.GharibQuran.Shamela0003259-ara1) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar))، والنص مثبت على إيداع محدد في المستودع. ويُصحَّح فيه قبل البناء عدد قليل من أخطاء الكتابة، كل واحد منها مذكور في السكربت مع سببه.
 - الأحاديث: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api).
 - شرح الأحاديث: [موسوعة الأحاديث النبوية](https://hadeethenc.com/ar/home) (HadeethEnc.com)، الإصدار 1.8.0 بتاريخ 2026-10-14، منشور كما هو دون تعديل حسب شروط الموسوعة. يُبنى بـ `node scripts/build-sharh.mjs`، ويُربط كل شرح بأحاديث الكتب بمطابقة النص (`--check` يعرض أضعف الروابط لمراجعتها).
 - قصص الأنبياء («البداية والنهاية» بتحقيق عبد الله التركي، دار هجر) و«الفصول في السيرة» (بتحقيق الخطراوي ومستو) لابن كثير: [OpenITI](https://github.com/OpenITI/0775AH/tree/master/data/0774IbnKathir) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)). يُبنى بـ `node scripts/build-seerah.mjs`، وكل آية مقتبسة يُبحث عنها في نص المصحف فتُعرض بكلماته مع موضعها (`--check` يعرض ما لم يُطابق).
+- شجرات النسب: ابن كثير، و«السيرة النبوية» لابن هشام (بتحقيق السقا والأبياري والشلبي)، و«صحيح البخاري» (باب مبعث النبي ﷺ)، و«تاريخ الرسل والملوك» للطبري: [OpenITI](https://github.com/OpenITI) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar))، بنسخ مثبّتة. الشجرتان مكتوبتان باليد في `scripts/family-trees.mjs`، ويبحث `node scripts/build-family-trees.mjs` عن كل نص مقتبس في مصدره ويكتب موضعه (`--dir` لملفات المصادر المنزّلة).
+- سير الصحابة من «صفة الصفوة» لابن الجوزي (بتحقيق محمود فاخوري ومحمد رواس قلعه جي، دار المعرفة): [OpenITI](https://github.com/OpenITI/0600AH/tree/b9d1ba7f5ebe8250b4a3df6f4e54d51eb2806b1f/data/0597IbnJawzi/0597IbnJawzi.SifatSafwa) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)). يُبنى بـ `node scripts/build-sahaba.mjs` من نسخة مثبّتة، ويطابق الآيات كما في السيرة (`--check` يعرض المواضع وما صُحّح من أخطاء الكتابة). ودروسه المرئية من قنوات أصحابها على YouTube (`node scripts/build-sahaba-videos.mjs` يتحقق من كل مقطع).
 - رياض الصالحين بتحقيق الأرنؤوط: [OpenITI](https://zenodo.org/records/17767721) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)).
 - شرح أسماء الله الحسنى من «شأن الدعاء» للخطابي: [OpenITI](https://github.com/OpenITI/0400AH/tree/master/data/0388AbuSulaymanKhattabi) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)).
 - حصن المسلم: [hisnmuslim.com](https://www.hisnmuslim.com)، وتخريج الأذكار: [muslimpack/HisnElmoslem_App](https://github.com/muslimpack/HisnElmoslem_App) (GPL-3.0).
@@ -155,7 +160,7 @@ src/
 public/data/           static data: Quran text and search index, mushaf page layouts and line weights
                        (the 1421 print in mushaf/, the 1405 one in mushaf-1405/), the six other narrations'
                        pages and ayah index (scripts/build-riwayat.mjs), word meanings (gharib/),
-                       hadith explanations (sharh/), the prophets' stories and seerah (seerah/),
+                       hadith explanations (sharh/), the prophets' stories and seerah (seerah/), the Companions (sahaba/),
                        Hisn al-Muslim, Riyad as-Salihin, Asma al-Husna
 push/                  push and sync server (Cloudflare Worker), see push/README.md
 scripts/               data and icon generators (each documents its source)
@@ -170,9 +175,12 @@ npm run build        # production build in dist/
 npm run e2e          # browser tests against the production build
 npm run data:quran   # regenerate Quran data from the Quran.com API (not needed at runtime)
 node scripts/build-mushaf-1405.mjs   # the 1405 print's pages, after data:quran
-node scripts/build-gharib.mjs        # word meanings (Quranpedia dumps)
+node scripts/build-gharib.mjs        # word meanings (Quranpedia dumps, OpenITI)
 node scripts/build-sharh.mjs         # hadith explanations (HadeethEnc)
 node scripts/build-seerah.mjs        # prophets' stories and seerah (OpenITI)
+node scripts/build-family-trees.mjs  # the family trees' quotations and their pages (OpenITI)
+node scripts/build-sahaba.mjs        # the Companions from Sifat al-Safwa (OpenITI, pinned)
+node scripts/build-sahaba-videos.mjs # videos about the Companions (checked with YouTube oEmbed)
 npm run icons        # regenerate app icons and the social preview from public/icons/icon.svg
 ```
 

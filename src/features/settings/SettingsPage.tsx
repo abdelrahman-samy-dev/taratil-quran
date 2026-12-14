@@ -6,6 +6,7 @@ import { RECITER_PHOTOS } from '../../data/photos';
 import { arNum } from '../../lib/arabic';
 import { hijriDate, timeOfDay } from '../../lib/format';
 import { RIWAYAT, riwayaEdition } from '../../quran/data';
+import { CC_BY_NC_SA, QUTAYBA_SOURCE } from '../../quran/gharib';
 import { edition, EDITION_HINT, EDITIONS } from '../../quran/layout';
 import { DEFAULT_PREFS, prefs, setPref, type MushafEdition, type MushafTone, type Riwaya, type Shape, type Theme } from '../../state/prefs';
 import { Icon, type IconName } from '../../ui/Icon';
@@ -470,6 +471,19 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'معاني الكلمات من «تفسير غريب القرآن» لابن قتيبة (بتحقيق أحمد صقر)',
+    who: (
+      <span class="set-credit-links">
+        <a href={QUTAYBA_SOURCE} target="_blank" rel="noopener noreferrer">
+          OpenITI
+        </a>
+        <a href={CC_BY_NC_SA} target="_blank" rel="noopener noreferrer">
+          <bdi>CC BY-NC-SA 4.0</bdi>
+        </a>
+      </span>
+    ),
+  },
+  {
     what: 'الأحاديث',
     who: (
       <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener noreferrer">
@@ -497,7 +511,41 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
-    what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط)',
+    what: 'شجرات النسب: ابن كثير، و«السيرة النبوية» لابن هشام، و«صحيح البخاري» (باب مبعث النبي ﷺ)، و«تاريخ الرسل والملوك» للطبري',
+    who: (
+      <span class="set-credit-links">
+        <a href="https://github.com/OpenITI/0225AH/tree/master/data/0213IbnHisham" target="_blank" rel="noopener noreferrer">
+          OpenITI: ابن هشام
+        </a>
+        <a href="https://github.com/OpenITI/0275AH/tree/master/data/0256Bukhari" target="_blank" rel="noopener noreferrer">
+          OpenITI: البخاري
+        </a>
+        <a href="https://github.com/OpenITI/0325AH/tree/master/data/0310Tabari" target="_blank" rel="noopener noreferrer">
+          OpenITI: الطبري
+        </a>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer">
+          <bdi>CC BY-NC-SA 4.0</bdi>
+        </a>
+      </span>
+    ),
+  },
+  {
+    what: 'سير الصحابة من «صفة الصفوة» لابن الجوزي (تحقيق فاخوري وقلعه جي)',
+    who: (
+      <>
+        <a
+          href="https://github.com/OpenITI/0600AH/tree/b9d1ba7f5ebe8250b4a3df6f4e54d51eb2806b1f/data/0597IbnJawzi/0597IbnJawzi.SifatSafwa"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OpenITI
+        </a>{' '}
+        (CC BY-NC-SA 4.0)
+      </>
+    ),
+  },
+  {
+    what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط، مع تصحيح أخطاء الرقمنة على طبعة مطبوعة)',
     who: (
       <span class="set-credit-links">
         <a href="https://zenodo.org/records/17767721" target="_blank" rel="noopener noreferrer">
@@ -589,7 +637,7 @@ function AboutSection() {
         </span>
         <div>
           <p class="set-about-name hand">تراتيل</p>
-          <p class="setting-hint">الإصدار {arNum(APP_VERSION)} · مجاني ومفتوح المصدر، بلا إعلانات</p>
+          <p class="setting-hint">الإصدار {arNum(APP_VERSION)}، مجاني ومفتوح المصدر، بلا إعلانات</p>
         </div>
       </div>
 
@@ -627,7 +675,7 @@ function AboutSection() {
                 {p.name}
               </a>
               <span>
-                {p.author ? `${p.author} · ` : ''}
+                {p.author ? `${p.author}، ` : ''}
                 <bdi>{p.license}</bdi>
               </span>
             </li>
@@ -638,7 +686,7 @@ function AboutSection() {
                 {b.alt}
               </a>
               <span>
-                {b.author ? `${b.author} · ` : ''}
+                {b.author ? `${b.author}، ` : ''}
                 <bdi>{b.license}</bdi>
               </span>
             </li>

@@ -35,7 +35,7 @@ export function AddToListSheet({ item, onClose }: { item: QueueItem | null; onCl
             {rec && (
               <span>
                 {' '}
-                بصوت {rec.name} · {styleLabel(rec)}
+                بصوت {rec.name}، {styleLabel(rec)}
               </span>
             )}
           </p>
