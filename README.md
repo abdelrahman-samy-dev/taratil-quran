@@ -90,6 +90,7 @@
 - **رياض الصالحين** للنووي بتحقيق الشيخ شعيب الأرنؤوط، مرتّبًا على أبوابه.
 - **شرح الحديث:** قرابة ٣٨٠٠ حديث في هذه الكتب لها شرح من «موسوعة الأحاديث النبوية»: الشرح ومعاني الكلمات والفوائد والدرجة والتخريج.
 - **السيرة وقصص الأنبياء:** «قصص الأنبياء» من «البداية والنهاية» لابن كثير (من آدم إلى عيسى عليهم السلام، ٢٥ قصة)، و«الفصول في سيرة الرسول ﷺ» له (٧٦ فصلًا)، مع البحث فيهما. الآيات فيهما بنص المصحف، ولكل آية رابط إلى تفسيرها.
+- **شجرات النسب:** «شجرة الأنبياء» من آدم عليه السلام، فيها الأنبياء المذكورون في القرآن في مواضعهم من النسب، و«نسب النبي ﷺ» إلى عدنان مع أمه وأعمامه وعماته وأزواجه وأولاده. لكل صلة نصّ مصدرها وموضعه (الجزء والصفحة، ورابط إلى الموضع في الكتاب داخل التطبيق إن كان فيه)، وما اختلفت فيه المصادر معلَّم بخط متقطع وبكلمة «مختلف فيه» مع الأقوال. وما بعد عدنان لا يُسرد لأنه مختلف فيه.
 - **المكتبة المرئية:** تلاوات، ودروس في تعلّم التجويد، ودروس وبودكاست، وخطب، تُشاهَد داخل التطبيق، مع روابط لمواقع مفيدة.
 
 ### وأيضًا
@@ -114,6 +115,7 @@
 - الأحاديث: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api).
 - شرح الأحاديث: [موسوعة الأحاديث النبوية](https://hadeethenc.com/ar/home) (HadeethEnc.com)، الإصدار 1.8.0 بتاريخ 2026-10-14، منشور كما هو دون تعديل حسب شروط الموسوعة. يُبنى بـ `node scripts/build-sharh.mjs`، ويُربط كل شرح بأحاديث الكتب بمطابقة النص (`--check` يعرض أضعف الروابط لمراجعتها).
 - قصص الأنبياء («البداية والنهاية» بتحقيق عبد الله التركي، دار هجر) و«الفصول في السيرة» (بتحقيق الخطراوي ومستو) لابن كثير: [OpenITI](https://github.com/OpenITI/0775AH/tree/master/data/0774IbnKathir) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)). يُبنى بـ `node scripts/build-seerah.mjs`، وكل آية مقتبسة يُبحث عنها في نص المصحف فتُعرض بكلماته مع موضعها (`--check` يعرض ما لم يُطابق).
+- شجرات النسب: ابن كثير، و«السيرة النبوية» لابن هشام (بتحقيق السقا والأبياري والشلبي)، و«صحيح البخاري» (باب مبعث النبي ﷺ)، و«تاريخ الرسل والملوك» للطبري: [OpenITI](https://github.com/OpenITI) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar))، بنسخ مثبّتة. الشجرتان مكتوبتان باليد في `scripts/family-trees.mjs`، ويبحث `node scripts/build-family-trees.mjs` عن كل نص مقتبس في مصدره ويكتب موضعه (`--dir` لملفات المصادر المنزّلة).
 - رياض الصالحين بتحقيق الأرنؤوط: [OpenITI](https://zenodo.org/records/17767721) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)).
 - شرح أسماء الله الحسنى من «شأن الدعاء» للخطابي: [OpenITI](https://github.com/OpenITI/0400AH/tree/master/data/0388AbuSulaymanKhattabi) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ar)).
 - حصن المسلم: [hisnmuslim.com](https://www.hisnmuslim.com)، وتخريج الأذكار: [muslimpack/HisnElmoslem_App](https://github.com/muslimpack/HisnElmoslem_App) (GPL-3.0).
@@ -174,6 +176,7 @@ node scripts/build-mushaf-1405.mjs   # the 1405 print's pages, after data:quran
 node scripts/build-gharib.mjs        # word meanings (Quranpedia dumps, OpenITI)
 node scripts/build-sharh.mjs         # hadith explanations (HadeethEnc)
 node scripts/build-seerah.mjs        # prophets' stories and seerah (OpenITI)
+node scripts/build-family-trees.mjs  # the family trees' quotations and their pages (OpenITI)
 npm run icons        # regenerate app icons and the social preview from public/icons/icon.svg
 ```
 
