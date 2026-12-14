@@ -23,6 +23,7 @@ export const SYNC_KEYS = [
   'learn',
   'hadith:last',
   'seerah:last',
+  'sahaba:last',
 ] as const;
 
 export const SYNC_KEY_SET: ReadonlySet<string> = new Set(SYNC_KEYS);

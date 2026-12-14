@@ -68,6 +68,14 @@ export const NAV: NavItem[] = [
     group: 'more',
     blurb: 'من كتب ابن كثير',
   },
+  {
+    path: '/sahaba',
+    label: 'سير الصحابة',
+    short: 'الصحابة',
+    icon: 'users',
+    group: 'more',
+    blurb: 'من صفة الصفوة لابن الجوزي',
+  },
   { path: '/settings', label: 'الإعدادات', icon: 'settings', group: 'more' },
 ];
 
