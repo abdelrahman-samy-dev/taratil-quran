@@ -160,6 +160,8 @@ function HomeHero({ season }: { season?: Season }) {
     >
       {season && <SeasonDecor season={season} />}
       <div class="hero-copy">
+        {/* The page's heading names the app; the date below is shown large but is not the heading. */}
+        <h1 class="sr-only">تراتيل</h1>
         {/* The streak sits in the greeting's row, so a long greeting wraps instead of hiding it. */}
         <div class="hero-greet-row">
           <p class="hero-greet hand">{GREETING}</p>
@@ -171,7 +173,7 @@ function HomeHero({ season }: { season?: Season }) {
             </a>
           )}
         </div>
-        <h1 class="hero-date">{hijriDate(date, prefs.value.hijriAdjust).replace(/ (هـ)$/, '\u00a0$1')}</h1>
+        <p class="hero-date">{hijriDate(date, prefs.value.hijriAdjust).replace(/ (هـ)$/, '\u00a0$1')}</p>
         <p class="hero-sub">{gregorianDate(date)}</p>
         <a href="/prayer" class="hero-prayer">
           <span class="hero-prayer-name">
