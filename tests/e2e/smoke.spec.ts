@@ -1088,4 +1088,11 @@ test.describe('review fixes (December 2026)', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText('سورة آل عمران، صفحة ٥٠');
   });
+
+  test('the home page heading names the app, not the date', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText('تراتيل');
+    await expect(page.locator('.hero-date')).toBeVisible();
+  });
 });
