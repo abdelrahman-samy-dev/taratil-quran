@@ -40,11 +40,30 @@ export interface SectionGroup {
   introTitle?: string;
 }
 
+/**
+ * A run of numbers the source lists without any text (in every edition of
+ * hadith-api, Arabic and English alike). They stay in their place as one row,
+ * so the numbering reads without holes.
+ */
+export interface Gap {
+  /** First and last number of the run (the edition's numbering). */
+  from: number;
+  to: number;
+  /** Entries in the run (sub-numbers such as 391.2 count too). */
+  count: number;
+  /** Index of the hadith the run comes before (hadiths.length after the last one). */
+  before: number;
+  /** The run starts the next hadith's section, so it shows under that heading. */
+  opensSection: boolean;
+}
+
 export interface Book {
   info: BookInfo;
   hadiths: Hadith[];
   sections: Section[];
   groups?: SectionGroup[];
+  /** Numbers without text, in order (hadith-api books only). */
+  gaps?: Gap[];
 }
 
 // ── Loading ───────────────────────────────────────────────────────────────
@@ -152,9 +171,22 @@ export function arabicLetters(text: string): string {
 export function prepareBook(info: BookInfo, data: RawEdition): Book {
   const hadiths: Hadith[] = [];
   const refs: number[] = [];
+  const gaps: Gap[] = [];
+  let run: Gap | null = null;
   for (const h of data.hadiths) {
     const text = h.text?.trim();
-    if (!text) continue; // a few entries have no Arabic text in this edition
+    if (!text) {
+      // A few entries have no text in the source: kept as runs, shown in place.
+      if (run) {
+        run.to = h.hadithnumber;
+        run.count++;
+      } else run = { from: h.hadithnumber, to: h.hadithnumber, count: 1, before: hadiths.length, opensSection: false };
+      continue;
+    }
+    if (run) {
+      gaps.push(run);
+      run = null;
+    }
     hadiths.push({
       n: h.hadithnumber,
       alt: info.altNumbering && h.arabicnumber != null ? String(h.arabicnumber) : undefined,
@@ -164,8 +196,50 @@ export function prepareBook(info: BookInfo, data: RawEdition): Book {
     });
     refs.push(h.reference?.book ?? 0);
   }
+  if (run) gaps.push(run);
   const sections = buildSections(refs, data.metadata.sections, hadiths);
-  return { info, hadiths, sections };
+  placeGaps(gaps, hadiths, sections, data.metadata.section_details);
+  return { info, hadiths, sections, gaps };
+}
+
+/**
+ * Puts each run in a section: the previous hadith's, unless the run is before
+ * the first hadith, or the next section starts at or before the run (by the
+ * source's own section ranges). The section's number range then covers it,
+ * unless the source puts those numbers outside it (Nasa'i 3857–3938 belong to
+ * no book there).
+ */
+export function placeGaps(
+  gaps: Gap[],
+  hadiths: Hadith[],
+  sections: Section[],
+  details: Record<string, unknown> | undefined,
+): void {
+  const range = (s: Section) => {
+    const d = details?.[String(s.id)] as { hadithnumber_first?: unknown; hadithnumber_last?: unknown } | undefined;
+    const first = d?.hadithnumber_first;
+    const last = d?.hadithnumber_last;
+    return typeof first === 'number' && typeof last === 'number' ? { first, last } : undefined;
+  };
+  for (const g of gaps) {
+    const next = hadiths[g.before];
+    const prev = hadiths[g.before - 1];
+    if (next && (!prev || prev.sec !== next.sec)) {
+      const r = sections[next.sec] && range(sections[next.sec]);
+      g.opensSection = !prev || (!!r && r.first <= g.from);
+    }
+    const s = sections[(g.opensSection ? next : (prev ?? next))?.sec ?? -1];
+    if (!s) continue;
+    const r = range(s);
+    if (r && (g.from < r.first || g.to > r.last)) continue;
+    s.first = Math.min(s.first, g.from);
+    s.last = Math.max(s.last, g.to);
+  }
+}
+
+/** The run that holds number n, if n has no text in the source. */
+export function gapOf(gaps: Gap[] | undefined, n: number): Gap | undefined {
+  return gaps?.find((g) => g.from <= n && n <= g.to);
 }
 
 /**

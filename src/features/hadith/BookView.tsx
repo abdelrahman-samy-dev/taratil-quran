@@ -13,6 +13,7 @@ import { toast } from '../../ui/toast';
 import { bookBySlug, type BookInfo } from './catalog';
 import {
   cachedBook,
+  gapOf,
   indexOfAltNumber,
   indexOfNumber,
   loadBook,
@@ -21,8 +22,9 @@ import {
   search,
   searchIndex,
   type Book,
+  type Gap,
 } from './data';
-import { bookCount, compilerLine, hadithCount, lastRead, num, rangeLabel, sectionLabel } from './format';
+import { bookCount, compilerLine, gapLabel, hadithCount, lastRead, num, rangeLabel, sectionLabel } from './format';
 import { HadithCard } from './HadithCard';
 
 const PAGE = 20;
@@ -177,6 +179,7 @@ function Reader({ book }: { book: Book }) {
   const indexProgress = useSignal(0);
   const shown = useSignal(PAGE);
   const flash = useSignal<number | null>(null);
+  const flashGap = useSignal<number | null>(null); // `from` of the gap row to highlight
   const visible = useSignal(0); // index of the card at the top of the screen
   const sheet = useSignal<'sections' | 'jump' | null>(null);
   const scrollTarget = useRef<string | null>(null); // id of the element to bring into view
@@ -186,6 +189,8 @@ function Reader({ book }: { book: Book }) {
 
   const multiSection = sections.length > 1;
   const first = hadiths[0]?.n ?? 1;
+  const gaps = book.gaps ?? [];
+  const gapAt = useMemo(() => new Map((book.gaps ?? []).map((g) => [g.before, g])), [book]);
   const resumeN = lastRead.value[slug];
   const searching = q.value.length > 0;
 
@@ -220,11 +225,25 @@ function Reader({ book }: { book: Book }) {
     start.value = i;
     end.value = Math.min(hadiths.length, i + PAGE);
     flash.value = i;
+    flashGap.value = null;
     scrollTarget.current = anchor;
     setTimeout(() => flash.value === i && (flash.value = null), 2200);
   };
 
+  /** Shows the row of numbers without text (it sits before hadith `g.before`). */
+  const jumpToGap = (g: Gap) => {
+    jumpToIndex(Math.min(g.before, hadiths.length - 1), `gap-${g.from}`);
+    flash.value = null;
+    flashGap.value = g.from;
+    setTimeout(() => flashGap.value === g.from && (flashGap.value = null), 2200);
+  };
+
   const jumpToNumber = (n: number, alt = false) => {
+    const gap = alt ? undefined : gapOf(gaps, n);
+    if (gap) {
+      jumpToGap(gap);
+      return true;
+    }
     const i = alt ? indexOfAltNumber(hadiths, n) : indexOfNumber(hadiths, n);
     if (i < 0) {
       toast(`لا يوجد حديث برقم ${arNum(n)} في هذا الكتاب`);
@@ -242,8 +261,10 @@ function Reader({ book }: { book: Book }) {
     handledN.current = n;
     const v = Number.parseFloat(n);
     if (Number.isFinite(v)) {
+      const gap = gapOf(gaps, v);
       const i = indexOfNumber(hadiths, v);
-      if (i >= 0) jumpToIndex(i);
+      if (gap) jumpToGap(gap);
+      else if (i >= 0) jumpToIndex(i);
     }
   }, [query.n]);
 
@@ -330,15 +351,23 @@ function Reader({ book }: { book: Book }) {
     // Sections without hadith of their own (a few أبواب) are shown with the next one.
     const before = start.value > 0 ? hadiths[start.value - 1].sec : -1;
     let prevSec = -1;
+    const gapRow = (g: Gap) => <GapRow key={`g${g.from}`} gap={g} flash={flashGap.value === g.from} />;
     for (let i = start.value; i < end.value; i++) {
       const h = hadiths[i];
-      if (multiSection && h.sec !== prevSec) {
+      const g = gapAt.get(i);
+      const newSection = multiSection && h.sec !== prevSec;
+      // Numbers without text: at the end of the previous section, or under this one's heading.
+      if (g && !(newSection && g.opensSection)) items.push(gapRow(g));
+      if (newSection) {
         const from = prevSec === -1 ? Math.min(before + 1, h.sec) : prevSec + 1;
         for (let s = from; s <= h.sec; s++) items.push(<SectionHead key={`s${s}`} book={book} index={s} />);
       }
+      if (g && newSection && g.opensSection) items.push(gapRow(g));
       prevSec = h.sec;
       items.push(<HadithCard key={i} hadith={h} index={i} info={book.info} flash={flash.value === i} />);
     }
+    const tail = end.value >= hadiths.length ? gapAt.get(hadiths.length) : undefined;
+    if (tail) items.push(gapRow(tail));
     if (multiSection && prevSec >= 0 && end.value >= hadiths.length) {
       for (let s = prevSec + 1; s < sections.length; s++) items.push(<SectionHead key={`s${s}`} book={book} index={s} />);
     }
@@ -468,8 +497,8 @@ function Reader({ book }: { book: Book }) {
       <Sheet open={sheet.value === 'jump'} onClose={() => (sheet.value = null)} title="انتقال إلى حديث">
         <JumpForm
           info={book.info}
-          first={first}
-          last={hadiths[hadiths.length - 1]?.n ?? first}
+          first={Math.min(first, gaps[0]?.from ?? first)}
+          last={Math.max(hadiths[hadiths.length - 1]?.n ?? first, gaps[gaps.length - 1]?.to ?? first)}
           onJump={(n, alt) => {
             if (jumpToNumber(n, alt)) sheet.value = null;
           }}
@@ -545,6 +574,16 @@ function SectionsList({ book, current, onPick }: { book: Book; current: number; 
         {!list.length && <li class="picker-empty">لا توجد نتائج</li>}
       </ul>
     </div>
+  );
+}
+
+/** One row for a run of numbers the source has no text for. */
+function GapRow({ gap, flash }: { gap: Gap; flash: boolean }) {
+  return (
+    <p id={`gap-${gap.from}`} class={`hd-gap${flash ? ' hd-flash' : ''}`}>
+      <Icon name="info" size={16} />
+      <span>{gapLabel(gap)}</span>
+    </p>
   );
 }
 

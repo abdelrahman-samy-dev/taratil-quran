@@ -530,6 +530,54 @@ test.describe('رياض الصالحين', () => {
     await expect(page.locator('.hadith-card mark').first()).toHaveText('الحياء');
   });
 
+  test('numbers the source has no text for stay in place, and a jump to one shows it', async ({ page }) => {
+    // A small Sahih Muslim: empty numbers before the first hadith, inside the introduction and inside a book.
+    const entry = (n: number, book: number, text = `نص الحديث ${n}`) => ({ hadithnumber: n, text, reference: { book, hadith: 1 } });
+    const hadiths = [entry(1, 0, ''), entry(2, 0, ''), entry(3, 0), entry(4, 0, '')];
+    for (let n = 5; n <= 30; n++) hadiths.push(entry(n, 1, n >= 12 && n <= 14 ? '' : undefined));
+    await page.context().route(/hadith-api@[^/]+\/editions\/ara-muslim\.min\.json/, (r) =>
+      r.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify({
+          metadata: {
+            name: 'Sahih Muslim',
+            sections: { '0': 'Introduction', '1': 'The Book of Faith' },
+            section_details: {
+              '0': { hadithnumber_first: 1, hadithnumber_last: 4 },
+              '1': { hadithnumber_first: 5, hadithnumber_last: 30 },
+            },
+          },
+          hadiths,
+        }),
+      }),
+    );
+    await page.goto('/hadith/muslim');
+    const intro = page.locator('#sec-head-0');
+    await expect(intro).toContainText('المقدمة');
+    await expect(intro).toContainText('الأحاديث ١–٤');
+    // Heading, then 1–2, the first hadith, 4, the next heading.
+    const rows = page.locator('.hadith-list > *');
+    await expect(rows.nth(1)).toHaveText('الحديثان ١ و٢: نصّهما غير متوفر في المصدر.');
+    await expect(rows.nth(2)).toHaveAttribute('id', 'h-0');
+    await expect(rows.nth(3)).toHaveText('الحديث ٤: نصّه غير متوفر في المصدر.');
+    await expect(rows.nth(4)).toHaveAttribute('id', 'sec-head-1');
+
+    // A jump to an empty number lands on its row, without the «nearest hadith» toast.
+    await page.getByRole('button', { name: 'انتقال إلى رقم' }).click();
+    await expect(page.getByText('رقم الحديث (من ١ إلى ٣٠)')).toBeVisible();
+    await page.getByLabel(/رقم الحديث/).fill('13');
+    await page.getByRole('button', { name: 'انتقال', exact: true }).click();
+    const run = page.locator('#gap-12');
+    await expect(run).toHaveText('الأحاديث من ١٢ إلى ١٤ (٣ أحاديث): نصوصها غير متوفرة في المصدر.');
+    await expect(run).toHaveClass(/hd-flash/);
+    await expect(run).toBeInViewport();
+    await expect(page.getByText('وهذا أقرب حديث بعده')).toHaveCount(0);
+
+    // So does a link to one.
+    await page.goto('/hadith/muslim?n=2');
+    await expect(page.locator('#gap-1')).toBeInViewport();
+  });
+
   test('opens the explanation of a hadith, with its source and version', async ({ page }) => {
     await page.goto('/hadith/riyad');
     const first = page.locator('.hadith-card').first();

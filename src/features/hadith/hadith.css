@@ -373,8 +373,36 @@
   }
 }
 
-.hadith-card.hd-flash {
+.hadith-card.hd-flash,
+.hd-gap.hd-flash {
   animation: hadith-flash 2s var(--ease);
+}
+
+/* Numbers the source has no text for, kept in their place. */
+.hd-gap {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  color: var(--text-2);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  scroll-margin-top: calc(var(--topbar-h) + var(--safe-t) + 76px);
+}
+
+.hd-gap .icon {
+  flex: none;
+  margin-top: 4px;
+  color: var(--text-3);
+}
+
+@media (min-width: 1024px) {
+  .hd-gap {
+    scroll-margin-top: 84px;
+  }
 }
 
 @keyframes hadith-flash {
