@@ -9,6 +9,7 @@
  */
 import { signal } from '@preact/signals';
 import { applyValue, persisted, read, readRaw, remove, write, writeHooks } from '../../lib/storage';
+import { toast } from '../../ui/toast';
 import { codeKind, newPairCode, newSecret, normalizeCode } from './codes';
 import { open, pairKeys, seal, spaceKeys } from './crypto';
 import { SYNC_KEYS, SYNC_KEY_SET, asDoc, mergeDocs, sameData, type SyncDoc } from './merge';
@@ -25,6 +26,11 @@ export interface SyncState {
 /** Device-only (never in backups, never synced). */
 export const syncState = persisted<SyncState | null>('sync', null);
 const MTIMES = 'sync:mtimes';
+/**
+ * Set when sync stopped here because the copy was deleted from the server
+ * (from another device), so Settings can say why. Device-only too.
+ */
+export const syncEnded = persisted<boolean>('sync:ended', false);
 
 export const syncBusy = signal(false);
 /** A problem to show, or ''. */
@@ -112,6 +118,15 @@ async function runOnce(): Promise<void> {
       rev = Number(got.data.rev) || 0;
       remote = asDoc(await open(k.key, got.data.blob).catch(() => null));
       if (!remote) throw new SyncError('بيانات المزامنة على الخادم لا تُقرأ بهذا الكود.');
+    } else if (st.rev > 0) {
+      // This device saw a copy before, and now there is none: it was deleted
+      // (the server never drops a copy by itself). Stop here instead of
+      // uploading it again; the progress on this device stays.
+      if (syncState.peek()?.secret !== st.secret) return;
+      unlink();
+      syncEnded.value = true;
+      toast('توقفت المزامنة على هذا الجهاز لأن نسختك حُذفت من الخادم.', undefined, 6000);
+      return;
     }
 
     const local = localDoc();
@@ -185,6 +200,7 @@ export async function startNew(): Promise<void> {
   const mtimes: Record<string, number> = {};
   for (const k of SYNC_KEYS) if (readRaw(k) != null) mtimes[k] = now;
   write(MTIMES, mtimes);
+  syncEnded.value = false;
   syncState.value = { secret: newSecret(), rev: 0, at: 0 };
   startSync();
   await syncNow();
@@ -215,6 +231,7 @@ export async function join(input: string): Promise<void> {
   }
   if (syncState.peek()?.secret === secret) return syncNow();
   write(MTIMES, {});
+  syncEnded.value = false;
   syncState.value = { secret, rev: 0, at: 0 };
   startSync();
   await syncNow();
@@ -239,7 +256,10 @@ export function unlink(): void {
   syncError.value = '';
 }
 
-/** Deletes the copy on the server (other linked devices keep their own data), then unlinks. */
+/**
+ * Deletes the copy on the server, then unlinks. Other linked devices keep their
+ * own data and stop syncing at their next sync (see runOnce).
+ */
 export async function deleteRemote(): Promise<void> {
   const st = syncState.peek();
   if (!st) return;

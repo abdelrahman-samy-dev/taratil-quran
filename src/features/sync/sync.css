@@ -18,6 +18,37 @@
   color: var(--primary);
 }
 
+/* Why sync stopped here (the copy was deleted from another device). */
+.sync-ended {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: flex-start;
+  margin: 10px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.sync-ended > span {
+  flex: 1 1 220px;
+}
+
+.sync-ended .icon {
+  flex: none;
+  margin-top: 4px;
+  color: var(--primary);
+}
+
+.sync-ended .btn {
+  flex: none;
+  margin-inline-start: auto;
+}
+
 .sync-join-row {
   display: flex;
   gap: 10px;

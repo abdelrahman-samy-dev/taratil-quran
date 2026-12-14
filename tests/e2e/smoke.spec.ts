@@ -1,4 +1,4 @@
-import { type Page, type Route, expect, test } from '@playwright/test';
+import { type Browser, type Page, type Route, expect, test } from '@playwright/test';
 
 test.describe('core screens', () => {
   test('home shows the reading card and ayah of the day', async ({ page }) => {
@@ -174,23 +174,33 @@ function fakeSyncServer() {
   return { spaces, handle };
 }
 
+/** A device of its own (seeded once) that talks to `server`, open at Settings › المزامنة. */
+async function syncDevice(
+  browser: Browser,
+  baseURL: string | undefined,
+  server: ReturnType<typeof fakeSyncServer>,
+  seed: Record<string, unknown>,
+): Promise<Page> {
+  const ctx = await browser.newContext({ baseURL, locale: 'ar-EG', timezoneId: 'Africa/Cairo', serviceWorkers: 'block' });
+  await ctx.route('**/api/sync/**', server.handle);
+  await ctx.addInitScript((s) => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    for (const [k, v] of Object.entries(s)) localStorage.setItem(`taratil:${k}`, JSON.stringify(v));
+  }, seed);
+  const page = await ctx.newPage();
+  await page.goto('/settings#set-sync');
+  return page;
+}
+
+const stored = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(`taratil:${k}`) ?? 'null'), key);
+const synced = (page: Page) => expect(page.locator('#set-sync').getByText(/آخر مزامنة/)).toBeVisible({ timeout: 15_000 });
+
 test.describe('المزامنة', () => {
   test('links a second device by a one-time code, merges, and restores with the recovery code', async ({ browser, baseURL }) => {
+    test.slow(); // several devices: closing their contexts takes long on a busy machine
     const server = fakeSyncServer();
-    const device = async (seed: Record<string, unknown>) => {
-      const ctx = await browser.newContext({ baseURL, locale: 'ar-EG', timezoneId: 'Africa/Cairo', serviceWorkers: 'block' });
-      await ctx.route('**/api/sync/**', server.handle);
-      await ctx.addInitScript((s) => {
-        if (sessionStorage.getItem('seeded')) return;
-        sessionStorage.setItem('seeded', '1');
-        for (const [k, v] of Object.entries(s)) localStorage.setItem(`taratil:${k}`, JSON.stringify(v));
-      }, seed);
-      const page = await ctx.newPage();
-      await page.goto('/settings#set-sync');
-      return page;
-    };
-    const stored = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(`taratil:${k}`) ?? 'null'), key);
-    const synced = (page: Page) => expect(page.locator('#set-sync').getByText(/آخر مزامنة/)).toBeVisible({ timeout: 15_000 });
+    const device = (seed: Record<string, unknown>) => syncDevice(browser, baseURL, server, seed);
 
     // The phone starts syncing and makes a code for the laptop.
     const phone = await device({
@@ -246,6 +256,46 @@ test.describe('المزامنة', () => {
     expect((await stored(tablet, 'bookmarks')).length).toBe(1);
 
     for (const p of [phone, laptop, tablet]) await p.context().close();
+  });
+
+  test('deleting the copy from one device stops sync on the others, and says why', async ({ browser, baseURL }) => {
+    test.slow();
+    const server = fakeSyncServer();
+    const phone = await syncDevice(browser, baseURL, server, { bookmarks: [{ id: 'a1', page: 50, label: 'من الهاتف', at: 1 }] });
+    await phone.getByRole('button', { name: 'ابدأ المزامنة من هذا الجهاز' }).click();
+    await synced(phone);
+    await phone.getByRole('button', { name: 'اربط جهازًا آخر' }).click();
+    const code = (await phone.locator('.sync-pair output.sync-code').innerText()).trim();
+    const laptop = await syncDevice(browser, baseURL, server, {});
+    await laptop.locator('#sync-code').fill(code);
+    await laptop.getByRole('button', { name: 'اربط', exact: true }).click();
+    await synced(laptop);
+
+    // The phone deletes the copy: it stops at once, with no note (it was its own choice).
+    await phone.getByRole('button', { name: 'حذف نسختي من الخادم' }).click();
+    await phone.getByRole('button', { name: 'حذف من الخادم', exact: true }).click();
+    await expect(phone.getByRole('button', { name: 'ابدأ المزامنة من هذا الجهاز' })).toBeVisible();
+    expect(server.spaces.size).toBe(0);
+    await expect(phone.locator('.sync-ended')).toHaveCount(0);
+
+    // The laptop's next sync finds no copy: it stops instead of uploading its own again.
+    await laptop.getByRole('button', { name: 'زامن الآن' }).click();
+    await expect(laptop.locator('.toaster')).toContainText('توقفت المزامنة على هذا الجهاز');
+    await expect(laptop.locator('#set-sync .sync-ended')).toContainText('حُذفت من الخادم من جهاز آخر');
+    await expect(laptop.getByRole('button', { name: 'ابدأ المزامنة من هذا الجهاز' })).toBeVisible();
+    expect(server.spaces.size).toBe(0);
+    expect(await stored(laptop, 'sync')).toBeNull();
+    expect((await stored(laptop, 'bookmarks')).map((b: { label: string }) => b.label)).toEqual(['من الهاتف']);
+
+    // The note stays until it is read.
+    await laptop.reload();
+    const note = laptop.locator('#set-sync .sync-ended');
+    await expect(note).toBeVisible();
+    await note.getByRole('button', { name: 'حسنًا' }).click();
+    await expect(note).toHaveCount(0);
+    expect(await stored(laptop, 'sync:ended')).toBe(false);
+
+    for (const p of [phone, laptop]) await p.context().close();
   });
 
   test('a shared link fills the code in, and a wrong code says so', async ({ page }) => {
