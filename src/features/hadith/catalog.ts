@@ -125,8 +125,8 @@ export const BOOKS: BookInfo[] = [
     compiler: 'الإمام النووي',
     died: 676,
     count: 1896,
-    gzBytes: 268_386,
-    rawBytes: 1_164_624,
+    gzBytes: 268_184,
+    rawBytes: 1_165_098,
     group: 'other',
     local: '/data/riyad.json',
     credit: {
