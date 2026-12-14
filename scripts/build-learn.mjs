@@ -12,7 +12,7 @@
  * reported. Titles are YouTube's; the app shows them as they are.
  *
  * Rules (the owner's): trusted teachers and official channels only, lessons only
- * (no fatwa or Q&A playlists), no music.
+ * (no fatwa or Q&A playlists), no music, no political content.
  */
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -24,6 +24,7 @@ const OUT = join(ROOT, 'src', 'data', 'learn.json');
 const SWAID = { teacher: 'د. أيمن رشدي سويد', channel: 'القناة الرسمية للدكتور أيمن سويد' };
 const ARADI = { teacher: 'الشيخ عدنان العرضي', channel: 'مقرأة الملك خالد بالرياض' };
 const HUSARY = { teacher: 'الشيخ محمود خليل الحصري', channel: 'قناة المجد للقرآن الكريم' };
+const HAMED = { teacher: 'الشيخ علاء حامد', channel: 'القناة الرسمية للشيخ علاء حامد' };
 
 /** group: tajweed = learning Hafs; riwayat = the other narrations. */
 const COURSES = [
@@ -59,6 +60,14 @@ const COURSES = [
     channel: 'القناة الرسمية للجامع الأزهر',
     playlist: 'PL8S7WK9TPug7L4BJdu4IxeXXZ1sEPNrnR',
     note: 'البرنامج التجويدي لشرح متن تحفة الأطفال والغلمان للجمزوري.',
+  },
+  {
+    key: 'tajweed-hamed',
+    group: 'tajweed',
+    title: 'تعلّم التجويد بطريقة عملية مبسّطة',
+    ...HAMED,
+    playlist: 'PL1i_D1Vw3d5PrPubon8D1z9Cl3Hl8jJsX',
+    note: 'ستة لقاءات تقرّب التجويد إلى المبتدئ بطريقة عملية، ليقرأ القرآن كما أُنزل.',
   },
   {
     key: 'jazariyya-aradi',
@@ -140,12 +149,20 @@ const swaid = (t) =>
     .map((p) => p.replace(/الحلقة\s*(?:\([^)]*\)|\d+)/, '').replace(/^[\s\u0640ـ]+/, '').trim())
     .filter((p) => p && !p.includes('أيمن سويد'))
     .join(' ـ ');
+const ORDINAL = [, 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
 const LABEL = {
   'jazariyya-swaid': swaid,
   'musawwar-swaid': swaid,
   'mufid-swaid': swaid,
   // «المحاضرة الأولى | شرح برنامج التجويدي …»
   'tuhfa-azhar': (t) => t.split('|')[0],
+  // «تعلم التجويد بطريقة عملية مبسطة ( 1 ) ❤️ _ دورة ( تعلم التجويد ) _ … _ م علاء حامد»:
+  // the titles carry only the lesson's number, so the label is that number in words.
+  'tajweed-hamed': (t) => {
+    const n = Number(t.match(/مبسطة\s*\(\s*(\d+)\s*\)/)?.[1]);
+    const word = ORDINAL[n];
+    return word && `الدرس ${word}${/الدرس الأخير/.test(t) ? ' والأخير' : ''}`;
+  },
   // «(1) مقدمة النظم [ الأبيات1-8 ] شرح المقدمة الجزرية. للشيخ …»
   'jazariyya-aradi': (t) => t.match(/^\(\s*\d+\s*\)\s*(.+?)\s*\.?\s*شرح المقدمة الجزرية/)?.[1],
   // «01 - المصحف المعلم - … - الجزء الأول»

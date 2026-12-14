@@ -651,6 +651,16 @@ test.describe('تعلّم القرآن', () => {
     await page.reload();
     await expect(page.getByRole('button', { name: 'تابع: الدرس ٣' })).toBeVisible();
   });
+
+  test('lists the short tajweed course with clean lesson labels', async ({ page }) => {
+    await page.goto('/learn');
+    await page.locator('a.learn-card[href="/learn/tajweed-hamed"]').click();
+    await expect(page).toHaveURL(/\/learn\/tajweed-hamed$/);
+    await expect(page.locator('.learn-lesson')).toHaveCount(6);
+    await expect(page.locator('.learn-lesson-label').first()).toHaveText('الدرس الأول');
+    await page.getByRole('button', { name: 'ابدأ الدرس الأول' }).click();
+    await expect(page.getByRole('dialog').locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/);
+  });
 });
 
 test.describe('تلاواتي', () => {

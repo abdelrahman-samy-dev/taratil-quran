@@ -36,9 +36,10 @@ describe('learn.json', () => {
       expect(id).toMatch(YT_ID);
       expect(title).toBeTruthy();
       expect(duration).toMatch(/^(\d+:)?\d{1,2}:\d{2}$/);
-      // Short labels: no teacher, no «الحلقة», Arabic-Indic digits, no tatweel used as a separator («الـ» is fine), tidy brackets.
+      // Short labels: no teacher, no «الحلقة», Arabic-Indic digits, no tatweel used as a separator («الـ» is fine), tidy brackets, no emoji.
       expect(label, title).toBeTruthy();
-      expect(label, title).not.toMatch(/سويد|الحلقة|[0-9]|(^|\s)ـ|ــ|\(\s|\s\)|\[\s|\s\]/);
+      expect(label, title).not.toMatch(/سويد|حامد|الحلقة|[0-9]|(^|\s)ـ|ــ|\(\s|\s\)|\[\s|\s\]/);
+      expect(label, title).not.toMatch(/\p{Extended_Pictographic}/u);
     }
   });
 
