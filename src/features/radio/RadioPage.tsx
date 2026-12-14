@@ -127,7 +127,7 @@ export default function RadioPage() {
 
       {/* The live stations belong to «مميزة»: on the other tabs they read as part of that tab. */}
       {!searching && current === 'featured' && (
-        <section aria-labelledby="rd-live-title">
+        <section class="rd-live-section" aria-labelledby="rd-live-title">
           <h2 id="rd-live-title" class="section-title rd-live-heading">
             <span>
               <span class="live-dot" aria-hidden="true" /> بث مباشر

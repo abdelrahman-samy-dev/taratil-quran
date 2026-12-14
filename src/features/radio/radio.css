@@ -9,6 +9,11 @@
   gap: 10px;
 }
 
+/* Room between the live cards and the station list under them. */
+.rd-live-section {
+  margin-bottom: 20px;
+}
+
 /* Live national radios: a snap carousel on phones, a grid on wide screens */
 .rd-live-grid {
   display: grid;
