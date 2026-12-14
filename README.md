@@ -5,7 +5,7 @@
     <a href="https://taratil-quran.vercel.app/"><img src="https://img.shields.io/badge/Open_the_app-taratil--quran.vercel.app-2f4fb0?style=for-the-badge" alt="Open the app"></a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-5.0.0-2f4fb0?style=flat-square" alt="Version 5.0.0">
+    <img src="https://img.shields.io/badge/version-6.0.0-2f4fb0?style=flat-square" alt="Version 6.0.0">
     <img src="https://img.shields.io/badge/PWA-offline_ready-1f3786?style=flat-square" alt="PWA">
     <img src="https://img.shields.io/badge/price-free-d9a032?style=flat-square" alt="Free">
     <img src="https://img.shields.io/badge/made_by-Abdelrahman_Samy-d9a032?style=flat-square" alt="Made by Abdelrahman Samy">

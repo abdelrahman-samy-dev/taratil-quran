@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://taratil-quran.vercel.app';
-const SECTIONS = ['', 'mushaf', 'listen', 'tafsir', 'azkar', 'azkar/morning', 'azkar/evening', 'azkar/hisn', 'prayer', 'qibla', 'tasbeeh', 'asma', 'radio', 'hadith', 'werd', 'search', 'library', 'learn', 'seerah', 'seerah/fusul', 'sahaba', 'sahaba/videos'];
+const SECTIONS = ['', 'mushaf', 'listen', 'tafsir', 'azkar', 'azkar/morning', 'azkar/evening', 'azkar/hisn', 'prayer', 'qibla', 'tasbeeh', 'asma', 'radio', 'hadith', 'werd', 'search', 'library', 'learn', 'seerah', 'seerah/fusul', 'seerah/tree', 'seerah/tree/nasab', 'sahaba', 'sahaba/videos'];
 
 const catalog = readFileSync(join(ROOT, 'src/features/hadith/catalog.ts'), 'utf8');
 const books = [...catalog.matchAll(/slug: '([a-z]+)'/g)].map((m) => m[1]);
