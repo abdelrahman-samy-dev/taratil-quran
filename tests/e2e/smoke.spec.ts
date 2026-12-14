@@ -1062,4 +1062,21 @@ test.describe('review fixes (December 2026)', () => {
     await page.getByRole('tab', { name: 'التفسير' }).click();
     await expect(page.locator('.rd-live-grid')).toHaveCount(0);
   });
+
+  test('a streak of nothing invites a start instead of showing «٠ يوم»', async ({ page }) => {
+    await page.goto('/werd');
+    const streaks = page.locator('.werd-streaks');
+    await expect(streaks).toContainText('ابدأ اليوم');
+    await expect(streaks).not.toContainText('٠');
+  });
+
+  test('the mushaf tab names the page in the address, and a phone shows the whole juz and hizb line', async ({ page }, info) => {
+    await page.goto('/mushaf/50');
+    await expect(page).toHaveTitle('سورة آل عمران، صفحة ٥٠ — تراتيل');
+    if (info.project.name !== 'mobile') return;
+    await page.goto('/mushaf/530');
+    const meta = page.locator('.mushaf-meta');
+    await expect(meta).toContainText('الجزء ٢٧، الحزب');
+    expect(await meta.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  });
 });

@@ -191,10 +191,34 @@
   font-weight: 700;
 }
 
+.werd-streak-num.start {
+  font-size: 1rem;
+}
+
 .werd-streak-num small {
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-2);
+}
+
+@media (max-width: 420px) {
+  .werd-streak {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .werd-streak-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* On the narrowest phones the icon sits above the text, so a label is one line, not two. */
+@media (max-width: 389px) {
+  .werd-streak {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .werd-streak-label {

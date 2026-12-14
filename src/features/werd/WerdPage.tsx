@@ -106,10 +106,17 @@ function TodayCard() {
             <Icon name="flame" size={20} />
           </span>
           <span class="werd-streak-text">
-            <span class="werd-streak-num">
-              {arNum(s)} <small>{dayWord(s)}</small>
+            {/* No «٠ يوم»: the Arabic zero is a dot, and a count of nothing says little. */}
+            <span class={`werd-streak-num${s > 0 ? '' : ' start'}`}>
+              {s > 0 ? (
+                <>
+                  {arNum(s)} <small>{dayWord(s)}</small>
+                </>
+              ) : (
+                'ابدأ اليوم'
+              )}
             </span>
-            <span class="werd-streak-label">{s > 0 ? 'السلسلة الحالية' : 'ابدأ سلسلتك اليوم'}</span>
+            <span class="werd-streak-label">{s > 0 ? 'السلسلة الحالية' : 'سلسلة القراءة'}</span>
           </span>
         </div>
         <div class="werd-streak">
@@ -118,7 +125,13 @@ function TodayCard() {
           </span>
           <span class="werd-streak-text">
             <span class="werd-streak-num">
-              {arNum(best)} <small>{dayWord(best)}</small>
+              {best > 0 ? (
+                <>
+                  {arNum(best)} <small>{dayWord(best)}</small>
+                </>
+              ) : (
+                <span aria-label="لا توجد بعد">—</span>
+              )}
             </span>
             <span class="werd-streak-label">أفضل سلسلة</span>
           </span>
