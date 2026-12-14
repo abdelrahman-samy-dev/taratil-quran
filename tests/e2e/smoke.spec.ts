@@ -708,6 +708,60 @@ test.describe('شجرات النسب', () => {
   });
 });
 
+test.describe('سير الصحابة', () => {
+  test.beforeEach(async ({ page }) => {
+    // Only the embed address is checked: keep YouTube itself out of the test.
+    await page.context().route(/youtube-nocookie\.com|youtube\.com|ytimg\.com/, (r) => r.abort());
+  });
+
+  test('lists the companions by class, reads one with its ayat, poetry and videos, then continues from it', async ({ page }) => {
+    await page.goto('/sahaba');
+    await expect(page.locator('.sh-entry')).toHaveCount(156, { timeout: 20_000 });
+    await expect(page.getByRole('heading', { level: 2, name: /^الصحابيات/ })).toBeVisible();
+    await page.locator('.sh-entry', { hasText: 'زيد بن حارثة' }).click();
+    await expect(page).toHaveURL(/\/sahaba\/13$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'زيد بن حارثة' })).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('.page-kicker')).toContainText('الطبقة الأولى');
+    await expect(page.getByRole('link', { name: 'تفسير الأحزاب: ٤٠' }).first()).toHaveAttribute('href', '/tafsir/33?a=40');
+    await expect(page.locator('.sh-bayt').first()).toBeVisible();
+    await expect(page.locator('.sr-pager-link.is-next')).toContainText('سالم مولى أبي حذيفة');
+
+    await page.locator('.sh-vid').first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+
+    await page.getByRole('navigation', { name: 'مسار الصفحة' }).getByRole('link', { name: 'سير الصحابة' }).click();
+    await expect(page.getByRole('link', { name: /أكمل: زيد بن حارثة/ })).toBeVisible();
+  });
+
+  test('finds a companion by name and a word in the text', async ({ page }) => {
+    await page.goto('/sahaba');
+    await page.getByRole('searchbox', { name: 'البحث في سير الصحابة' }).fill('بلال');
+    await expect(page.getByRole('region', { name: 'في الأسماء' }).locator('.sh-entry')).toContainText(['بلال بن رباح']);
+    await expect(page.locator('.sr-count')).toContainText('«بلال»', { timeout: 30_000 });
+    await page.locator('.sr-hit').first().click();
+    await expect(page).toHaveURL(/\/sahaba\/\d+\?p=\d+&q=/);
+    await expect(page.locator('.sr-text mark').first()).toBeInViewport({ timeout: 20_000 });
+  });
+
+  test('plays a lesson from the videos tab and links it to the text', async ({ page }) => {
+    await page.goto('/sahaba');
+    await page.getByRole('tab', { name: 'الدروس المرئية' }).click();
+    await expect(page).toHaveURL(/\/sahaba\/videos$/);
+    const series = page.locator('.sh-series').first();
+    await series.locator('summary').click();
+    await series.locator('.sh-ep').nth(1).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?/);
+    await page.keyboard.press('Escape');
+    await series.locator('.sh-ep-text').first().click();
+    await expect(page).toHaveURL(/\/sahaba\/\d+$/);
+    await expect(page.locator('#videos')).toBeAttached({ timeout: 20_000 });
+  });
+});
+
 test.describe('تعلّم القرآن', () => {
   test.beforeEach(async ({ page }) => {
     // Only the embed address is checked: keep YouTube itself out of the test.

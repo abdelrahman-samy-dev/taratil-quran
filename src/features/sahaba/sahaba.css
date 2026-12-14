@@ -1,0 +1,387 @@
+/* «سير الصحابة»: built on the seerah's list and reader (seerah.css); these are the additions. */
+
+.sahaba .sr-part-title small {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.sh-group-note {
+  margin: -4px 4px 2px;
+  color: var(--text-2);
+  font-family: var(--font-naskh);
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.sh-entry-vid {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sh-results {
+  display: grid;
+  gap: 4px;
+}
+
+/* Reader */
+
+.sh-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.sh-head-vids {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.sh-head-vids:hover {
+  text-decoration: underline;
+}
+
+.sh-source-h {
+  font-size: 1.2rem;
+}
+
+.sh-sub-h {
+  font-size: 1.02rem;
+  color: var(--accent);
+}
+
+/* Poetry: two halves side by side, one under the other on a narrow screen. */
+.sh-poem {
+  margin: 0.4em 0 1.1em;
+  padding: 0.5em 0.9em;
+  border-inline-start: 3px solid var(--accent-soft);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.sh-poem .sh-bayt {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1.5em;
+  margin: 0 0 0.45em;
+  text-align: start;
+}
+
+.sh-poem .sh-bayt:last-child {
+  margin-bottom: 0;
+}
+
+.sh-bayt > span:nth-child(2) {
+  padding-inline-start: 1.5em;
+}
+
+@media (min-width: 640px) {
+  .sh-poem .sh-bayt {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sh-bayt > span:nth-child(2) {
+    padding-inline-start: 0;
+    text-align: end;
+  }
+}
+
+/* Videos on a companion's page */
+
+.sh-videos {
+  display: grid;
+  gap: 10px;
+  scroll-margin-top: calc(var(--topbar-h) + var(--safe-t) + 12px);
+}
+
+.sh-vids {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.sh-vid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+}
+
+.sh-vid:hover {
+  border-color: var(--border-strong);
+}
+
+.sh-vid:focus-visible,
+.sh-ep:focus-visible,
+.sh-series > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.sh-vid-thumb {
+  position: relative;
+  flex: none;
+  width: 120px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.sh-vid-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sh-vid-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-full);
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+}
+
+.sh-vid-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sh-vid-title {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sh-vid-teacher,
+.sh-vid-dur {
+  color: var(--text-3);
+  font-size: 0.85rem;
+}
+
+.sh-vid-dur {
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The videos tab: each series opens to its episodes */
+
+.sh-intro {
+  margin: 0 4px 4px;
+  color: var(--text-2);
+  line-height: 1.8;
+}
+
+.sh-series-list {
+  display: grid;
+  gap: 10px;
+}
+
+.sh-series {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sh-series > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sh-series > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sh-series-thumb {
+  position: relative;
+  flex: none;
+  width: 132px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.sh-series-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sh-series-count {
+  position: absolute;
+  inset-inline-end: 4px;
+  bottom: 4px;
+  padding: 1px 6px;
+  border-radius: var(--r-sm);
+  background: rgb(0 0 0 / 0.7);
+  color: #fff;
+  font-size: 0.72rem;
+}
+
+.sh-series-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.sh-series-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--primary-ink);
+}
+
+.sh-series-teacher {
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+
+.sh-series-note {
+  color: var(--text-3);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.sh-series-chev {
+  flex: none;
+  color: var(--text-3);
+  transition: transform var(--fast) var(--ease);
+}
+
+.sh-series[open] .sh-series-chev {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 479px) {
+  .sh-series-thumb {
+    width: 96px;
+  }
+
+  .sh-series-note {
+    display: none;
+  }
+}
+
+.sh-eps {
+  list-style: none;
+  margin: 0;
+  padding: 4px 6px 6px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 2px;
+}
+
+.sh-eps li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sh-ep {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+}
+
+@media (hover: hover) {
+  .sh-ep:hover {
+    background: var(--surface-2);
+  }
+}
+
+.sh-ep-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.sh-ep-label {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.5;
+}
+
+.sh-ep-label small {
+  color: var(--text-3);
+  font-size: 0.8rem;
+}
+
+.sh-ep-dur {
+  flex: none;
+  color: var(--text-3);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-ep-text {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--primary);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.sh-ep-text:hover {
+  text-decoration: underline;
+}
+
+.sh-series .lib-fine {
+  margin: 0;
+  padding: 0 12px 12px;
+}

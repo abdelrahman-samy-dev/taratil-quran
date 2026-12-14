@@ -530,6 +530,21 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
+    what: 'سير الصحابة من «صفة الصفوة» لابن الجوزي (تحقيق فاخوري وقلعه جي)',
+    who: (
+      <>
+        <a
+          href="https://github.com/OpenITI/0600AH/tree/b9d1ba7f5ebe8250b4a3df6f4e54d51eb2806b1f/data/0597IbnJawzi/0597IbnJawzi.SifatSafwa"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OpenITI
+        </a>{' '}
+        (CC BY-NC-SA 4.0)
+      </>
+    ),
+  },
+  {
     what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط، مع تصحيح أخطاء الرقمنة على طبعة مطبوعة)',
     who: (
       <span class="set-credit-links">
