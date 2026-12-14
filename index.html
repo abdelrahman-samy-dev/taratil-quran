@@ -239,6 +239,32 @@
         } catch (e) {}
       })();
     </script>
+    <style>
+      /* Each address's own text (scripts/build-seo.mjs) is for search engines and for
+         browsers without JavaScript; the app replaces it as it starts. */
+      .seo-page {
+        display: none;
+      }
+    </style>
+    <noscript>
+      <style>
+        .seo-page {
+          display: block;
+          max-width: 46rem;
+          margin: 0 auto;
+          padding: 24px 18px 48px;
+          font: 1.05rem/1.9 'Amiri', 'Readex Pro', system-ui, serif;
+          color: #1d1b26;
+        }
+        .seo-page a {
+          color: #1f4cbf;
+        }
+        /* The launch screen is removed by its script, which does not run here. */
+        #splash {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="splash" aria-hidden="true">

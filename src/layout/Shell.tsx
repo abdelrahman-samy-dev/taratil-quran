@@ -44,14 +44,22 @@ export function Shell({ children }: { children: ComponentChildren }) {
   }, []);
 
   // The tab's title: the page's own when it set one, else its section's (none on the home page).
-  const sectionLabel = path === '/' ? null : (NAV.find((n) => n.path !== '/' && isActive(n.path, path))?.label ?? null);
+  const sectionItem = path === '/' ? undefined : NAV.find((n) => n.path !== '/' && isActive(n.path, path));
+  const sectionLabel = sectionItem ? (sectionItem.title ?? sectionItem.label) : null;
   const title = titleFor(pageTitle.value ?? sectionLabel);
   useEffect(() => {
     document.title = title;
   }, [title]);
   useEffect(() => {
-    // Each address is its own page for search engines.
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://taratil-quran.vercel.app${path}`);
+    // Each address is its own page for search engines. Its own HTML file already names
+    // it (scripts/build-seo.mjs); the personal pages and 404.html have none, so add one.
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `https://taratil-quran.vercel.app${path}`;
   }, [path]);
 
   const primary = NAV.filter((n) => n.primary);

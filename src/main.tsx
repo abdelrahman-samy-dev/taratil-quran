@@ -16,7 +16,10 @@ import { initAchievements } from './features/werd/achievements';
 import { updateReady } from './layout/UpdateBanner';
 import './state/prefs';
 
-render(<App />, document.getElementById('app')!);
+// #app holds the page's text for search engines (scripts/build-seo.mjs); the app takes its place.
+const root = document.getElementById('app')!;
+root.textContent = '';
+render(<App />, root);
 
 // Let the launch screen (index.html) know the app is on screen.
 (window as Window & { taratilReady?: () => void }).taratilReady?.();

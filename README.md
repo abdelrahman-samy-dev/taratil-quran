@@ -101,6 +101,7 @@
 - خمسة أوضاع للمظهر: **مع الصلاة** (فاتح من الفجر إلى المغرب وداكن بعده)، أو حسب الجهاز، أو فاتح، أو داكن، أو أسود.
 - حجم خط الواجهة وحجم خط القرآن يُضبط كلٌّ منهما وحده.
 - يُثبَّت على الجوال والكمبيوتر كتطبيق، بشاشة افتتاح خاصة به.
+- **لكل صفحة عنوانها ونصها لمحركات البحث:** نحو ألف ومئة صفحة (صفحات المصحف، وتفسير كل سورة، والأذكار وأبواب حصن المسلم، وكتب الحديث، والسيرة، والصحابة) تصل إلى محركات البحث بعنوانها ووصفها ونصها ومسارها، وتُقرأ حتى بلا JavaScript.
 - **المزامنة بين أجهزتك** بلا حساب: تبدأها من جهاز، ثم تمسح رمز QR بكاميرا الجهاز الآخر، أو تكتب فيه كود ربط قصيرًا يصلح مرة واحدة خلال عشر دقائق، أو ترسل إليه رابط الربط. تُزامَن خطة الحفظ، والورد وأيام القراءة، والعلامات، وآخر موضع قراءة، والإنجازات، والتسميع، ويُدمج تقدّم الجهازين فلا يضيع شيء. تُشفَّر البيانات على جهازك قبل إرسالها، فلا يقرؤها الخادم. ويبقى المظهر وحجم الخط والقارئ والإشعارات خاصًّا بكل جهاز. وبكود الاسترجاع تستعيد تقدّمك إن فقدت أجهزتك. وإن حذفت نسختك من الخادم توقفت المزامنة على أجهزتك الأخرى تلقائيًا، ويبقى تقدّم كل جهاز عليه.
 - نسخة احتياطية لبياناتك تحفظها وتسترجعها متى شئت.
 - بلا حسابات: علاماتك وورْدك وإعداداتك محفوظة على جهازك، ولا تخرج منه إلا مشفّرة إن فعّلت المزامنة.
@@ -171,7 +172,7 @@ tests/                 unit (Vitest) and e2e (Playwright)
 npm install
 npm run dev          # http://localhost:5180
 npm test             # unit tests
-npm run build        # production build in dist/
+npm run build        # production build in dist/, then scripts/build-seo.mjs (one HTML file per page + sitemap)
 npm run e2e          # browser tests against the production build
 npm run data:quran   # regenerate Quran data from the Quran.com API (not needed at runtime)
 node scripts/build-mushaf-1405.mjs   # the 1405 print's pages, after data:quran
@@ -184,4 +185,6 @@ node scripts/build-sahaba-videos.mjs # videos about the Companions (checked with
 npm run icons        # regenerate app icons and the social preview from public/icons/icon.svg
 ```
 
-Deployed on Vercel (`vercel.json`): it builds the project, rewrites app routes to `index.html`, and forwards `/api/push/*` and `/api/sync/*` to the Worker.
+Deployed on Vercel (`vercel.json`): it builds the project, sends each section address to its own page file (`/tafsir/2` → `tafsir/2/index.html`), and forwards `/api/push/*` and `/api/sync/*` to the Worker. An address with no page file gets `404.html` (the app, marked noindex) with status 404.
+
+Search engines: after `vite build`, `scripts/build-seo.mjs` writes one HTML file per public address (about 1,160) with its own title (the same one the app puts in the tab), description, canonical address, breadcrumbs or site name in JSON-LD, and its text (surah text, azkar, chapters, biographies) inside `#app`. That text is hidden while JavaScript runs and `src/main.tsx` empties `#app` before rendering, so visitors see only the app. The same script writes `dist/sitemap.xml`. `tests/e2e/seo.spec.ts` checks that the file and the running app agree.
