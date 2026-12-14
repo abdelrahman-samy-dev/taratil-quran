@@ -497,7 +497,7 @@ const CREDITS: { what: string; who: ComponentChildren }[] = [
     ),
   },
   {
-    what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط)',
+    what: 'رياض الصالحين (بتحقيق شعيب الأرنؤوط، مع تصحيح أخطاء الرقمنة على طبعة مطبوعة)',
     who: (
       <span class="set-credit-links">
         <a href="https://zenodo.org/records/17767721" target="_blank" rel="noopener noreferrer">

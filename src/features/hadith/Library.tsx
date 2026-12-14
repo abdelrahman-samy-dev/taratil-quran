@@ -46,7 +46,7 @@ export function Library() {
       </div>
 
       <p class="hint hadith-credit">
-        النصوص من مشروع <bdi>hadith-api</bdi> المفتوح المصدر، ونص «رياض الصالحين» من مشروع <bdi>OpenITI</bdi>، والأحكام
+        النصوص من مشروع <bdi>hadith-api</bdi> المفتوح المصدر، ونص «رياض الصالحين» من مشروع <bdi>OpenITI</bdi> بعد تصحيح أخطاء رقمنته على طبعة مطبوعة، والأحكام
         منسوبة إلى أصحابها المذكورين مع كل حديث.
       </p>
     </div>

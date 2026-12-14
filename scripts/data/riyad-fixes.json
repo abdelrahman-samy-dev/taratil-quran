@@ -136,6 +136,7 @@
   {"at":"h:520","from":"مافي","to":"ما في","p":178,"why":"joined words"},
   {"at":"i:57","from":"الجن والأنس","to":"الجن والإنس","p":180,"why":"quran"},
   {"at":"i:57","from":"الذريات","to":"الذاريات","p":180,"why":"reference"},
+  {"at":"h:528","from":"وعن سفيان صخر بن حرب","to":"وعن أبي عبد الرحمن معاوية بن أبي سفيان صخر بن حرب","p":182,"why":"missing words: the print names the companion as Muawiya (the hadith is his in Muslim 1038); our file kept only the end of the name"},
   {"at":"h:533","from":"لابد","to":"لا بد","p":183,"why":"joined words"},
   {"at":"h:543","from":"وإن نبي الله عليه السلام","to":"وإن نبي الله داود عليه السلام","p":185,"why":"missing words"},
   {"at":"t:60","from":"الخيرثقة","to":"الخير ثقة","p":185,"why":"joined words"},
